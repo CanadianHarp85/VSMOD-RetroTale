@@ -118,6 +118,32 @@ public class TransplanarTests
         Assert.True(VisitRules.KeepInventory("void", false));
         Assert.True(VisitRules.KeepInventory("dungeon", false));
     }
+    [Theory]
+    [InlineData("resolute")]
+    [InlineData("fungal")]
+    public void UntimedNonVoidLinksHaveNoExtractionWear(string kind)
+    {
+        var s = Ready(); var d = Destination() with { Kind = kind, VisitMinutes = null };
+        Insert(s); var id = Guid.NewGuid();
+        Assert.True(s.CommitLink(d, id, "retrotale:untimed", 0));
+        Assert.Null(s.Link!.ExpiresAtUnixMs);
+        Assert.True(s.Link.IsOpen(long.MaxValue));
+        Assert.Empty(s.ApplyForcedExtractionWear(id, new Random()));
+        Assert.False(VisitRules.ShowExtractionHand(s.Link, kind));
+        Assert.True(VisitRules.KeepInventory(kind, false));
+        Assert.True(s.HasSanzu);
+        Assert.True(s.CloseLink(id));
+    }
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void NonpositiveVisitLimitsRejected(int minutes)
+    {
+        var s = Ready(); var d = Destination() with { VisitMinutes = minutes };
+        Insert(s);
+        Assert.False(s.CommitLink(d, Guid.NewGuid(), "retrotale:invalid", 0));
+        Assert.Equal(3, s.Focus.Count);
+    }
     [Fact] public void SneakMustBeContinuous()
     {
         var t = new SneakTracker(); var id = Guid.NewGuid();
