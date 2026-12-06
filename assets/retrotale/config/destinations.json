@@ -162,8 +162,23 @@
     "minimumEidolons": 4
   },
   {
-    "id": "mycodom",
-    "name": "Mycodom",
+    "id": "violet-mycodom",
+    "name": "Violet Mycodom",
+    "color": "#70429b",
+    "visitMinutes": 40,
+    "focus": {
+      "mushrooms": 12,
+      "rot": 4
+    },
+    "kind": "fungal",
+    "bulk": false,
+    "minimumEidolons": 0,
+    "lighting": "none",
+    "fungalPalette": "violet"
+  },
+  {
+    "id": "veridescent-mycodom",
+    "name": "Veridescent Mycodom",
     "color": "#709a68",
     "visitMinutes": 40,
     "focus": {
@@ -171,6 +186,8 @@
     },
     "kind": "fungal",
     "bulk": false,
-    "minimumEidolons": 0
+    "minimumEidolons": 0,
+    "lighting": "bioluminescent",
+    "fungalPalette": "green"
   }
 ]
