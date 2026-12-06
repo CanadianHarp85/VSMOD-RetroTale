@@ -8,7 +8,7 @@ public class TransplanarTests
         var s = new TransplanarState();
         foreach (var p in TransplanarState.RepairTargets) s.ContributeRepair(p.Key, p.Value);
         foreach (var k in TransplanarState.MateraCategories) s.ContributeMatera(k, 250);
-        s.HasSanzu = true;
+        Assert.True(s.TryInstallSanzu());
         return s;
     }
     static DestinationDefinition Destination(bool isVoid = false) =>
@@ -19,6 +19,17 @@ public class TransplanarTests
         Assert.True(s.TryAddFocus(new("game:b", "b")));
         Assert.True(s.TryAddFocus(new("game:a", "a")));
         Assert.True(s.TryAddFocus(new("game:b", "b")));
+    }
+    [Fact] public void SanzuRequiresCompletedMateraAndRepairs()
+    {
+        var s = new TransplanarState();
+        Assert.False(s.TryInstallSanzu());
+        foreach (var p in TransplanarState.RepairTargets) s.ContributeRepair(p.Key, p.Value);
+        foreach (var k in TransplanarState.MateraCategories) s.ContributeMatera(k, 249);
+        Assert.False(s.TryInstallSanzu());
+        foreach (var k in TransplanarState.MateraCategories) s.ContributeMatera(k, 1);
+        Assert.True(s.TryInstallSanzu());
+        Assert.False(s.TryInstallSanzu());
     }
     [Fact] public void RepairsBeforeMateraAndNoOverconsumption()
     {
@@ -50,6 +61,12 @@ public class TransplanarTests
         Assert.Empty(s.ApplyForcedExtractionWear(id, new Random(42)));
         Assert.True(s.CloseLink(id)); Assert.False(s.Ready);
         Assert.True(s.Repaired);
+        Assert.False(s.HasSanzu);
+        Assert.False(s.TryInstallSanzu());
+        foreach (var k in TransplanarState.MateraCategories) s.ContributeMatera(k, 250);
+        Assert.False(s.Ready);
+        Assert.True(s.TryInstallSanzu());
+        Assert.True(s.Ready);
     }
     [Fact] public void VoidUnlimitedNoHandAndFallException()
     {
@@ -57,6 +74,9 @@ public class TransplanarTests
         Assert.True(s.CommitLink(d, id, "retrotale:void-unique", 0));
         Assert.Null(s.Link!.ExpiresAtUnixMs); Assert.True(s.Link.IsOpen(long.MaxValue));
         Assert.Empty(s.ApplyForcedExtractionWear(id, new Random()));
+        Assert.True(s.HasSanzu);
+        Assert.True(s.CloseLink(id));
+        Assert.True(s.Ready);
         Assert.False(VisitRules.ShowGreatHand("void"));
         Assert.False(VisitRules.KeepInventory("void", true));
         Assert.True(VisitRules.KeepInventory("void", false));
