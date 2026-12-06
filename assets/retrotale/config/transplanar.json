@@ -52,5 +52,10 @@
   },
   "devoidFuzz": {
     "dropSource": "witness"
+  },
+  "sanzu": {
+    "requiresCompleteRepairs": true,
+    "requiresFullMatera": true,
+    "lostOnForcedExtractionWithMateraLoss": true
   }
 }
