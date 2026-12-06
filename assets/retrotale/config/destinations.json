@@ -189,5 +189,23 @@
     "minimumEidolons": 0,
     "lighting": "bioluminescent",
     "fungalPalette": "green"
+  },
+  {
+    "id": "cerulean-mycodom",
+    "name": "Cerulean Mycodom",
+    "color": "#358ea9",
+    "visitMinutes": 40,
+    "focus": {
+      "mushrooms": 8,
+      "stone": 8
+    },
+    "kind": "fungal",
+    "bulk": false,
+    "minimumEidolons": 0,
+    "lighting": "provisional-dim",
+    "fungalPalette": "blue-bluegreen-yellow",
+    "giantMushrooms": false,
+    "giantRockPillars": true,
+    "groundCover": "abundant-blue-moss"
   }
 ]
