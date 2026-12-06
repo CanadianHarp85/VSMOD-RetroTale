@@ -13,5 +13,6 @@
   "itemdesc-devoidfuzz": "Otherworldly fibers shed by Witnesses.",
   "entity-witness": "Witness",
   "entity-heist": "Heist",
-  "entity-thieflet": "Thieflet"
+  "entity-thieflet": "Thieflet",
+  "entity-tamper": "Tamper"
 }
