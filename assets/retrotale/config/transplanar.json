@@ -57,5 +57,18 @@
     "requiresCompleteRepairs": true,
     "requiresFullMatera": true,
     "lostOnForcedExtractionWithMateraLoss": true
+  },
+  "materaEligibility": {
+    "stone": {
+      "unit": "block",
+      "blockMaterial": "Stone",
+      "requireFullBlock": true,
+      "explicitAcceptedFamilies": [
+        "natural-rock",
+        "cobblestone",
+        "drystone"
+      ],
+      "rejectLooseItems": true
+    }
   }
 }
