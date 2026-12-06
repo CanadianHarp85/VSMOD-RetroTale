@@ -51,6 +51,6 @@
     "chestAutoUnload": true
   },
   "devoidFuzz": {
-    "dropSource": "void-watcher"
+    "dropSource": "witness"
   }
 }
