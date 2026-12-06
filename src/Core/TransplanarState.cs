@@ -37,6 +37,14 @@ public sealed class TransplanarState
     public bool FullMatera => MateraCategories.All(k => Matera.GetValueOrDefault(k) >= MateraTarget);
     public bool Ready => Repaired && FullMatera && HasSanzu;
 
+    // The game adapter consumes the validated bottled rift only if installation succeeds.
+    public bool TryInstallSanzu()
+    {
+        if (!Repaired || !FullMatera || HasSanzu || Link != null) return false;
+        HasSanzu = true;
+        return true;
+    }
+
     public int ContributeRepair(string category, int offered)
     {
         if (Link != null || !RepairTargets.TryGetValue(category, out int target)) return 0;
@@ -107,6 +115,7 @@ public sealed class TransplanarState
             int amount = Math.Min(current, random.Next(minAmount, maxAmount + 1));
             Matera[category] = current - amount; lost[category] = amount;
         }
+        if (lost.Values.Any(amount => amount > 0)) HasSanzu = false;
         LastWearLink = linkId;
         return lost;
     }
