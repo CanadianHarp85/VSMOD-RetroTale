@@ -1,7 +1,8 @@
 param(
     [string]$VintageStoryPath = $env:VINTAGE_STORY,
     [string]$ManifoldDll,
-    [switch]$RunTests
+    [switch]$RunTests,
+    [switch]$SkipInstall
 )
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
@@ -43,4 +44,19 @@ try {
     } finally { $zip.Dispose() }
     Move-Item -LiteralPath $tmp -Destination $path -Force
     Write-Output $path
+
+    if (!$SkipInstall) {
+        $mods = (Resolve-Path -LiteralPath (Join-Path $env:APPDATA 'VintagestoryData/Mods')).Path
+        $installed = Join-Path $mods ([IO.Path]::GetFileName($path))
+        $expected = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
+        if (!(Test-Path -LiteralPath $installed)) {
+            # Never overwrite or remove an existing file, including an older build with the same name.
+            [IO.File]::Copy($path, $installed, $false)
+        }
+        if (!(Test-Path -LiteralPath $installed -PathType Leaf) -or
+            (Get-FileHash -LiteralPath $installed -Algorithm SHA256).Hash -ne $expected) {
+            throw "Package built, but the existing destination differs and was not overwritten: $installed"
+        }
+        Write-Output "Verified in Mods: $installed"
+    }
 } finally { Pop-Location }
