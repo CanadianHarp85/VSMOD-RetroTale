@@ -108,8 +108,8 @@
     "minimumEidolons": 0
   },
   {
-    "id": "void-islands",
-    "name": "Void Islands",
+    "id": "void-tangle",
+    "name": "Void Tangle",
     "color": "#8a62be",
     "visitMinutes": null,
     "focus": {
@@ -119,7 +119,9 @@
     },
     "kind": "void",
     "bulk": false,
-    "minimumEidolons": 0
+    "minimumEidolons": 0,
+    "terrain": "connected-suspended-branches",
+    "rifts": false
   },
   {
     "id": "cathedral-of-eternity",
@@ -207,5 +209,60 @@
     "giantMushrooms": false,
     "giantRockPillars": true,
     "groundCover": "abundant-blue-moss"
+  },
+  {
+    "id": "voidspires",
+    "name": "Voidspires",
+    "color": "#64518e",
+    "visitMinutes": null,
+    "focus": {
+      "clear-quartz": 8,
+      "temporal-gear": 4,
+      "silver-ingot": 4
+    },
+    "kind": "void",
+    "bulk": false,
+    "minimumEidolons": 0,
+    "terrain": "grounded-tall-narrow-rock-pillars",
+    "rifts": true,
+    "rustCreatureSpawn": "near-active-rifts-only"
+  },
+  {
+    "id": "void-monarchium",
+    "name": "Void Monarchium",
+    "color": "#a65b85",
+    "visitMinutes": null,
+    "focus": {
+      "clear-quartz": 8,
+      "temporal-gear": 4,
+      "devoid-fuzz": 4
+    },
+    "kind": "void",
+    "bulk": false,
+    "minimumEidolons": 0,
+    "terrain": "large-partially-disconnected-rooms",
+    "inhabitants": [
+      "thieflet",
+      "witness",
+      "crumb"
+    ]
+  },
+  {
+    "id": "deserted-valley",
+    "name": "The Deserted Valley",
+    "color": "#d4b477",
+    "visitMinutes": 30,
+    "focus": {
+      "sand": 8,
+      "stone-brick": 4,
+      "clay": 4
+    },
+    "kind": "overworld",
+    "bulk": false,
+    "minimumEidolons": 0,
+    "terrain": "small-desert-deep-valley",
+    "ruinCount": 3,
+    "allowModdedRuins": true,
+    "dayNightCycle": true
   }
 ]
