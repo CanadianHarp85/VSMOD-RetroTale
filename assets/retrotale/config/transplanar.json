@@ -32,6 +32,9 @@
     "overworldTearSeconds": 600,
     "voidCraftOnly": true,
     "resetWhenEmpty": true,
-    "chestAutoUnload": true
+    "chestAutoUnload": true,
+    "columns": 12,
+    "rows": 60,
+    "slots": 720
   }
 }
