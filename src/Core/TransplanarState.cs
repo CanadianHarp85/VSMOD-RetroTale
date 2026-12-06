@@ -94,8 +94,7 @@ public sealed class TransplanarState
     {
         if (id == Guid.Empty || string.IsNullOrWhiteSpace(dimensionCode) ||
             Match(new[] { destination }) == null ||
-            (destination.Kind == "void" ? destination.VisitMinutes != null :
-                destination.VisitMinutes is null or <= 0)) return false;
+            (destination.VisitMinutes is <= 0 || (destination.Kind == "void" && destination.VisitMinutes != null))) return false;
         long? expires = destination.VisitMinutes is int minutes
             ? checked(now + minutes * 60_000L) : null;
         Link = new LinkState(id, destination.Id, dimensionCode, destination.Color, now, expires);
@@ -157,10 +156,14 @@ public static class VisitRules
     public static bool KeepInventory(string destinationKind, bool fellIntoVoid) =>
         !(destinationKind == "void" && fellIntoVoid);
     public static bool ShowGreatHand(string destinationKind) => destinationKind != "void";
+    // For extraction only; this does not govern Stand Resolute ambient apparitions.
+    public static bool ShowExtractionHand(LinkState link, string destinationKind) =>
+        link.ExpiresAtUnixMs.HasValue && ShowGreatHand(destinationKind);
     public static int[] WarningThresholds => new[] { 300, 60, 30, 10 };
-    public static string EntryNotice(string kind) => kind == "void"
+    public static string EntryNotice(string kind, int? visitMinutes = null) => kind == "void"
         ? "No visit time limit. Death keeps items except falling into the Void, which loses items normally."
-        : "Death in this destination retains your items. Falling into the Void is the exception.";
+        : (visitMinutes == null ? "No visit time limit. " : "") +
+          "Death in this destination retains your items. Falling into the Void is the exception.";
 }
 
 // Timer only. Actual storage and transfer must be implemented atomically by the game adapter.
