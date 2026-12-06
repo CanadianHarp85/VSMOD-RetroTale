@@ -152,8 +152,11 @@ public static class VisitRules
 public sealed class LootbagTimer
 {
     public const int Columns = 12;
-    public const int Rows = 60;
+    public const int Rows = 2;
     public const int Slots = Columns * Rows;
+    public const int BloatbagRows = 60;
+    public const int BloatbagSlots = Columns * BloatbagRows;
+    public const int FuzzPerUpgrade = 8;
     public const long TearAfterMs = 600_000;
     public long ElapsedOverworldMs { get; set; }
     public bool Advance(bool hasContents, bool inTrueOverworld, long elapsedMs)
