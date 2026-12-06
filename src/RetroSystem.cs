@@ -20,6 +20,7 @@ public sealed class RetroSystem : ModSystem
     private const string Channel = "retrotale-countdown";
     private IServerNetworkChannel clockChannel = null!;
     private CountdownHud? hud;
+    private ClientAtlasWorkaround? atlasWorkaround;
     private readonly Dictionary<string, (long Sync, long Trace)> lastClock = new();
     private readonly Dictionary<string, object> loadingReturn = new();
     private readonly Dictionary<string, long> retryReturnAt = new();
@@ -37,8 +38,23 @@ public sealed class RetroSystem : ModSystem
     public override double ExecuteOrder() => 1.1;
     public override void Start(ICoreAPI core)
     {
+        // The Normal phase (StartClientSide) follows texture atlas startup.
+        if (core.Side == EnumAppSide.Client) ConfigureClientAtlas();
         core.RegisterBlockClass("RetroTalePlatform", typeof(Platform));
         core.RegisterBlockEntityClass("RetroTaleFocus", typeof(FocusEntity));
+    }
+
+    private void ConfigureClientAtlas()
+    {
+        try
+        {
+            atlasWorkaround = new ClientAtlasWorkaround();
+            Mod.Logger.Notification("Using the main-thread texture-atlas mipmap path for this client session.");
+        }
+        catch (Exception ex)
+        {
+            Mod.Logger.Warning("Could not select the main-thread texture-atlas path. Disable Faster Loading in Vintage Story if atlas loading crashes. {0}", ex.Message);
+        }
     }
 
     public override void StartClientSide(ICoreClientAPI capi)
@@ -112,6 +128,7 @@ public sealed class RetroSystem : ModSystem
     {
         if (manifold != null) manifold.Transitions.PlayerEntered -= OnEnteredDimension;
         death?.Dispose();
+        atlasWorkaround?.Dispose();
         hud?.Dispose();
     }
 
