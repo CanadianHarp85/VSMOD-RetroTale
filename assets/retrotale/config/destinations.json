@@ -129,9 +129,10 @@
     "color": "#e7c44e",
     "visitMinutes": null,
     "focus": {
-      "enlightened-glass": 8,
+      "enlightened-glass": 6,
       "meteoric-iron-plate": 4,
-      "temporal-gear": 4
+      "temporal-gear": 4,
+      "resolute-quince": 2
     },
     "kind": "resolute",
     "bulk": false,
