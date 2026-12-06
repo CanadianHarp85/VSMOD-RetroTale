@@ -1,0 +1,164 @@
+[
+  {
+    "id": "forgotten-township",
+    "name": "Forgotten Township",
+    "color": "#669c57",
+    "visitMinutes": 30,
+    "focus": {
+      "cobblestone": 8,
+      "clay": 4,
+      "flax-fiber": 4
+    },
+    "kind": "overworld",
+    "bulk": false,
+    "minimumEidolons": 0
+  },
+  {
+    "id": "brigand-spire",
+    "name": "Brigand Spire",
+    "color": "#cd702f",
+    "visitMinutes": 30,
+    "focus": {
+      "iron-arrowhead": 8,
+      "leather": 8
+    },
+    "kind": "overworld",
+    "bulk": false,
+    "minimumEidolons": 0
+  },
+  {
+    "id": "chieftains-hold",
+    "name": "Chieftain's Hold",
+    "color": "#b18a48",
+    "visitMinutes": 40,
+    "focus": {
+      "bone": 8,
+      "bronze-ingot": 4,
+      "hide": 4
+    },
+    "kind": "overworld",
+    "bulk": false,
+    "minimumEidolons": 0
+  },
+  {
+    "id": "silent-archive",
+    "name": "Silent Archive",
+    "color": "#e1cba1",
+    "visitMinutes": 30,
+    "focus": {
+      "parchment": 8,
+      "charcoal": 4,
+      "quartz": 4
+    },
+    "kind": "overworld",
+    "bulk": false,
+    "minimumEidolons": 0
+  },
+  {
+    "id": "buried-labyrinth",
+    "name": "Buried Labyrinth",
+    "color": "#9b8870",
+    "visitMinutes": 45,
+    "focus": {
+      "stone-brick": 8,
+      "iron-gear": 4,
+      "rusty-gear": 4
+    },
+    "kind": "dungeon",
+    "bulk": true,
+    "minimumEidolons": 0
+  },
+  {
+    "id": "shattered-depths",
+    "name": "Shattered Depths",
+    "color": "#8b9099",
+    "visitMinutes": 45,
+    "focus": {
+      "cracked-stone-brick": 8,
+      "metal-scrap": 8
+    },
+    "kind": "dungeon",
+    "bulk": false,
+    "minimumEidolons": 0
+  },
+  {
+    "id": "twisted-spire",
+    "name": "Twisted Spire",
+    "color": "#b62e31",
+    "visitMinutes": 45,
+    "focus": {
+      "rusty-gear": 12,
+      "temporal-gear": 4
+    },
+    "kind": "rustworld",
+    "bulk": false,
+    "minimumEidolons": 0
+  },
+  {
+    "id": "hollow-of-rust",
+    "name": "Hollow of Rust",
+    "color": "#9d4d32",
+    "visitMinutes": 60,
+    "focus": {
+      "metal-scrap": 8,
+      "rusty-gear": 8
+    },
+    "kind": "rustworld",
+    "bulk": true,
+    "minimumEidolons": 0
+  },
+  {
+    "id": "void-islands",
+    "name": "Void Islands",
+    "color": "#8a62be",
+    "visitMinutes": null,
+    "focus": {
+      "clear-quartz": 8,
+      "temporal-gear": 4,
+      "gold-ingot": 4
+    },
+    "kind": "void",
+    "bulk": false,
+    "minimumEidolons": 0
+  },
+  {
+    "id": "cathedral-of-eternity",
+    "name": "Cathedral of Eternity",
+    "color": "#e7c44e",
+    "visitMinutes": 30,
+    "focus": {
+      "enlightened-glass": 8,
+      "meteoric-iron-plate": 4,
+      "temporal-gear": 4
+    },
+    "kind": "resolute",
+    "bulk": false,
+    "minimumEidolons": 0
+  },
+  {
+    "id": "arctic-kings-valley",
+    "name": "Arctic King's Valley",
+    "color": "#81cde9",
+    "visitMinutes": 45,
+    "focus": {
+      "glacial-ice": 8,
+      "snow": 4,
+      "rendered-fat": 4
+    },
+    "kind": "overworld",
+    "bulk": false,
+    "minimumEidolons": 0
+  },
+  {
+    "id": "jonas-workshop",
+    "name": "Jonas' Workshop",
+    "color": "#40b8a7",
+    "visitMinutes": 60,
+    "focus": {
+      "jonas-part": 16
+    },
+    "kind": "dungeon",
+    "bulk": false,
+    "minimumEidolons": 4
+  }
+]
