@@ -31,6 +31,21 @@ public class TransplanarTests
         Assert.True(s.TryInstallSanzu());
         Assert.False(s.TryInstallSanzu());
     }
+    [Fact] public void GravelSandIsSeparateAndRequired()
+    {
+        var s = new TransplanarState();
+        Assert.Equal(6, TransplanarState.MateraCategories.Count);
+        foreach (var p in TransplanarState.RepairTargets) s.ContributeRepair(p.Key, p.Value);
+        foreach (var k in TransplanarState.MateraCategories.Where(k => k != "gravel-sand"))
+            s.ContributeMatera(k, 250);
+        Assert.False(s.FullMatera);
+        Assert.False(s.TryInstallSanzu());
+        Assert.Equal(150, s.ContributeMatera("gravel-sand", 150));
+        Assert.Equal(100, s.ContributeMatera("gravel-sand", 150));
+        Assert.Equal(0, s.ContributeMatera("gravel-sand", 1));
+        Assert.Equal(250, s.Matera["stone"]);
+        Assert.True(s.TryInstallSanzu());
+    }
     [Fact] public void RepairsBeforeMateraAndNoOverconsumption()
     {
         var s = new TransplanarState();
