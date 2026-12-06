@@ -264,5 +264,32 @@
     "ruinCount": 3,
     "allowModdedRuins": true,
     "dayNightCycle": true
+  },
+  {
+    "id": "skytedel",
+    "name": "The Skytedel",
+    "color": "#c3d8e5",
+    "visitMinutes": 45,
+    "focus": {
+      "stone-brick": 8,
+      "clear-quartz": 4,
+      "temporal-gear": 4
+    },
+    "kind": "overworld",
+    "bulk": false,
+    "minimumEidolons": 0,
+    "terrain": "flying-terraced-city",
+    "centralCitadel": true,
+    "inhabitants": [
+      "void-creatures",
+      "rust-creatures",
+      "seraph-survivor"
+    ],
+    "seraphSurvivors": 1,
+    "seraphSurvivorHealth": 2,
+    "seraphSurvivorArmor": false,
+    "seraphSurvivorBehavior": "flee-players-and-hostile-mobs",
+    "gardens": true,
+    "fruitBearingTrees": true
   }
 ]
