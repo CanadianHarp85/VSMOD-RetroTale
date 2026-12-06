@@ -23,5 +23,6 @@
   "notice-sanzu-lost": "Matera has fallen below the required threshold and the Sanzu Rift has collapsed. Replenish Matera and install a new Bottled Sanzu Rift.",
   "entity-crumb": "Crumb",
   "notice-sanzu-retained": "Matera was disturbed, but enough remains to sustain the Sanzu Rift.",
-  "entity-seraphsurvivor": "Seraph Survivor"
+  "entity-seraphsurvivor": "Seraph Survivor",
+  "notice-untimed": "No visit time limit. Return through the designated exit. Death in this destination retains your items."
 }
