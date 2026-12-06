@@ -316,5 +316,33 @@
       "exclusiveInhabitant": "bulk",
       "bulkCount": 1
     }
+  },
+  {
+    "id": "evergrowth",
+    "name": "Evergrowth",
+    "color": "#e6d69a",
+    "visitMinutes": 43,
+    "focus": {
+      "enlightened-glass": 8,
+      "copper-ingot": 4,
+      "temporal-gear": 4
+    },
+    "kind": "resolute",
+    "bulk": false,
+    "minimumEidolons": 0,
+    "terrain": "jungle-ziggurat-exposed-coliseum",
+    "rustCreatures": false,
+    "archvalkoyevCount": 2,
+    "seraphArmor": "copper",
+    "chestWitnessRadius": {
+      "seraph": 8,
+      "valkoyev": 12
+    },
+    "chestRepeatWindowMinutes": 10,
+    "fauna": [
+      "white-elk",
+      "wild-moose"
+    ],
+    "centerpiece": "resolute-quince"
   }
 ]
