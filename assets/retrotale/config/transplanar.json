@@ -34,7 +34,23 @@
     "resetWhenEmpty": true,
     "chestAutoUnload": true,
     "columns": 12,
+    "rows": 2,
+    "slots": 24
+  },
+  "bloatbag": {
+    "columns": 12,
     "rows": 60,
-    "slots": 720
+    "slots": 720,
+    "scrollable": true,
+    "upgrade": {
+      "lootbag": 1,
+      "devoidFuzz": 8
+    },
+    "overworldTearSeconds": 600,
+    "resetWhenEmpty": true,
+    "chestAutoUnload": true
+  },
+  "devoidFuzz": {
+    "dropSource": "void-watcher"
   }
 }
