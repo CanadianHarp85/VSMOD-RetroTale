@@ -20,34 +20,41 @@
       "dynamictransplanar-nw"
     ]
   },
-  "blockmaterial": "Stone",
+  "blockmaterial": "Metal",
+  "placedPriorityInteract": true,
   "drawtype": "JSON",
   "shape": {
     "base": "block/dynamictransplanar-{part}"
   },
   "textures": {
-    "stone": {
-      "base": "game:block/stone/cobblestone/granite1"
+    "frame": {
+      "base": "game:block/metal/tarnished/sheet/iron1"
     },
-    "copper": {
-      "base": "game:block/metal/ingot/copper"
+    "trim": {
+      "base": "game:block/metal/tarnished/sheet/copper1"
     },
-    "well": {
-      "base": "game:block/stone/cobblestone/andesite1"
+    "panel": {
+      "base": "block/dt/{part}"
+    },
+    "charge": {
+      "base": "block/dt/charge"
+    },
+    "circuit": {
+      "base": "block/dt/circuit"
     }
   },
   "sideopaque": {
     "all": false
   },
   "sidesolid": {
-    "all": true
+    "all": false
   },
   "collisionBox": {
     "x1": 0,
     "y1": 0,
     "z1": 0,
     "x2": 1,
-    "y2": 1,
+    "y2": 0.1875,
     "z2": 1
   },
   "selectionBox": {
@@ -55,7 +62,7 @@
     "y1": 0,
     "z1": 0,
     "x2": 1,
-    "y2": 1,
+    "y2": 0.1875,
     "z2": 1
   },
   "resistance": 4,

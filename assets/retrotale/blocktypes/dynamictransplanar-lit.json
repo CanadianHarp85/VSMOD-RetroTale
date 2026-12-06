@@ -1,0 +1,74 @@
+{
+  "code": "dynamictransplanar-lit",
+  "class": "RetroTaleDynamicPlatform",
+  "variantgroups": [
+    {
+      "code": "part",
+      "states": [
+        "nw",
+        "ne",
+        "sw",
+        "se"
+      ]
+    }
+  ],
+  "entityClassByType": {
+    "*-nw": "RetroTaleFocus"
+  },
+  "creativeinventory": {},
+  "blockmaterial": "Metal",
+  "placedPriorityInteract": true,
+  "drawtype": "JSON",
+  "shape": {
+    "base": "block/dynamictransplanar-lit-{part}"
+  },
+  "textures": {
+    "frame": {
+      "base": "game:block/metal/tarnished/sheet/iron1"
+    },
+    "trim": {
+      "base": "game:block/metal/tarnished/sheet/copper1"
+    },
+    "panel": {
+      "base": "block/dt/{part}-lit"
+    },
+    "charge": {
+      "base": "block/dt/charge"
+    },
+    "circuit": {
+      "base": "block/dt/circuit"
+    }
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "collisionBox": {
+    "x1": 0,
+    "y1": 0,
+    "z1": 0,
+    "x2": 1,
+    "y2": 0.1875,
+    "z2": 1
+  },
+  "selectionBox": {
+    "x1": 0,
+    "y1": 0,
+    "z1": 0,
+    "x2": 1,
+    "y2": 0.1875,
+    "z2": 1
+  },
+  "resistance": 4,
+  "dropsByType": {
+    "*-nw": [
+      {
+        "type": "block",
+        "code": "dynamictransplanar-nw"
+      }
+    ],
+    "*": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "code": "apportationdirective",
+  "class": "RetroTaleDirective",
+  "maxstacksize": 1,
+  "creativeinventory": {},
+  "shape": {
+    "base": "game:item/lore/scroll-unbound"
+  },
+  "textures": {
+    "scrolls-rotten": {
+      "base": "game:item/lore/scrolls-rotten"
+    }
+  },
+  "guiTransform": {
+    "rotation": {
+      "x": 20,
+      "y": -28,
+      "z": -28
+    },
+    "scale": 1.7
+  }
+}

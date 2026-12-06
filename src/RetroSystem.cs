@@ -44,6 +44,7 @@ public sealed class RetroSystem : ModSystem
         if (core.Side == EnumAppSide.Client) ConfigureClientAtlas();
         core.RegisterBlockClass("RetroTalePlatform", typeof(Platform));
         core.RegisterBlockClass("RetroTaleDynamicPlatform", typeof(DynamicPlatform));
+        core.RegisterItemClass("RetroTaleDirective", typeof(Directive));
         core.RegisterBlockEntityClass("RetroTaleFocus", typeof(FocusEntity));
     }
 
@@ -361,7 +362,8 @@ public sealed class RetroSystem : ModSystem
                 ? dynamicPart.GetFocus(api.World.BlockAccessor, feet)
                 : block.Code == PlatformCode ? api.World.BlockAccessor.GetBlockEntity(feet) as FocusEntity : null;
             if (!entity.OnGround || pos.Dimension != 0 || focus == null ||
-                (focus.IsDynamic && !DynamicPlatform.IsComplete(api.World.BlockAccessor, focus.Pos)))
+                (focus.IsDynamic && (!DynamicPlatform.OnSurface(feet.Y, pos.Y) ||
+                    !DynamicPlatform.IsComplete(api.World.BlockAccessor, focus.Pos))))
             {
                 tracker.Reset();
                 continue;

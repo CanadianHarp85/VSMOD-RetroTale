@@ -30,5 +30,11 @@
   "block-dynamictransplanar-nw": "Dynamic Transplanar",
   "block-dynamictransplanar-ne": "Dynamic Transplanar",
   "block-dynamictransplanar-sw": "Dynamic Transplanar",
-  "block-dynamictransplanar-se": "Dynamic Transplanar"
+  "block-dynamictransplanar-se": "Dynamic Transplanar",
+  "block-dynamictransplanar-lit-nw": "Dynamic Transplanar",
+  "block-dynamictransplanar-lit-ne": "Dynamic Transplanar",
+  "block-dynamictransplanar-lit-sw": "Dynamic Transplanar",
+  "block-dynamictransplanar-lit-se": "Dynamic Transplanar",
+  "item-apportationdirective": "Scroll of Apportation Directive",
+  "item-apportationdirective-township": "Scroll of Apportation Directive (Forgotten Township)"
 }

@@ -7,9 +7,18 @@ namespace RetroTale;
 public sealed class DynamicPlatform : Block
 {
     internal const string Family = "dynamictransplanar-";
+    internal const double SurfaceHeight = 3d / 16;
+    internal static bool OnSurface(int blockY, double feetY) => Math.Abs(feetY - blockY - SurfaceHeight) <= .08;
     private static readonly (int X, int Z, string Part)[] Parts =
         [(0, 0, "nw"), (1, 0, "ne"), (0, 1, "sw"), (1, 1, "se")];
     private static readonly HashSet<(IWorldAccessor World, int X, int Y, int Z, int Dimension)> Removing = new();
+
+    public override void OnLoaded(ICoreAPI api)
+    {
+        base.OnLoaded(api);
+        // A crouching player feeding Matera should interact before the engine tries placing the held block.
+        PlacedPriorityInteract = true;
+    }
 
     private string Part => Variant["part"];
     private BlockPos Anchor(BlockPos at)
@@ -20,10 +29,27 @@ public sealed class DynamicPlatform : Block
 
     private static BlockPos At(BlockPos at, int x, int z) => new(at.X + x, at.Y, at.Z + z, at.dimension);
     internal FocusEntity? GetFocus(IBlockAccessor acc, BlockPos at) => acc.GetBlockEntity(Anchor(at)) as FocusEntity;
-    private static AssetLocation CodeFor(string part) => new("retrotale", Family + part);
+    private static AssetLocation CodeFor(string part, bool lit = false) =>
+        new("retrotale", Family + (lit ? "lit-" : "") + part);
+
+    private static bool IsPart(Block block, string part) =>
+        block.Code == CodeFor(part) || block.Code == CodeFor(part, true);
 
     internal static bool IsComplete(IBlockAccessor acc, BlockPos anchor) =>
-        Parts.All(p => acc.GetBlock(At(anchor, p.X, p.Z)).Code == CodeFor(p.Part));
+        Parts.All(p => IsPart(acc.GetBlock(At(anchor, p.X, p.Z)), p.Part));
+
+    internal static void SetDialedAppearance(IWorldAccessor world, BlockPos anchor, bool lit)
+    {
+        var acc = world.BlockAccessor;
+        if (!IsComplete(acc, anchor)) return;
+        foreach (var part in Parts)
+        {
+            var at = At(anchor, part.X, part.Z);
+            var code = CodeFor(part.Part, lit);
+            if (acc.GetBlock(at).Code != code && world.GetBlock(code) is { } replacement)
+                acc.ExchangeBlock(replacement.Id, at);
+        }
+    }
 
     public override bool TryPlaceBlock(IWorldAccessor world, IPlayer byPlayer, ItemStack stack, BlockSelection selection,
         ref string failureCode)
@@ -93,7 +119,7 @@ public sealed class DynamicPlatform : Block
             foreach (var p in Parts)
             {
                 var at = At(anchor, p.X, p.Z);
-                if ((at.X != pos.X || at.Z != pos.Z) && world.BlockAccessor.GetBlock(at).Code == CodeFor(p.Part))
+                if ((at.X != pos.X || at.Z != pos.Z) && IsPart(world.BlockAccessor.GetBlock(at), p.Part))
                     world.BlockAccessor.SetBlock(0, at);
             }
         }

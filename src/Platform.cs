@@ -19,7 +19,7 @@ public sealed class Platform : Block
 public sealed class FocusEntity : BlockEntity
 {
     private readonly TransplanarState state = new();
-    private static readonly DestinationDefinition Township = new("forgotten-township", "Forgotten Township", "#669c57", 11,
+    private static readonly DestinationDefinition Township = new(Directive.TownshipId, "Forgotten Township", "#669c57", 11,
         new() { ["cobblestone"] = 8, ["clay"] = 4, ["flax-fiber"] = 4 }, "overworld");
     internal bool IsDynamic => Block?.Code.Path.StartsWith(DynamicPlatform.Family, StringComparison.Ordinal) == true;
     internal Guid? LinkId => state.Link?.Id;
@@ -33,15 +33,21 @@ public sealed class FocusEntity : BlockEntity
             if (!IsDynamic)
                 return items.Count == 16 && items.Count(i => FocusCategory(i) == "cobblestone") == 8 &&
                     items.Count(i => FocusCategory(i) == "clay") == 4 && items.Count(i => FocusCategory(i) == "flax-fiber") == 4;
-            if (!state.Ready || items.Count != TransplanarState.ChannelCount) return false;
-            var match = new TransplanarState { Repairs = state.Repairs, Matera = state.Matera, HasSanzu = state.HasSanzu,
-                Focus = DescribeFocus() };
-            return match.Match([Township]) != null;
+            return MatchesCandidate(items);
         }
     }
 
-    private List<FocusItem> DescribeFocus() =>
-        items.Select(i => new FocusItem(i.Collectible.Code.ToString(), FocusCategory(i) ?? "unmatched")).ToList();
+    private bool MatchesCandidate(IReadOnlyList<ItemStack> candidate)
+    {
+        if (!state.Ready || candidate.Count != TransplanarState.ChannelCount ||
+            candidate.Any(s => s.StackSize != 1)) return false;
+        var match = new TransplanarState { Repairs = state.Repairs, Matera = state.Matera, HasSanzu = state.HasSanzu,
+            Focus = DescribeFocus(candidate) };
+        return match.Match([Township]) != null;
+    }
+
+    private static List<FocusItem> DescribeFocus(IEnumerable<ItemStack> focus) =>
+        focus.Select(i => new FocusItem(i.Collectible.Code.ToString(), FocusCategory(i) ?? "unmatched")).ToList();
 
     private static string? FocusCategory(ItemStack i) =>
         Is(i, "cobblestone-", true) ? "cobblestone" : Is(i, "clay-", false) ? "clay" :
@@ -59,8 +65,10 @@ public sealed class FocusEntity : BlockEntity
         if (api.Side == EnumAppSide.Server) RegisterGameTickListener(_ =>
         {
             Expire(RetroSystem.Now);
+            if (IsDynamic) DynamicPlatform.SetDialedAppearance(Api.World, Pos, Matched || Deadline != 0);
             if (!Matched && Deadline == 0) return;
-            var a = new Vec3d(Pos.X + .12, Pos.InternalY + 1.02, Pos.Z + .12);
+            double surface = IsDynamic ? DynamicPlatform.SurfaceHeight : 1;
+            var a = new Vec3d(Pos.X + .12, Pos.InternalY + surface + .02, Pos.Z + .12);
             Api.World.SpawnParticles(4, ColorUtil.ToRgba(255, 0x66, 0x9c, 0x57), a, a.Clone().Add(.76, .1, .76),
                 new Vec3f(-.1f, .1f, -.1f), new Vec3f(.1f, .45f, .1f), .7f, 0, .12f);
         }, 400);
@@ -75,6 +83,21 @@ public sealed class FocusEntity : BlockEntity
         if (IsDynamic && !slot.Empty)
         {
             var stack = slot.Itemstack;
+            if (stack.Collectible.Code.ToString() == "game:paper-parchment")
+            {
+                if (TryInscribe(slot) is { } directive)
+                {
+                    if (slot.Empty) { slot.Itemstack = directive; slot.MarkDirty(); }
+                    else if (!player.InventoryManager.TryGiveItemstack(directive, true) && directive.StackSize > 0)
+                        Api.World.SpawnItemEntity(directive, Pos.ToVec3d().Add(.5, DynamicPlatform.SurfaceHeight, .5));
+                }
+                return;
+            }
+            if (stack.Item is Directive)
+            {
+                if (TryRedeem(slot)) PlayDialedSound();
+                return;
+            }
             if (MateraInputs.Repair(stack) is { } repair)
             {
                 Take(slot, state.ContributeRepair(repair, stack.StackSize));
@@ -115,8 +138,37 @@ public sealed class FocusEntity : BlockEntity
         }
         else return;
         Refresh();
-        if (!wasMatched && Matched)
-            Api.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/translocate-active"), Pos.X + .5, Pos.InternalY + 1, Pos.Z + .5, null, false, 18);
+        if (!wasMatched && Matched) PlayDialedSound();
+    }
+
+    private void PlayDialedSound() =>
+        Api.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/translocate-active"),
+            Pos.X + .5, Pos.InternalY + (IsDynamic ? DynamicPlatform.SurfaceHeight : 1), Pos.Z + .5, null, false, 18);
+
+    internal ItemStack? TryInscribe(ItemSlot paper)
+    {
+        if (Api.Side != EnumAppSide.Server || !IsDynamic || Deadline != 0 || !Matched ||
+            paper.Empty || paper.Itemstack.Collectible.Code.ToString() != "game:paper-parchment" ||
+            Directive.Inscribe(Api.World, items) is not { } output) return null;
+
+        paper.TakeOut(1);
+        items.Clear();
+        paper.MarkDirty();
+        Refresh();
+        return output;
+    }
+
+    internal bool TryRedeem(ItemSlot scroll)
+    {
+        if (Api.Side != EnumAppSide.Server || !IsDynamic || Deadline != 0 || !state.Ready ||
+            items.Count != 0 || scroll.Empty || Directive.Read(Api.World, scroll.Itemstack) is not { } restored ||
+            !MatchesCandidate(restored)) return false;
+
+        scroll.TakeOut(1);
+        items = restored;
+        scroll.MarkDirty();
+        Refresh();
+        return true;
     }
 
     private void Take(ItemSlot slot, int count)
@@ -135,12 +187,12 @@ public sealed class FocusEntity : BlockEntity
 
     private void ShowFilledChannels()
     {
-        double[] along = [.28, .70, 1.30, 1.72];
+        double[] along = [.40, .80, 1.20, 1.60];
         for (int i = 0; i < items.Count; i++)
         {
             double u = along[i % 4];
-            var (x, z) = (i / 4) switch { 0 => (u, .16), 1 => (1.84, u), 2 => (2 - u, 1.84), _ => (.16, 2 - u) };
-            var p = new Vec3d(Pos.X + x - .02, Pos.InternalY + 1.03, Pos.Z + z - .02);
+            var (x, z) = (i / 4) switch { 0 => (u, .12), 1 => (1.88, u), 2 => (2 - u, 1.88), _ => (.12, 2 - u) };
+            var p = new Vec3d(Pos.X + x - .02, Pos.InternalY + DynamicPlatform.SurfaceHeight + .03, Pos.Z + z - .02);
             Api.World.SpawnParticles(2, ColorUtil.ToRgba(255, 225, 168, 78), p, p.Clone().Add(.04, .02, .04),
                 new Vec3f(), new Vec3f(0, .05f, 0), .58f, 0, .09f);
         }
@@ -150,7 +202,7 @@ public sealed class FocusEntity : BlockEntity
     {
         if (IsDynamic)
         {
-            state.Focus = DescribeFocus();
+            state.Focus = DescribeFocus(items);
             if (!state.CommitLink(Township, Guid.NewGuid(), "retrotale:township",
                 deadline - VisitCountdown.DurationMilliseconds)) return null;
         }
@@ -209,6 +261,7 @@ public sealed class FocusEntity : BlockEntity
                     : "Bottled Sanzu Rift required after repairs and Matera.");
         }
         if (Matched || Deadline > RetroSystem.Now) text.AppendLine("Forgotten Township");
+        if (IsDynamic && Matched && Deadline == 0) text.AppendLine("Right-click with parchment to inscribe a directive.");
     }
 
     public override void ToTreeAttributes(ITreeAttribute tree)
