@@ -1,0 +1,28 @@
+{
+  "code": "materacontainer-dormant",
+  "class": "RetroTaleMateraContainer",
+  "maxstacksize": 1,
+  "creativeinventory": {},
+  "shape": {
+    "base": "item/materacontainer"
+  },
+  "textures": {
+    "frame": {
+      "base": "game:block/metal/tarnished/sheet/iron1"
+    },
+    "trim": {
+      "base": "game:block/metal/tarnished/sheet/copper1"
+    },
+    "core": {
+      "base": "game:block/metal/corroded/normal3"
+    }
+  },
+  "guiTransform": {
+    "rotation": {
+      "x": -20,
+      "y": 28,
+      "z": 0
+    },
+    "scale": 1.1
+  }
+}

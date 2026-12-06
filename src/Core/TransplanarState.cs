@@ -60,6 +60,13 @@ public sealed class TransplanarState
         if (!Repaired || Link != null || !MateraCategories.Contains(category)) return 0;
         return Contribute(Matera, category, MateraTarget, offered);
     }
+    public bool ReplenishMatera()
+    {
+        if (!Repaired || Link != null) return false;
+        foreach (string category in MateraCategories) Matera[category] = MateraTarget;
+        return true;
+    }
+
     private static int Contribute(Dictionary<string, int> target, string category, int max, int offered)
     {
         int current = Math.Clamp(target.GetValueOrDefault(category), 0, max);

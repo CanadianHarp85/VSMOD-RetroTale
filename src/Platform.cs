@@ -83,6 +83,12 @@ public sealed class FocusEntity : BlockEntity
         if (IsDynamic && !slot.Empty)
         {
             var stack = slot.Itemstack;
+            if (stack.Collectible.Code.ToString() == MateraContainerItem.CompletedCode)
+            {
+                if (state.MateraTotal < TransplanarState.MateraTarget * TransplanarState.MateraCategories.Count &&
+                    state.ReplenishMatera()) Refresh();
+                return;
+            }
             if (stack.Collectible.Code.ToString() == "game:paper-parchment")
             {
                 if (TryInscribe(slot) is { } directive)
