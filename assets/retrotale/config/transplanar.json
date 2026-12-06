@@ -10,7 +10,8 @@
     "water": 250,
     "rot": 250,
     "mushrooms": 250,
-    "gravel-sand": 250
+    "gravel-sand": 250,
+    "nature": 250
   },
   "focusChannels": 16,
   "sneakSeconds": 3,
@@ -79,6 +80,19 @@
       ],
       "mixedContributions": true,
       "rejectLooseItems": true
+    },
+    "nature": {
+      "unit": "item",
+      "acceptedFamilies": [
+        "herbs",
+        "flowers",
+        "cattails"
+      ],
+      "excludedFamilies": [
+        "dry-grass",
+        "mushrooms"
+      ],
+      "mixedContributions": true
     }
   }
 }
