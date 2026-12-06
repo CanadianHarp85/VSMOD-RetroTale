@@ -160,5 +160,17 @@
     "kind": "dungeon",
     "bulk": false,
     "minimumEidolons": 4
+  },
+  {
+    "id": "mycodom",
+    "name": "Mycodom",
+    "color": "#709a68",
+    "visitMinutes": 40,
+    "focus": {
+      "mushrooms": 16
+    },
+    "kind": "fungal",
+    "bulk": false,
+    "minimumEidolons": 0
   }
 ]
