@@ -19,6 +19,8 @@
   "itemdesc-apportationdirective": "A single-use record of a dimensional focus. Use on a ready Dynamic Transplanar to restore the encoded focus items.",
   "notice-dialed": "Destination dialed: {0}",
   "notice-directive-invalid": "This directive cannot be applied to this platform.",
-  "notice-sanzu-matera": "Complete all Matera reserves before installing a Bottled Sanzu Rift.",
-  "notice-sanzu-lost": "The Matera has been disturbed and the Sanzu Rift has collapsed. Replenish the Matera and install a new Bottled Sanzu Rift."
+  "notice-sanzu-matera": "Supply at least 1,250 Matera across five or more reserves before installing a Bottled Sanzu Rift.",
+  "notice-sanzu-lost": "Matera has fallen below the required threshold and the Sanzu Rift has collapsed. Replenish Matera and install a new Bottled Sanzu Rift.",
+  "entity-crumb": "Crumb",
+  "notice-sanzu-retained": "Matera was disturbed, but enough remains to sustain the Sanzu Rift."
 }
