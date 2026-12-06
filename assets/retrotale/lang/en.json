@@ -24,5 +24,7 @@
   "entity-crumb": "Crumb",
   "notice-sanzu-retained": "Matera was disturbed, but enough remains to sustain the Sanzu Rift.",
   "entity-seraphsurvivor": "Seraph Survivor",
-  "notice-untimed": "No visit time limit. Return through the designated exit. Death in this destination retains your items."
+  "notice-untimed": "No visit time limit. Return through the designated exit. Death in this destination retains your items.",
+  "block-transplanar": "Transplanar Platform",
+  "block-returnpad": "Township Return Pad"
 }

@@ -15,8 +15,6 @@
   "requiredOnServer": true,
   "dependencies": {
     "game": "1.22.7",
-    "manifold": "0.6.1",
-    "chart": "",
-    "standresolute": "1.2.0"
+    "manifold": "0.6.1"
   }
 }

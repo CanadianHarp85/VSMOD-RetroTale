@@ -1,0 +1,15 @@
+{
+  "code": "returnpad",
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  },
+  "blockmaterial": "Stone",
+  "drawtype": "Cube",
+  "textures": {
+    "all": {
+      "base": "game:block/stone/cobblestone/andesite1"
+    }
+  }
+}
