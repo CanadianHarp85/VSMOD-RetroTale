@@ -4,5 +4,11 @@
   "blockdesc-dynamictransplanar": "A dormant dimensional platform. Repair it, contribute materials, install a Bottled Sanzu Rift, then insert focus items.",
   "notice-entry": "Death here retains all items. Exception: falling into the Void loses items normally.",
   "notice-extraction": "The Great Hand is pulling you back.",
-  "notice-void": "The Void has no time limit. Find your own return route. Falling into the Void loses items normally."
+  "notice-void": "The Void has no time limit. Find your own return route. Falling into the Void loses items normally.",
+  "item-lootbag": "Lootbag",
+  "item-bloatbag": "Bloatbag",
+  "item-devoidfuzz": "Devoid Fuzz",
+  "itemdesc-lootbag": "A Void-crafted bag with 24 slots.",
+  "itemdesc-bloatbag": "An expanded Void bag with 720 slots.",
+  "itemdesc-devoidfuzz": "Otherworldly fibers shed by Void Watchers."
 }
