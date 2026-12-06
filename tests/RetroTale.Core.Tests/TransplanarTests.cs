@@ -31,10 +31,24 @@ public class TransplanarTests
         Assert.True(s.TryInstallSanzu());
         Assert.False(s.TryInstallSanzu());
     }
+    [Fact] public void NatureIsSeparateAndRequired()
+    {
+        var s = new TransplanarState();
+        foreach (var p in TransplanarState.RepairTargets) s.ContributeRepair(p.Key, p.Value);
+        foreach (var k in TransplanarState.MateraCategories.Where(k => k != "nature"))
+            s.ContributeMatera(k, 250);
+        Assert.False(s.FullMatera);
+        Assert.False(s.TryInstallSanzu());
+        Assert.Equal(200, s.ContributeMatera("nature", 200));
+        Assert.Equal(50, s.ContributeMatera("nature", 100));
+        Assert.Equal(0, s.ContributeMatera("nature", 1));
+        Assert.Equal(250, s.Matera["mushrooms"]);
+        Assert.True(s.TryInstallSanzu());
+    }
     [Fact] public void GravelSandIsSeparateAndRequired()
     {
         var s = new TransplanarState();
-        Assert.Equal(6, TransplanarState.MateraCategories.Count);
+        Assert.Equal(7, TransplanarState.MateraCategories.Count);
         foreach (var p in TransplanarState.RepairTargets) s.ContributeRepair(p.Key, p.Value);
         foreach (var k in TransplanarState.MateraCategories.Where(k => k != "gravel-sand"))
             s.ContributeMatera(k, 250);
