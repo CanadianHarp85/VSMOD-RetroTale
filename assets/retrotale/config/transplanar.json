@@ -1,0 +1,37 @@
+{
+  "repair": {
+    "temporal-gear": 2,
+    "metal-parts": 5,
+    "metal-scrap": 15
+  },
+  "matera": {
+    "soil": 250,
+    "stone": 250,
+    "water": 250,
+    "rot": 250,
+    "mushrooms": 250
+  },
+  "focusChannels": 16,
+  "sneakSeconds": 3,
+  "warningSeconds": [
+    300,
+    60,
+    30,
+    10
+  ],
+  "freshDestinationPerLink": true,
+  "retainInventoryExceptVoidFall": true,
+  "forcedExtractionWear": {
+    "minCategories": 1,
+    "maxCategories": 3,
+    "minAmount": 10,
+    "maxAmount": 50,
+    "oncePerLink": true
+  },
+  "lootbag": {
+    "overworldTearSeconds": 600,
+    "voidCraftOnly": true,
+    "resetWhenEmpty": true,
+    "chestAutoUnload": true
+  }
+}
