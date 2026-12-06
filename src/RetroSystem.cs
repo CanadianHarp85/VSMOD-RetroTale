@@ -25,6 +25,8 @@ public sealed class RetroSystem : ModSystem
     private readonly Dictionary<string, object> loadingReturn = new();
     private readonly Dictionary<string, long> retryReturnAt = new();
     private const string SaveKey = "retrotale-visits-v1";
+    private const string WearKey = "retrotale-wear-v2";
+    private Dictionary<Guid, bool> extractionWear = new();
     private static readonly Guid ReturnSession = new("853c2610-3db7-434b-b4d5-cb04458b6782");
     private ICoreServerAPI api = null!;
     private IManifoldServer manifold = null!;
@@ -41,6 +43,7 @@ public sealed class RetroSystem : ModSystem
         // The Normal phase (StartClientSide) follows texture atlas startup.
         if (core.Side == EnumAppSide.Client) ConfigureClientAtlas();
         core.RegisterBlockClass("RetroTalePlatform", typeof(Platform));
+        core.RegisterBlockClass("RetroTaleDynamicPlatform", typeof(DynamicPlatform));
         core.RegisterBlockEntityClass("RetroTaleFocus", typeof(FocusEntity));
     }
 
@@ -108,6 +111,8 @@ public sealed class RetroSystem : ModSystem
         {
             var data = api.WorldManager.SaveGame.GetData(SaveKey);
             if (data != null) visits = JsonSerializer.Deserialize<Dictionary<string, ReturnVisit>>(data) ?? new();
+            var wear = api.WorldManager.SaveGame.GetData(WearKey);
+            if (wear != null) extractionWear = JsonSerializer.Deserialize<Dictionary<Guid, bool>>(wear) ?? new();
             Mod.Logger.Notification("[visit debug] Loaded {0} visitor records", visits.Count);
         };
         api.Event.GameWorldSave += SaveVisits;
@@ -168,8 +173,22 @@ public sealed class RetroSystem : ModSystem
     private static string At(int dimension, double x, double y, double z) =>
         FormattableString.Invariant($"dim={dimension} x={x:0.###} y={y:0.###} z={z:0.###}");
 
-    private void SaveVisits() =>
+    private void SaveVisits()
+    {
         api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(visits));
+        api.WorldManager.SaveGame.StoreData(WearKey, JsonSerializer.SerializeToUtf8Bytes(extractionWear));
+    }
+
+    internal bool ShouldChargeWear(Guid link, long now) =>
+        !extractionWear.GetValueOrDefault(link) &&
+        (extractionWear.ContainsKey(link) || visits.Values.Any(v => v.RequiresWear(link, now)));
+
+    internal void AcknowledgeWear(Guid link)
+    {
+        if (visits.Values.Any(v => v.LinkId == link)) extractionWear[link] = true;
+        else extractionWear.Remove(link);
+        SaveVisits();
+    }
 
     private void DriveReturn(IServerPlayer player, ReturnVisit visit)
     {
@@ -180,6 +199,8 @@ public sealed class RetroSystem : ModSystem
         {
             Trace(player, $"actual arrival [{At(pos.Dimension, pos.X, pos.Y, pos.Z)}] confirmed; clearing record", visit);
             visits.Remove(uid);
+            if (visit.LinkId is { } link && extractionWear.GetValueOrDefault(link) &&
+                !visits.Values.Any(v => v.LinkId == link)) extractionWear.Remove(link);
             retryReturnAt.Remove(uid);
             lastClock.Remove(uid);
             SaveVisits();
@@ -251,6 +272,7 @@ public sealed class RetroSystem : ModSystem
                 var floor = new BlockPos(visit.X + dx, visit.Y + dy, visit.Z + dz, visit.Dimension);
                 var feet = floor.UpCopy();
                 var head = feet.UpCopy();
+                if (visit.OnPlatform(feet.X, feet.Z)) continue;
                 if (!acc.IsValidPos(floor) || !acc.IsValidPos(head) ||
                     !acc.GetBlock(floor, BlockLayersAccess.Solid).SideSolid[BlockFacing.UP.Index] ||
                     acc.GetBlock(feet, BlockLayersAccess.Solid).Id != 0 ||
@@ -335,12 +357,16 @@ public sealed class RetroSystem : ModSystem
                 else tracker.Reset();
                 continue;
             }
-            if (!entity.OnGround || pos.Dimension != 0 || block.Code != PlatformCode ||
-                api.World.BlockAccessor.GetBlockEntity(feet) is not FocusEntity focus)
+            FocusEntity? focus = block is DynamicPlatform dynamicPart
+                ? dynamicPart.GetFocus(api.World.BlockAccessor, feet)
+                : block.Code == PlatformCode ? api.World.BlockAccessor.GetBlockEntity(feet) as FocusEntity : null;
+            if (!entity.OnGround || pos.Dimension != 0 || focus == null ||
+                (focus.IsDynamic && !DynamicPlatform.IsComplete(api.World.BlockAccessor, focus.Pos)))
             {
                 tracker.Reset();
                 continue;
             }
+            key = $"{focus.Pos.dimension}/{focus.Pos.X}/{focus.Pos.Y}/{focus.Pos.Z}";
             focus.Expire(now);
             if (focus.Deadline == 0 && !focus.Matched) { tracker.Reset(); continue; }
             if (tracker.Update(focus.Session, key, true, elapsed)) Enter(player, feet, focus);
@@ -374,6 +400,8 @@ public sealed class RetroSystem : ModSystem
         Trace(player, $"original DT [{At(original.dimension, original.X, original.Y, original.Z)}] sampled feet [{At(pos.dimension, pos.X, pos.Y, pos.Z)}]", visit);
         var consumed = opening ? focus.Open(deadline) : null;
         var previous = visits.GetValueOrDefault(uid);
+        if (opening && consumed == null) return;
+        visit = visit with { LinkId = focus.LinkId };
         visits[uid] = visit;
         lastClock.Remove(uid);
         Trace(player, opening ? "opening shared link" : "re-entry using existing shared link", visit);
@@ -398,6 +426,7 @@ public sealed class RetroSystem : ModSystem
     {
         var pending = visit.Begin(reason);
         visits[player.PlayerUID] = pending;
+        if (reason == ReturnReason.Expiry && pending.LinkId is { } link) extractionWear.TryAdd(link, false);
         SaveVisits();
         var worldSpawn = api.World.DefaultSpawnPosition;
         var origin = manifold.Transitions.GetOrigin(player);

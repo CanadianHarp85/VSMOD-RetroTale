@@ -1,0 +1,71 @@
+{
+  "code": "dynamictransplanar",
+  "class": "RetroTaleDynamicPlatform",
+  "variantgroups": [
+    {
+      "code": "part",
+      "states": [
+        "nw",
+        "ne",
+        "sw",
+        "se"
+      ]
+    }
+  ],
+  "entityClassByType": {
+    "*-nw": "RetroTaleFocus"
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "dynamictransplanar-nw"
+    ]
+  },
+  "blockmaterial": "Stone",
+  "drawtype": "JSON",
+  "shape": {
+    "base": "block/dynamictransplanar-{part}"
+  },
+  "textures": {
+    "stone": {
+      "base": "game:block/stone/cobblestone/granite1"
+    },
+    "copper": {
+      "base": "game:block/metal/ingot/copper"
+    },
+    "well": {
+      "base": "game:block/stone/cobblestone/andesite1"
+    }
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "collisionBox": {
+    "x1": 0,
+    "y1": 0,
+    "z1": 0,
+    "x2": 1,
+    "y2": 1,
+    "z2": 1
+  },
+  "selectionBox": {
+    "x1": 0,
+    "y1": 0,
+    "z1": 0,
+    "x2": 1,
+    "y2": 1,
+    "z2": 1
+  },
+  "resistance": 4,
+  "dropsByType": {
+    "*-nw": [
+      {
+        "type": "block",
+        "code": "dynamictransplanar-nw"
+      }
+    ],
+    "*": []
+  }
+}

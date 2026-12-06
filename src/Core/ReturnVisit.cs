@@ -9,7 +9,7 @@ public sealed record ReturnLanding(int X, int Y, int Z, int Dimension)
 }
 
 public sealed record ReturnVisit(int X, int Y, int Z, int Dimension, long Deadline, int Warnings = 0,
-    bool RespawnPending = false, ReturnReason? PendingReason = null, ReturnLanding? Requested = null)
+    bool RespawnPending = false, ReturnReason? PendingReason = null, ReturnLanding? Requested = null, System.Guid? LinkId = null)
 {
     public const int LandingRadius = 8;
 
@@ -18,9 +18,15 @@ public sealed record ReturnVisit(int X, int Y, int Z, int Dimension, long Deadli
 
     public ReturnVisit Begin(ReturnReason reason) => this with { PendingReason = PendingReason ?? reason };
 
+    public bool RequiresWear(System.Guid link, long now) => LinkId == link && Due(now) == ReturnReason.Expiry;
+
+    public bool OnPlatform(int x, int z) => LinkId != null
+        ? (long)x - X is 0 or 1 && (long)z - Z is 0 or 1
+        : x == X && z == Z;
+
     public bool Allows(ReturnLanding landing) =>
         Dimension == 0 && landing.Dimension == Dimension &&
-        (landing.X != X || landing.Z != Z) &&
+        !OnPlatform(landing.X, landing.Z) &&
         System.Math.Abs((long)landing.X - X) <= LandingRadius &&
         System.Math.Abs((long)landing.Z - Z) <= LandingRadius &&
         System.Math.Abs((long)landing.Y - Y - 1) <= LandingRadius;

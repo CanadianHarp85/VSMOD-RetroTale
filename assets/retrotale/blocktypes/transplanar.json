@@ -2,11 +2,7 @@
   "code": "transplanar",
   "class": "RetroTalePlatform",
   "entityClass": "RetroTaleFocus",
-  "creativeinventory": {
-    "almostmods": [
-      "*"
-    ]
-  },
+  "creativeinventory": {},
   "blockmaterial": "Stone",
   "drawtype": "Cube",
   "textures": {

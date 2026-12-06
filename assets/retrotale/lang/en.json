@@ -26,5 +26,9 @@
   "entity-seraphsurvivor": "Seraph Survivor",
   "notice-untimed": "No visit time limit. Return through the designated exit. Death in this destination retains your items.",
   "block-transplanar": "Transplanar Platform",
-  "block-returnpad": "Township Return Pad"
+  "block-returnpad": "Township Return Pad",
+  "block-dynamictransplanar-nw": "Dynamic Transplanar",
+  "block-dynamictransplanar-ne": "Dynamic Transplanar",
+  "block-dynamictransplanar-sw": "Dynamic Transplanar",
+  "block-dynamictransplanar-se": "Dynamic Transplanar"
 }

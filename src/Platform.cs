@@ -18,13 +18,34 @@ public sealed class Platform : Block
 
 public sealed class FocusEntity : BlockEntity
 {
+    private readonly TransplanarState state = new();
+    private static readonly DestinationDefinition Township = new("forgotten-township", "Forgotten Township", "#669c57", 11,
+        new() { ["cobblestone"] = 8, ["clay"] = 4, ["flax-fiber"] = 4 }, "overworld");
+    internal bool IsDynamic => Block?.Code.Path.StartsWith(DynamicPlatform.Family, StringComparison.Ordinal) == true;
+    internal Guid? LinkId => state.Link?.Id;
     private List<ItemStack> items = new(TransplanarState.ChannelCount);
     internal long Deadline { get; private set; }
     internal Guid Session { get; private set; } = Guid.NewGuid();
-    internal bool Matched => items.Count == 16 &&
-        items.Count(i => Is(i, "cobblestone-", true)) == 8 &&
-        items.Count(i => Is(i, "clay-", false)) == 4 &&
-        items.Count(i => i.Collectible.Code == new AssetLocation("game", "flaxfibers")) == 4;
+    internal bool Matched
+    {
+        get
+        {
+            if (!IsDynamic)
+                return items.Count == 16 && items.Count(i => FocusCategory(i) == "cobblestone") == 8 &&
+                    items.Count(i => FocusCategory(i) == "clay") == 4 && items.Count(i => FocusCategory(i) == "flax-fiber") == 4;
+            if (!state.Ready || items.Count != TransplanarState.ChannelCount) return false;
+            var match = new TransplanarState { Repairs = state.Repairs, Matera = state.Matera, HasSanzu = state.HasSanzu,
+                Focus = DescribeFocus() };
+            return match.Match([Township]) != null;
+        }
+    }
+
+    private List<FocusItem> DescribeFocus() =>
+        items.Select(i => new FocusItem(i.Collectible.Code.ToString(), FocusCategory(i) ?? "unmatched")).ToList();
+
+    private static string? FocusCategory(ItemStack i) =>
+        Is(i, "cobblestone-", true) ? "cobblestone" : Is(i, "clay-", false) ? "clay" :
+        i.Collectible.Code == new AssetLocation("game", "flaxfibers") ? "flax-fiber" : null;
 
     private static bool Is(ItemStack stack, string prefix, bool block) =>
         (stack.Class == EnumItemClass.Block) == block &&
@@ -33,6 +54,8 @@ public sealed class FocusEntity : BlockEntity
     public override void Initialize(ICoreAPI api)
     {
         base.Initialize(api);
+        if (api.Side == EnumAppSide.Client && IsDynamic)
+            RegisterGameTickListener(_ => ShowFilledChannels(), 400);
         if (api.Side == EnumAppSide.Server) RegisterGameTickListener(_ =>
         {
             Expire(RetroSystem.Now);
@@ -47,7 +70,37 @@ public sealed class FocusEntity : BlockEntity
     {
         Expire(RetroSystem.Now);
         if (Deadline != 0 || !Api.World.Claims.TryAccess(player, Pos, EnumBlockAccessFlags.Use)) return;
+        if (IsDynamic && !DynamicPlatform.IsComplete(Api.World.BlockAccessor, Pos)) return;
         var slot = player.InventoryManager.ActiveHotbarSlot;
+        if (IsDynamic && !slot.Empty)
+        {
+            var stack = slot.Itemstack;
+            if (MateraInputs.Repair(stack) is { } repair)
+            {
+                Take(slot, state.ContributeRepair(repair, stack.StackSize));
+                return;
+            }
+            if (stack.Collectible.Code.ToString() == MateraInputs.Sanzu)
+            {
+                if (state.TryInstallSanzu()) Take(slot, 1);
+                return;
+            }
+            if (!state.Ready || player.Entity.Controls.Sneak)
+            {
+                if (!state.Repaired) return;
+                if (MateraInputs.Solid(stack) is { } category)
+                    Take(slot, state.ContributeMatera(category, stack.StackSize));
+                else if (MateraInputs.TryWater(stack, TransplanarState.MateraTarget - state.Matera.GetValueOrDefault("water"),
+                    out var drained, out int litres) && state.ContributeMatera("water", litres) == litres)
+                {
+                    slot.Itemstack = drained;
+                    slot.MarkDirty();
+                    Refresh();
+                }
+                return;
+            }
+            if (FocusCategory(stack) == null) return;
+        }
         bool wasMatched = Matched;
         if (!slot.Empty && items.Count < 16)
         {
@@ -61,14 +114,46 @@ public sealed class FocusEntity : BlockEntity
             items.RemoveAt(items.Count - 1);
         }
         else return;
-        Session = Guid.NewGuid();
-        MarkDirty();
+        Refresh();
         if (!wasMatched && Matched)
             Api.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/translocate-active"), Pos.X + .5, Pos.InternalY + 1, Pos.Z + .5, null, false, 18);
     }
 
-    internal List<ItemStack> Open(long deadline)
+    private void Take(ItemSlot slot, int count)
     {
+        if (count <= 0) return;
+        slot.TakeOut(count);
+        slot.MarkDirty();
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        Session = Guid.NewGuid();
+        MarkDirty();
+    }
+
+    private void ShowFilledChannels()
+    {
+        double[] along = [.28, .70, 1.30, 1.72];
+        for (int i = 0; i < items.Count; i++)
+        {
+            double u = along[i % 4];
+            var (x, z) = (i / 4) switch { 0 => (u, .16), 1 => (1.84, u), 2 => (2 - u, 1.84), _ => (.16, 2 - u) };
+            var p = new Vec3d(Pos.X + x - .02, Pos.InternalY + 1.03, Pos.Z + z - .02);
+            Api.World.SpawnParticles(2, ColorUtil.ToRgba(255, 225, 168, 78), p, p.Clone().Add(.04, .02, .04),
+                new Vec3f(), new Vec3f(0, .05f, 0), .58f, 0, .09f);
+        }
+    }
+
+    internal List<ItemStack>? Open(long deadline)
+    {
+        if (IsDynamic)
+        {
+            state.Focus = DescribeFocus();
+            if (!state.CommitLink(Township, Guid.NewGuid(), "retrotale:township",
+                deadline - VisitCountdown.DurationMilliseconds)) return null;
+        }
         var consumed = items;
         items = new(TransplanarState.ChannelCount);
         Deadline = deadline;
@@ -78,12 +163,26 @@ public sealed class FocusEntity : BlockEntity
     internal void Cancel(List<ItemStack> consumed)
     {
         items = consumed;
+        state.Link = null;
         Deadline = 0;
         MarkDirty();
     }
     internal void Expire(long now)
     {
         if (Deadline == 0 || Deadline > now) return;
+        if (state.Link is { } link)
+        {
+            var system = Api.ModLoader.GetModSystem<RetroSystem>();
+            if (system.ShouldChargeWear(link.Id, now))
+            {
+                var loss = state.ApplyForcedExtractionWear(link.Id, Api.World.Rand);
+                if (loss.Count > 0)
+                    Api.Logger.Notification("[retrotale] DT {0} forced extraction wear: {1}; Sanzu retained={2}.",
+                        Pos, string.Join(", ", loss.Select(p => $"{p.Key} -{p.Value}")), state.HasSanzu);
+                system.AcknowledgeWear(link.Id);
+            }
+            state.CloseLink(link.Id);
+        }
         Deadline = 0;
         Session = Guid.NewGuid();
         MarkDirty();
@@ -93,6 +192,22 @@ public sealed class FocusEntity : BlockEntity
     {
         base.GetBlockInfo(forPlayer, text);
         text.AppendLine($"Focus: {items.Count}/16");
+        if (IsDynamic)
+        {
+            text.AppendLine("Channels N/E/S/W (1–16):");
+            for (int i = 0; i < 4; i++)
+                text.AppendLine(string.Join(" | ", Enumerable.Range(i * 4, 4)
+                    .Select(n => n < items.Count ? $"{n + 1}: {items[n].GetName()}" : $"{n + 1}: -")));
+            text.AppendLine("Repairs: " + string.Join(", ", TransplanarState.RepairTargets.Select(p =>
+                $"{p.Key} {state.Repairs.GetValueOrDefault(p.Key)}/{p.Value}")));
+            text.AppendLine($"Matera: {state.MateraTotal}/1250 minimum ({state.NonemptyMateraCategories}/5 categories)");
+            text.AppendLine(string.Join(", ", TransplanarState.MateraCategories.Select(k =>
+                $"{k} {state.Matera.GetValueOrDefault(k)}/250")));
+            text.AppendLine(state.HasSanzu ? "Sanzu installed. Sneak + right-click to add Matera." :
+                Api.World.GetItem(new AssetLocation(MateraInputs.Sanzu)) == null
+                    ? "Bottled Sanzu Rift unavailable: load a Sanzu-capable Stand Resolute build."
+                    : "Bottled Sanzu Rift required after repairs and Matera.");
+        }
         if (Matched || Deadline > RetroSystem.Now) text.AppendLine("Forgotten Township");
     }
 
@@ -100,6 +215,11 @@ public sealed class FocusEntity : BlockEntity
     {
         base.ToTreeAttributes(tree);
         tree.SetLong("deadline", Deadline);
+        tree.SetBool("sanzu", state.HasSanzu);
+        foreach (var p in state.Repairs) tree.SetInt("repair-" + p.Key, p.Value);
+        foreach (var p in state.Matera) tree.SetInt("matera-" + p.Key, p.Value);
+        if (state.Link is { } link) tree.SetString("linkId", link.Id.ToString());
+        if (state.LastWearLink is { } last) tree.SetString("lastWear", last.ToString());
         var focus = new TreeAttribute();
         for (var i = 0; i < items.Count; i++) focus.SetItemstack(i.ToString(), items[i]);
         tree["focus"] = focus;
@@ -109,6 +229,15 @@ public sealed class FocusEntity : BlockEntity
     {
         base.FromTreeAttributes(tree, world);
         Deadline = tree.GetLong("deadline");
+        state.HasSanzu = tree.GetBool("sanzu");
+        foreach (var p in TransplanarState.RepairTargets)
+            state.Repairs[p.Key] = Math.Clamp(tree.GetInt("repair-" + p.Key), 0, p.Value);
+        foreach (var k in TransplanarState.MateraCategories)
+            state.Matera[k] = Math.Clamp(tree.GetInt("matera-" + k), 0, TransplanarState.MateraTarget);
+        state.LastWearLink = Guid.TryParse(tree.GetString("lastWear"), out var last) ? last : null;
+        state.Link = Deadline != 0 && Guid.TryParse(tree.GetString("linkId"), out var id)
+            ? new LinkState(id, Township.Id, "retrotale:township", Township.Color,
+                Deadline - VisitCountdown.DurationMilliseconds, Deadline) : null;
         items.Clear();
         if (tree.GetTreeAttribute("focus") is not { } focus) return;
         for (var i = 0; i < 16; i++)

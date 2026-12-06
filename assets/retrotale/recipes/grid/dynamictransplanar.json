@@ -1,0 +1,49 @@
+{
+  "ingredientPattern": "ABC,D_E,FGH",
+  "ingredients": {
+    "A": {
+      "type": "item",
+      "code": "game:jonasparts-*"
+    },
+    "B": {
+      "type": "item",
+      "code": "game:jonasparts-*"
+    },
+    "C": {
+      "type": "item",
+      "code": "game:jonasparts-*"
+    },
+    "D": {
+      "type": "item",
+      "code": "game:gear-rusty",
+      "quantity": 12
+    },
+    "E": {
+      "type": "item",
+      "code": "game:fat-rendered",
+      "quantity": 12
+    },
+    "F": {
+      "type": "item",
+      "code": "game:metalplate-copper",
+      "quantity": 8
+    },
+    "G": {
+      "type": "item",
+      "code": "game:metalplate-molybdochalkos",
+      "quantity": 4
+    },
+    "H": {
+      "type": "item",
+      "code": "game:metalplate-copper",
+      "quantity": 8
+    }
+  },
+  "width": 3,
+  "height": 3,
+  "output": {
+    "type": "block",
+    "code": "retrotale:dynamictransplanar-nw",
+    "quantity": 1
+  }
+}
