@@ -75,7 +75,9 @@ public class TransplanarTests
     [Fact] public void BagTearsAfterTenMinutesAndEmptyResets()
     {
         var t = new LootbagTimer();
-        Assert.Equal(720, LootbagTimer.Slots);
+        Assert.Equal(24, LootbagTimer.Slots);
+        Assert.Equal(720, LootbagTimer.BloatbagSlots);
+        Assert.Equal(8, LootbagTimer.FuzzPerUpgrade);
         Assert.False(t.Advance(true, false, 600000));
         Assert.False(t.Advance(true, true, 599999));
         Assert.True(t.Advance(true, true, 1));
