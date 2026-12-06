@@ -10,5 +10,8 @@
   "item-devoidfuzz": "Devoid Fuzz",
   "itemdesc-lootbag": "A Void-crafted bag with 24 slots.",
   "itemdesc-bloatbag": "An expanded Void bag with 720 slots.",
-  "itemdesc-devoidfuzz": "Otherworldly fibers shed by Void Watchers."
+  "itemdesc-devoidfuzz": "Otherworldly fibers shed by Witnesses.",
+  "entity-witness": "Witness",
+  "entity-heist": "Heist",
+  "entity-thieflet": "Thieflet"
 }
