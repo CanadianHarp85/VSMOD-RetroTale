@@ -3,7 +3,7 @@
     "id": "forgotten-township",
     "name": "Forgotten Township",
     "color": "#669c57",
-    "visitMinutes": 30,
+    "visitMinutes": 11,
     "focus": {
       "cobblestone": 8,
       "clay": 4,
@@ -17,7 +17,7 @@
     "id": "brigand-spire",
     "name": "Brigand Spire",
     "color": "#cd702f",
-    "visitMinutes": 30,
+    "visitMinutes": 35,
     "focus": {
       "iron-arrowhead": 8,
       "leather": 8
@@ -30,7 +30,7 @@
     "id": "chieftains-hold",
     "name": "Chieftain's Hold",
     "color": "#b18a48",
-    "visitMinutes": 40,
+    "visitMinutes": 20,
     "focus": {
       "bone": 8,
       "bronze-ingot": 4,
@@ -44,7 +44,7 @@
     "id": "silent-archive",
     "name": "Silent Archive",
     "color": "#e1cba1",
-    "visitMinutes": 30,
+    "visitMinutes": 6,
     "focus": {
       "parchment": 8,
       "charcoal": 4,
@@ -58,7 +58,7 @@
     "id": "buried-labyrinth",
     "name": "Buried Labyrinth",
     "color": "#9b8870",
-    "visitMinutes": 45,
+    "visitMinutes": 220,
     "focus": {
       "stone-brick": 8,
       "iron-gear": 4,
@@ -72,7 +72,7 @@
     "id": "shattered-depths",
     "name": "Shattered Depths",
     "color": "#8b9099",
-    "visitMinutes": 45,
+    "visitMinutes": 115,
     "focus": {
       "cracked-stone-brick": 8,
       "metal-scrap": 8
@@ -85,7 +85,7 @@
     "id": "twisted-spire",
     "name": "Twisted Spire",
     "color": "#b62e31",
-    "visitMinutes": 45,
+    "visitMinutes": 32,
     "focus": {
       "rusty-gear": 12,
       "temporal-gear": 4
@@ -98,7 +98,7 @@
     "id": "hollow-of-rust",
     "name": "Hollow of Rust",
     "color": "#9d4d32",
-    "visitMinutes": 60,
+    "visitMinutes": 130,
     "focus": {
       "metal-scrap": 8,
       "rusty-gear": 8
@@ -127,7 +127,7 @@
     "id": "cathedral-of-eternity",
     "name": "Cathedral of Eternity",
     "color": "#e7c44e",
-    "visitMinutes": 30,
+    "visitMinutes": null,
     "focus": {
       "enlightened-glass": 8,
       "meteoric-iron-plate": 4,
@@ -141,7 +141,7 @@
     "id": "arctic-kings-valley",
     "name": "Arctic King's Valley",
     "color": "#81cde9",
-    "visitMinutes": 45,
+    "visitMinutes": 75,
     "focus": {
       "glacial-ice": 8,
       "snow": 4,
@@ -155,7 +155,7 @@
     "id": "jonas-workshop",
     "name": "Jonas' Workshop",
     "color": "#40b8a7",
-    "visitMinutes": 60,
+    "visitMinutes": 20,
     "focus": {
       "jonas-part": 16
     },
@@ -167,7 +167,7 @@
     "id": "violet-mycodom",
     "name": "Violet Mycodom",
     "color": "#70429b",
-    "visitMinutes": 40,
+    "visitMinutes": null,
     "focus": {
       "mushrooms": 12,
       "rot": 4
@@ -182,7 +182,7 @@
     "id": "veridescent-mycodom",
     "name": "Veridescent Mycodom",
     "color": "#709a68",
-    "visitMinutes": 40,
+    "visitMinutes": null,
     "focus": {
       "mushrooms": 16
     },
@@ -196,7 +196,7 @@
     "id": "cerulean-mycodom",
     "name": "Cerulean Mycodom",
     "color": "#358ea9",
-    "visitMinutes": 40,
+    "visitMinutes": null,
     "focus": {
       "mushrooms": 8,
       "stone": 8
@@ -251,7 +251,7 @@
     "id": "deserted-valley",
     "name": "The Deserted Valley",
     "color": "#d4b477",
-    "visitMinutes": 30,
+    "visitMinutes": 18,
     "focus": {
       "sand": 8,
       "stone-brick": 4,
@@ -269,7 +269,7 @@
     "id": "skytedel",
     "name": "The Skytedel",
     "color": "#c3d8e5",
-    "visitMinutes": 45,
+    "visitMinutes": 56,
     "focus": {
       "stone-brick": 8,
       "clear-quartz": 4,
@@ -296,7 +296,7 @@
     "id": "discus",
     "name": "Discus",
     "color": "#a34e39",
-    "visitMinutes": 45,
+    "visitMinutes": 27,
     "focus": {
       "rusty-gear": 8,
       "metal-scrap": 4,
