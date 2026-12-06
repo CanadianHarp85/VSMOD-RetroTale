@@ -14,5 +14,9 @@
   "entity-witness": "Witness",
   "entity-heist": "Heist",
   "entity-thieflet": "Thieflet",
-  "entity-tamper": "Tamper"
+  "entity-tamper": "Tamper",
+  "item-apportationdirective": "Scroll of Apportation Directive",
+  "itemdesc-apportationdirective": "A single-use record of a dimensional focus. Use on a ready Dynamic Transplanar to restore the encoded focus items.",
+  "notice-dialed": "Destination dialed: {0}",
+  "notice-directive-invalid": "This directive cannot be applied to this platform."
 }
