@@ -20,45 +20,34 @@ public class TransplanarTests
         Assert.True(s.TryAddFocus(new("game:a", "a")));
         Assert.True(s.TryAddFocus(new("game:b", "b")));
     }
-    [Fact] public void SanzuRequiresCompletedMateraAndRepairs()
+    [Fact] public void SanzuRequiresThresholdAndRepairs()
     {
         var s = new TransplanarState();
         Assert.False(s.TryInstallSanzu());
         foreach (var p in TransplanarState.RepairTargets) s.ContributeRepair(p.Key, p.Value);
-        foreach (var k in TransplanarState.MateraCategories) s.ContributeMatera(k, 249);
+        foreach (var k in TransplanarState.MateraCategories.Take(5)) s.ContributeMatera(k, 249);
+        Assert.Equal(1245, s.MateraTotal);
         Assert.False(s.TryInstallSanzu());
-        foreach (var k in TransplanarState.MateraCategories) s.ContributeMatera(k, 1);
+        s.ContributeMatera("nature", 5);
+        Assert.Equal(1250, s.MateraTotal);
         Assert.True(s.TryInstallSanzu());
         Assert.False(s.TryInstallSanzu());
     }
-    [Fact] public void NatureIsSeparateAndRequired()
+    [Fact] public void AnyFiveFullReservesSufficeAndOthersCanBuffer()
     {
         var s = new TransplanarState();
         foreach (var p in TransplanarState.RepairTargets) s.ContributeRepair(p.Key, p.Value);
-        foreach (var k in TransplanarState.MateraCategories.Where(k => k != "nature"))
-            s.ContributeMatera(k, 250);
+        foreach (var k in TransplanarState.MateraCategories.Take(4)) s.ContributeMatera(k, 250);
         Assert.False(s.FullMatera);
         Assert.False(s.TryInstallSanzu());
-        Assert.Equal(200, s.ContributeMatera("nature", 200));
-        Assert.Equal(50, s.ContributeMatera("nature", 100));
-        Assert.Equal(0, s.ContributeMatera("nature", 1));
-        Assert.Equal(250, s.Matera["mushrooms"]);
+        Assert.Equal(250, s.ContributeMatera("nature", 300));
         Assert.True(s.TryInstallSanzu());
-    }
-    [Fact] public void GravelSandIsSeparateAndRequired()
-    {
-        var s = new TransplanarState();
-        Assert.Equal(7, TransplanarState.MateraCategories.Count);
-        foreach (var p in TransplanarState.RepairTargets) s.ContributeRepair(p.Key, p.Value);
-        foreach (var k in TransplanarState.MateraCategories.Where(k => k != "gravel-sand"))
-            s.ContributeMatera(k, 250);
-        Assert.False(s.FullMatera);
-        Assert.False(s.TryInstallSanzu());
         Assert.Equal(150, s.ContributeMatera("gravel-sand", 150));
         Assert.Equal(100, s.ContributeMatera("gravel-sand", 150));
         Assert.Equal(0, s.ContributeMatera("gravel-sand", 1));
         Assert.Equal(250, s.Matera["stone"]);
-        Assert.True(s.TryInstallSanzu());
+        Assert.Equal(1500, s.MateraTotal);
+        Assert.Equal(7, TransplanarState.MateraCategories.Count);
     }
     [Fact] public void RepairsBeforeMateraAndNoOverconsumption()
     {
@@ -82,10 +71,14 @@ public class TransplanarTests
     }
     [Fact] public void ExtractionWearOnceRequiresReplenishment()
     {
-        var s = Ready(); var d = Destination(); Insert(s); var id = Guid.NewGuid();
+        var s = Ready();
+        foreach (var k in TransplanarState.MateraCategories.Skip(5)) s.Matera.Remove(k);
+        var d = Destination(); Insert(s); var id = Guid.NewGuid();
         Assert.True(s.CommitLink(d, id, "retrotale:unique", 0));
         var loss = s.ApplyForcedExtractionWear(id, new Random(42));
         Assert.InRange(loss.Count, 1, 3);
+        Assert.DoesNotContain("gravel-sand", loss.Keys);
+        Assert.DoesNotContain("nature", loss.Keys);
         Assert.All(loss.Values, n => Assert.InRange(n, 10, 50));
         Assert.Empty(s.ApplyForcedExtractionWear(id, new Random(42)));
         Assert.True(s.CloseLink(id)); Assert.False(s.Ready);
@@ -95,6 +88,20 @@ public class TransplanarTests
         foreach (var k in TransplanarState.MateraCategories) s.ContributeMatera(k, 250);
         Assert.False(s.Ready);
         Assert.True(s.TryInstallSanzu());
+        Assert.True(s.Ready);
+    }
+    [Fact] public void BufferedSanzuSurvivesAtThreshold()
+    {
+        var s = Ready();
+        s.Matera["gravel-sand"] = 50;
+        s.Matera.Remove("nature");
+        var d = Destination(); Insert(s); var id = Guid.NewGuid();
+        Assert.True(s.CommitLink(d, id, "retrotale:buffer", 0));
+        var loss = s.ApplyForcedExtractionWear(id, new Random(42), 1, 1, 50, 50);
+        Assert.Equal(50, loss.Values.Sum());
+        Assert.Equal(1250, s.MateraTotal);
+        Assert.True(s.HasSanzu);
+        Assert.True(s.CloseLink(id));
         Assert.True(s.Ready);
     }
     [Fact] public void VoidUnlimitedNoHandAndFallException()
