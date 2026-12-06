@@ -1,0 +1,85 @@
+using RetroTale.Core;
+using Xunit;
+
+public class TransplanarTests
+{
+    static TransplanarState Ready()
+    {
+        var s = new TransplanarState();
+        foreach (var p in TransplanarState.RepairTargets) s.ContributeRepair(p.Key, p.Value);
+        foreach (var k in TransplanarState.MateraCategories) s.ContributeMatera(k, 250);
+        s.HasSanzu = true;
+        return s;
+    }
+    static DestinationDefinition Destination(bool isVoid = false) =>
+        new("test", "Test", "#123456", isVoid ? null : 30,
+            new() { ["a"] = 1, ["b"] = 2 }, isVoid ? "void" : "overworld");
+    static void Insert(TransplanarState s)
+    {
+        Assert.True(s.TryAddFocus(new("game:b", "b")));
+        Assert.True(s.TryAddFocus(new("game:a", "a")));
+        Assert.True(s.TryAddFocus(new("game:b", "b")));
+    }
+    [Fact] public void RepairsBeforeMateraAndNoOverconsumption()
+    {
+        var s = new TransplanarState();
+        Assert.Equal(0, s.ContributeMatera("soil", 250));
+        Assert.Equal(2, s.ContributeRepair("temporal-gear", 100));
+        Assert.Equal(0, s.ContributeRepair("temporal-gear", 1));
+        Assert.False(s.Ready);
+    }
+    [Fact] public void UnorderedExactFocusAndSharedDeadline()
+    {
+        var s = Ready(); var d = Destination(); Insert(s);
+        Assert.Equal(d, s.Match(new[] { d }));
+        Assert.Null(s.Match(new[] { d, d with { Id = "ambiguous" } }));
+        Assert.True(s.CommitLink(d, Guid.NewGuid(), "retrotale:unique", 1000));
+        Assert.Empty(s.Focus);
+        Assert.Equal(1801000L, s.Link!.ExpiresAtUnixMs!.Value);
+        Assert.True(s.Link.IsOpen(1800999));
+        Assert.False(s.Link.IsOpen(1801000));
+        Assert.False(s.TryAddFocus(new("game:a", "a")));
+    }
+    [Fact] public void ExtractionWearOnceRequiresReplenishment()
+    {
+        var s = Ready(); var d = Destination(); Insert(s); var id = Guid.NewGuid();
+        Assert.True(s.CommitLink(d, id, "retrotale:unique", 0));
+        var loss = s.ApplyForcedExtractionWear(id, new Random(42));
+        Assert.InRange(loss.Count, 1, 3);
+        Assert.All(loss.Values, n => Assert.InRange(n, 10, 50));
+        Assert.Empty(s.ApplyForcedExtractionWear(id, new Random(42)));
+        Assert.True(s.CloseLink(id)); Assert.False(s.Ready);
+        Assert.True(s.Repaired);
+    }
+    [Fact] public void VoidUnlimitedNoHandAndFallException()
+    {
+        var s = Ready(); var d = Destination(true); Insert(s); var id = Guid.NewGuid();
+        Assert.True(s.CommitLink(d, id, "retrotale:void-unique", 0));
+        Assert.Null(s.Link!.ExpiresAtUnixMs); Assert.True(s.Link.IsOpen(long.MaxValue));
+        Assert.Empty(s.ApplyForcedExtractionWear(id, new Random()));
+        Assert.False(VisitRules.ShowGreatHand("void"));
+        Assert.False(VisitRules.KeepInventory("void", true));
+        Assert.True(VisitRules.KeepInventory("void", false));
+        Assert.True(VisitRules.KeepInventory("dungeon", false));
+    }
+    [Fact] public void SneakMustBeContinuous()
+    {
+        var t = new SneakTracker(); var id = Guid.NewGuid();
+        Assert.False(t.Update(id, "plate", true, 0));
+        Assert.False(t.Update(id, "plate", true, 2999));
+        Assert.False(t.Update(id, "plate", false, 3000));
+        Assert.False(t.Update(id, "plate", true, 4000));
+        Assert.True(t.Update(id, "plate", true, 7000));
+        Assert.False(t.Update(id, "plate", true, 8000));
+    }
+    [Fact] public void BagTearsAfterTenMinutesAndEmptyResets()
+    {
+        var t = new LootbagTimer();
+        Assert.Equal(720, LootbagTimer.Slots);
+        Assert.False(t.Advance(true, false, 600000));
+        Assert.False(t.Advance(true, true, 599999));
+        Assert.True(t.Advance(true, true, 1));
+        Assert.False(t.Advance(false, true, 1));
+        Assert.Equal(0L, t.ElapsedOverworldMs);
+    }
+}
