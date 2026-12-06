@@ -20,6 +20,8 @@ public sealed class TransplanarState
 {
     public const int ChannelCount = 16;
     public const int MateraTarget = 250;
+    public const int MinimumMateraTotal = 1250;
+    public const int MinimumMateraCategories = 5;
     public const long SneakMilliseconds = 3000;
     public static readonly IReadOnlyDictionary<string, int> RepairTargets =
         new System.Collections.ObjectModel.ReadOnlyDictionary<string, int>(
@@ -34,7 +36,10 @@ public sealed class TransplanarState
     public LinkState? Link { get; set; }
     public Guid? LastWearLink { get; set; }
     public bool Repaired => RepairTargets.All(p => Repairs.GetValueOrDefault(p.Key) >= p.Value);
-    public bool FullMatera => MateraCategories.All(k => Matera.GetValueOrDefault(k) >= MateraTarget);
+    public int MateraTotal => MateraCategories.Sum(k => Math.Clamp(Matera.GetValueOrDefault(k), 0, MateraTarget));
+    public int NonemptyMateraCategories => MateraCategories.Count(k => Matera.GetValueOrDefault(k) > 0);
+    // Historical name: indicates sufficient Matera for activation, not maximum storage.
+    public bool FullMatera => MateraTotal >= MinimumMateraTotal && NonemptyMateraCategories >= MinimumMateraCategories;
     public bool Ready => Repaired && FullMatera && HasSanzu;
 
     // The game adapter consumes the validated bottled rift only if installation succeeds.
@@ -105,8 +110,9 @@ public sealed class TransplanarState
         if (minCategories < 1 || maxCategories < minCategories || maxCategories > MateraCategories.Count ||
             minAmount < 1 || maxAmount < minAmount || maxAmount > MateraTarget)
             throw new ArgumentOutOfRangeException(nameof(minCategories));
-        int count = random.Next(minCategories, maxCategories + 1);
-        var pool = MateraCategories.ToList();
+        var pool = MateraCategories.Where(k => Matera.GetValueOrDefault(k) > 0).ToList();
+        if (pool.Count == 0) return lost;
+        int count = random.Next(Math.Min(minCategories, pool.Count), Math.Min(maxCategories, pool.Count) + 1);
         for (int i = 0; i < count; i++)
         {
             int index = random.Next(pool.Count);
@@ -115,7 +121,7 @@ public sealed class TransplanarState
             int amount = Math.Min(current, random.Next(minAmount, maxAmount + 1));
             Matera[category] = current - amount; lost[category] = amount;
         }
-        if (lost.Values.Any(amount => amount > 0)) HasSanzu = false;
+        if (!FullMatera) HasSanzu = false;
         LastWearLink = linkId;
         return lost;
     }
