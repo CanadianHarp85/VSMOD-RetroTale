@@ -291,5 +291,30 @@
     "seraphSurvivorBehavior": "flee-players-and-hostile-mobs",
     "gardens": true,
     "fruitBearingTrees": true
+  },
+  {
+    "id": "discus",
+    "name": "Discus",
+    "color": "#a34e39",
+    "visitMinutes": 45,
+    "focus": {
+      "rusty-gear": 8,
+      "metal-scrap": 4,
+      "rot": 4
+    },
+    "kind": "rustworld",
+    "bulk": true,
+    "minimumEidolons": 0,
+    "terrain": "rounded-mostly-flat-disc",
+    "footprintChunks": {
+      "x": 9,
+      "z": 9
+    },
+    "mobDensity": "very-high",
+    "centralStructure": {
+      "count": 1,
+      "exclusiveInhabitant": "bulk",
+      "bulkCount": 1
+    }
   }
 ]
