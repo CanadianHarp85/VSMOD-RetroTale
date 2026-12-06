@@ -9,7 +9,8 @@
     "stone": 250,
     "water": 250,
     "rot": 250,
-    "mushrooms": 250
+    "mushrooms": 250,
+    "gravel-sand": 250
   },
   "focusChannels": 16,
   "sneakSeconds": 3,
@@ -68,6 +69,15 @@
         "cobblestone",
         "drystone"
       ],
+      "rejectLooseItems": true
+    },
+    "gravel-sand": {
+      "unit": "block",
+      "acceptedBlockFamilies": [
+        "gravel",
+        "sand"
+      ],
+      "mixedContributions": true,
       "rejectLooseItems": true
     }
   }
