@@ -154,6 +154,30 @@ public class TransplanarTests
         Assert.True(t.Update(id, "plate", true, 7000));
         Assert.False(t.Update(id, "plate", true, 8000));
     }
+    [Fact] public void ReturnPadFiresAt250MsEvenWhenDamageBrieflyLiftsPlayer()
+    {
+        var tracker = new SneakTracker();
+        var id = Guid.NewGuid();
+        Assert.False(tracker.UpdateReturnPad(id, "pad", true, true, 0, 0));
+        Assert.False(tracker.UpdateReturnPad(id, "pad", true, false, .35, 125));
+        Assert.False(tracker.UpdateReturnPad(id, "pad", true, false, .25, 249));
+        Assert.True(tracker.UpdateReturnPad(id, "pad", true, false, .2, 250));
+        Assert.False(tracker.UpdateReturnPad(id, "pad", true, true, 0, 251));
+    }
+
+    [Fact] public void ReturnPadRequiresGroundedStartAndResetsOnReleaseOrLeaving()
+    {
+        var tracker = new SneakTracker();
+        var id = Guid.NewGuid();
+        Assert.False(tracker.UpdateReturnPad(id, "pad", true, false, .2, 0));
+        Assert.False(tracker.UpdateReturnPad(id, "pad", true, true, 0, 300));
+        Assert.False(tracker.UpdateReturnPad(id, "pad", false, true, 0, 549));
+        Assert.False(tracker.UpdateReturnPad(id, "pad", true, true, 0, 550));
+        Assert.False(tracker.UpdateReturnPad(id, "pad", true, false, .8, 799));
+        Assert.False(tracker.UpdateReturnPad(id, "pad", true, true, 0, 800));
+        Assert.True(tracker.UpdateReturnPad(id, "pad", true, true, 0, 1050));
+    }
+
     [Fact] public void BagTearsAfterTenMinutesAndEmptyResets()
     {
         var t = new LootbagTimer();

@@ -134,11 +134,28 @@ public sealed class TransplanarState
 
 public sealed class SneakTracker
 {
+    public const long ReturnPadMilliseconds = 250;
+    public const double ReturnPadVerticalTolerance = 0.75;
     private Guid link;
     private string? platform;
     private long? start;
     private bool fired;
-    public bool Update(Guid linkId, string platformId, bool onPlatformAndSneaking, long monotonicMs)
+    public bool Update(Guid linkId, string platformId, bool onPlatformAndSneaking, long monotonicMs) =>
+        UpdateHold(linkId, platformId, onPlatformAndSneaking, monotonicMs, TransplanarState.SneakMilliseconds);
+
+    public bool UpdateReturnPad(Guid linkId, string padId, bool crouching, bool grounded,
+        double feetAbovePad, long monotonicMs)
+    {
+        // Start on the pad. A hit can briefly lift the player without taking them off its column.
+        bool startedHere = link == linkId && platform == padId && start.HasValue;
+        bool onPad = feetAbovePad >= -0.05 &&
+            ((grounded && feetAbovePad <= 0.05) ||
+             (startedHere && feetAbovePad <= ReturnPadVerticalTolerance));
+        return UpdateHold(linkId, padId, crouching && onPad, monotonicMs, ReturnPadMilliseconds);
+    }
+
+    private bool UpdateHold(Guid linkId, string platformId, bool onPlatformAndSneaking, long monotonicMs,
+        long requiredMilliseconds)
     {
         if (!onPlatformAndSneaking || linkId == Guid.Empty) { Reset(); return false; }
         if (link != linkId || platform != platformId || start is null || monotonicMs < start.Value)
@@ -146,7 +163,7 @@ public sealed class SneakTracker
             link = linkId; platform = platformId; start = monotonicMs; fired = false;
             return false;
         }
-        if (fired || monotonicMs - start.Value < TransplanarState.SneakMilliseconds) return false;
+        if (fired || monotonicMs - start.Value < requiredMilliseconds) return false;
         fired = true; return true;
     }
     public void Reset() { link = Guid.Empty; platform = null; start = null; fired = false; }
