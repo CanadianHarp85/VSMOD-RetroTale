@@ -26,7 +26,7 @@ public sealed class TransplanarState
             new Dictionary<string, int>(StringComparer.Ordinal) {
                 ["temporal-gear"] = 2, ["metal-parts"] = 5, ["metal-scrap"] = 15 });
     public static readonly IReadOnlyList<string> MateraCategories =
-        Array.AsReadOnly(new[] { "soil", "stone", "water", "rot", "mushrooms", "gravel-sand" });
+        Array.AsReadOnly(new[] { "soil", "stone", "water", "rot", "mushrooms", "gravel-sand", "nature" });
     public Dictionary<string, int> Repairs { get; set; } = new(StringComparer.Ordinal);
     public Dictionary<string, int> Matera { get; set; } = new(StringComparer.Ordinal);
     public List<FocusItem> Focus { get; set; } = new();
