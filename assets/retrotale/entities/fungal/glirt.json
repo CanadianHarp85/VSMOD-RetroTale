@@ -1,0 +1,206 @@
+{
+ "code": "glirt",
+ "class": "EntityAgent",
+ "canClimb": true,
+ "hitboxSize": {
+  "x": 0.7,
+  "y": 1.0
+ },
+ "deadHitboxSize": {
+  "x": 0.7,
+  "y": 0.3
+ },
+ "eyeHeight": 0.75,
+ "weight": 20,
+ "drops": [
+  {
+   "type": "block",
+   "code": "game:mushroom-fieldmushroom-normal",
+   "quantity": {
+    "avg": 0.6,
+    "var": 0
+   }
+  },
+  {
+   "type": "block",
+   "code": "game:mushroom-chanterelle-normal",
+   "quantity": {
+    "avg": 0.3,
+    "var": 0
+   }
+  },
+  {
+   "type": "block",
+   "code": "game:mushroom-puffball-normal",
+   "quantity": {
+    "avg": 0.3,
+    "var": 0
+   }
+  }
+ ],
+ "attributes": {
+  "retrotaleFungal": true
+ },
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "retrotale:entity/fungal/glirt"
+  },
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1251
+   },
+   {
+    "code": "floatupwhenstuck",
+    "onlyWhenDead": true
+   },
+   {
+    "code": "interpolateposition"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "blendMode": "Average",
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   },
+   {
+    "code": "walk",
+    "animation": "walk",
+    "blendMode": "Average",
+    "mulWithWalkSpeed": true
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "blendMode": "Average",
+    "weight": 10,
+    "triggeredBy": {
+     "onControls": [
+      "dead"
+     ]
+    }
+   },
+   {
+    "code": "attack",
+    "animation": "attack",
+    "blendMode": "Add",
+    "weight": 10
+   }
+  ]
+ },
+ "server": {
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1251
+   },
+   {
+    "code": "health",
+    "currenthealth": 12,
+    "maxhealth": 12
+   },
+   {
+    "code": "deaddecay",
+    "hoursToDecay": 2
+   },
+   {
+    "code": "despawn",
+    "minPlayerDistance": 48,
+    "minSeconds": 120
+   },
+   {
+    "code": "floatupwhenstuck",
+    "onlyWhenDead": true
+   },
+   {
+    "code": "emotionstates",
+    "states": [
+     {
+      "code": "aggressiveondamage",
+      "duration": 30,
+      "chance": 1,
+      "slot": 0,
+      "priority": 2,
+      "accumType": "noaccum"
+     },
+     {
+      "code": "fleeondamage",
+      "duration": 10,
+      "chance": 0,
+      "slot": 0,
+      "priority": 1,
+      "accumType": "max"
+     }
+    ]
+   },
+   {
+    "code": "taskai",
+    "aitasks": [
+     {
+      "code": "meleeattack",
+      "entityCodes": [
+       "player"
+      ],
+      "priority": 2,
+      "damage": 3,
+      "damageTier": 1,
+      "mincooldown": 800,
+      "maxcooldown": 1600,
+      "attackDurationMs": 800,
+      "damagePlayerAtMs": 350,
+      "animation": "attack",
+      "animationSpeed": 1.4,
+      "sound": "game:creature/drifter-hit"
+     },
+     {
+      "code": "seekentity",
+      "entityCodes": [
+       "player"
+      ],
+      "priority": 1.5,
+      "movespeed": 0.024,
+      "seekingRange": 18,
+      "animation": "walk",
+      "animationSpeed": 2
+     },
+     {
+      "code": "wander",
+      "priority": 1.0,
+      "movespeed": 0.01,
+      "animation": "walk",
+      "animationSpeed": 1,
+      "preferredLightLevel": 5
+     },
+     {
+      "code": "idle",
+      "priority": 0.9,
+      "minduration": 2000,
+      "maxduration": 5000,
+      "mincooldown": 4000,
+      "maxcooldown": 12000,
+      "animation": "idle"
+     },
+     {
+      "code": "lookaround",
+      "priority": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "hurt": "game:creature/drifter-hurt",
+  "death": "game:creature/drifter-death"
+ }
+}

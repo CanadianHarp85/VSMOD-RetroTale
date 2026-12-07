@@ -35,6 +35,8 @@ public sealed class RetroSystem : ModSystem
     private bool generated;
     private Dictionary<string, ReturnVisit> visits = new();
     private readonly Dictionary<string, SneakTracker> trackers = new();
+    private readonly HashSet<string> mustStand = new();
+    internal const string StandUpKey = "retrotale-standup";
     internal static long Now => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
     public override double ExecuteOrder() => 1.1;
@@ -74,6 +76,16 @@ public sealed class RetroSystem : ModSystem
             }
             hud.Update(packet);
         });
+        int lastStandUp = int.MinValue;
+        capi.Event.RegisterGameTickListener(_ =>
+        {
+            var me = capi.World.Player?.Entity;
+            if (me == null) return;
+            int seq = me.WatchedAttributes.GetInt(StandUpKey);
+            if (lastStandUp != int.MinValue && seq != lastStandUp && me.Controls.FloorSitting)
+                me.Controls.FloorSitting = false;
+            lastStandUp = seq;
+        }, 100);
         capi.Event.LeaveWorld += () =>
         {
             hud?.TryClose();
@@ -138,10 +150,21 @@ public sealed class RetroSystem : ModSystem
         hud?.Dispose();
     }
 
+    /// <summary>Makes the player arrive standing and disarms travel until they stand up.</summary>
+    private void StandUp(IServerPlayer player)
+    {
+        mustStand.Add(player.PlayerUID);
+        trackers.GetValueOrDefault(player.PlayerUID)?.Reset();
+        if (player.Entity is not { } entity) return;
+        entity.WatchedAttributes.SetInt(StandUpKey, entity.WatchedAttributes.GetInt(StandUpKey) + 1);
+        entity.WatchedAttributes.MarkPathDirty(StandUpKey);
+    }
+
     private void OnEnteredDimension(object? sender, PlayerEnteredDimensionEventArgs e)
     {
         var player = e.Player;
         string uid = player.PlayerUID;
+        StandUp(player);
         if (e.TargetDimension.InternalId == township)
         {
             if (visits.TryGetValue(uid, out var arrival))
@@ -250,7 +273,10 @@ public sealed class RetroSystem : ModSystem
                     SaveVisits();
                     Trace(player, $"request [{At(landing.Dimension, landing.CenterX, landing.Y, landing.CenterZ)}] from [{At(live.Pos.Dimension, live.Pos.X, live.Pos.Y, live.Pos.Z)}]", pending);
                     if (live.Pos.Dimension == landing.Dimension)
+                    {
                         live.TeleportToDouble(landing.CenterX, landing.Y, landing.CenterZ);
+                        StandUp(player);
+                    }
                     else if (!manifold.Transitions.TryTeleportPlayer(player, Overworld,
                         new TransitionOptions { OverridePosition = new BlockPos(landing.X, landing.Y, landing.Z, landing.Dimension) }))
                         Trace(player, "Manifold rejected requested landing; retaining record for retry", pending);
@@ -332,7 +358,11 @@ public sealed class RetroSystem : ModSystem
                 }
                 lastClock[uid] = (sync, trace);
             }
-            if (entity.Teleporting || !entity.Controls.Sneak)
+            // Travel is triggered by sitting (not sneaking). After any transfer the player
+            // must stand up once before sitting can trigger again, so nobody bounces back.
+            bool sitting = entity.Controls.FloorSitting;
+            if (!sitting) mustStand.Remove(uid);
+            if (entity.Teleporting || !sitting || mustStand.Contains(uid))
             {
                 tracker.Reset();
                 continue;

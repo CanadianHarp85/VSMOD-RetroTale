@@ -35,8 +35,20 @@
   "block-dynamictransplanar-lit-ne": "Dynamic Transplanar",
   "block-dynamictransplanar-lit-sw": "Dynamic Transplanar",
   "block-dynamictransplanar-lit-se": "Dynamic Transplanar",
-  "item-apportationdirective": "Scroll of Apportation Directive",
-  "item-apportationdirective-township": "Scroll of Apportation Directive (Forgotten Township)"
-  ,"item-materacontainer-dormant": "Dormant Jonas' Matera Container"
-  ,"item-materacontainer": "Jonas' Matera Container"
+  "item-apportationdirective-township": "Scroll of Apportation Directive (Forgotten Township)",
+  "item-materacontainer-dormant": "Dormant Jonas' Matera Container",
+  "item-materacontainer": "Jonas' Matera Container",
+  "item-creature-glirt": "Glirt",
+  "item-creature-tiollic": "Tiollic",
+  "item-creature-sod": "Sod",
+  "item-creature-fungalhole": "Fungal Hole",
+  "entity-glirt": "Glirt",
+  "entity-tiollic": "Tiollic",
+  "entity-sod": "Sod",
+  "entity-fungalhole": "Fungal Hole",
+  "entity-retrotale:glirt": "Glirt",
+  "entity-retrotale:tiollic": "Tiollic",
+  "entity-retrotale:sod": "Sod",
+  "entity-retrotale:fungalhole": "Fungal Hole",
+  "itemdesc-creature-fungalhole": "A rift in the ground that sprouts mushrooms and releases Glirts, Tiollics and Sods until it closes."
 }

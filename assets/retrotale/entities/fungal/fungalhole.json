@@ -1,0 +1,23 @@
+{
+ "code": "fungalhole",
+ "class": "RetroTaleFungalHole",
+ "hitboxSize": {
+  "x": 2,
+  "y": 0.25
+ },
+ "weight": 1000,
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "retrotale:entity/fungal/fungalhole"
+  },
+  "behaviors": [
+   {
+    "code": "interpolateposition"
+   }
+  ]
+ },
+ "server": {
+  "behaviors": []
+ }
+}

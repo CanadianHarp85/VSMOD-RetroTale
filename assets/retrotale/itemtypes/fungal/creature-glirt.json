@@ -1,0 +1,19 @@
+{
+ "code": "creature-glirt",
+ "class": "ItemCreature",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "retrotale:entity/fungal/glirt-face"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "creatures": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ }
+}

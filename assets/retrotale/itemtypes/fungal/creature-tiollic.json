@@ -1,0 +1,19 @@
+{
+ "code": "creature-tiollic",
+ "class": "ItemCreature",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "retrotale:entity/fungal/tiollic-face"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "creatures": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ }
+}

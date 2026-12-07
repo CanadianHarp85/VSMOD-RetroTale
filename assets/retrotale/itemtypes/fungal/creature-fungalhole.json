@@ -1,0 +1,19 @@
+{
+ "code": "creature-fungalhole",
+ "class": "ItemCreature",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "retrotale:entity/fungal/fungalhole"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "creatures": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ }
+}

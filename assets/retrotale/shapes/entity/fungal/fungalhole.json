@@ -1,0 +1,84 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "hole": "retrotale:entity/fungal/fungalhole"
+ },
+ "elements": [
+  {
+   "name": "hole",
+   "from": [
+    -8,
+    0.05,
+    -8
+   ],
+   "to": [
+    24,
+    0.25,
+    24
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hole",
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ]
+    },
+    "south": {
+     "texture": "#hole",
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ]
+    },
+    "east": {
+     "texture": "#hole",
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ]
+    },
+    "west": {
+     "texture": "#hole",
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ]
+    },
+    "up": {
+     "texture": "#hole",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#hole",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "rotationOrigin": [
+    8.0,
+    0.05,
+    8.0
+   ]
+  }
+ ],
+ "animations": []
+}

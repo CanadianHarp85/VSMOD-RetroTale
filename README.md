@@ -14,3 +14,7 @@ See docs/IMPLEMENTATION.md for requirements and outstanding integration work. De
 
 ## Status
 This is source preparation, not a tested release. Do not install in a production save.
+
+## 0.3.0
+- Fungal Holes: ground rifts that open near players (surface and cave floors), sprout vanilla mushrooms, release Glirts (hostile, 1 block), Tiollics (hostile, 3.5 blocks) and Sods (passive, sometimes drop Green Cracked Russula), then close after 24-72 in-game hours. Config: ModConfig/retrotale-fungal.json. Admin command: `/fungalhole` (open at your feet) and `/fungalhole close`.
+- Dynamic Transplanar travel now triggers by sitting down (G) on the platform for 3 seconds (was sneaking). You arrive standing, and must stand up before sitting can trigger travel again.

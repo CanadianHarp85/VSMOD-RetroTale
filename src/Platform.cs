@@ -289,7 +289,11 @@ public sealed class FocusEntity : BlockEntity
                     ? "Bottled Sanzu Rift unavailable: load a Sanzu-capable Stand Resolute build."
                     : "Bottled Sanzu Rift required after repairs and Matera.");
         }
-        if (Matched || Deadline > RetroSystem.Now) text.AppendLine("Forgotten Township");
+        if (Matched || Deadline > RetroSystem.Now)
+        {
+            text.AppendLine("Forgotten Township");
+            text.AppendLine("Sit down (G) on the platform for 3 seconds to travel.");
+        }
         if (IsDynamic && Matched && Deadline == 0) text.AppendLine("Right-click with parchment to inscribe a directive.");
     }
 
