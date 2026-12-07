@@ -77,16 +77,23 @@ public sealed class FocusEntity : BlockEntity
     internal void Interact(IPlayer player)
     {
         Expire(RetroSystem.Now);
-        if (Deadline != 0 || !Api.World.Claims.TryAccess(player, Pos, EnumBlockAccessFlags.Use)) return;
-        if (IsDynamic && !DynamicPlatform.IsComplete(Api.World.BlockAccessor, Pos)) return;
+        if (Deadline != 0) { Tell(player, "The link is open. Wait for it to close before changing the Transplanar."); return; }
+        if (!Api.World.Claims.TryAccess(player, Pos, EnumBlockAccessFlags.Use)) return;
+        if (IsDynamic && !DynamicPlatform.IsComplete(Api.World.BlockAccessor, Pos)) { Tell(player, "The Dynamic Transplanar is incomplete: all four 2x2 pieces are needed."); return; }
         var slot = player.InventoryManager.ActiveHotbarSlot;
+        bool creative = player.WorldData.CurrentGameMode == EnumGameMode.Creative;
         if (IsDynamic && !slot.Empty)
         {
             var stack = slot.Itemstack;
             if (stack.Collectible.Code.ToString() == MateraContainerItem.CompletedCode)
             {
-                if (state.MateraTotal < TransplanarState.MateraTarget * TransplanarState.MateraCategories.Count &&
-                    state.ReplenishMatera()) Refresh();
+                // Creative testing shortcut: the container also completes the repairs.
+                if (creative && !state.Repaired)
+                    foreach (var r in TransplanarState.RepairTargets) state.ContributeRepair(r.Key, r.Value);
+                if (!state.Repaired) { Tell(player, "Repair the Transplanar first (temporal gears, metal parts, metal scraps)."); return; }
+                if (state.MateraTotal >= TransplanarState.MateraTarget * TransplanarState.MateraCategories.Count)
+                    { Tell(player, "All Matera reserves are already full."); return; }
+                if (state.ReplenishMatera()) { Refresh(); Tell(player, "Matera reserves replenished.", false); }
                 return;
             }
             if (stack.Collectible.Code.ToString() == "game:paper-parchment")
@@ -106,17 +113,26 @@ public sealed class FocusEntity : BlockEntity
             }
             if (MateraInputs.Repair(stack) is { } repair)
             {
-                Take(slot, state.ContributeRepair(repair, stack.StackSize));
+                int used = state.ContributeRepair(repair, stack.StackSize);
+                if (used <= 0) Tell(player, "That repair is already complete.");
+                Take(slot, used);
                 return;
             }
             if (stack.Collectible.Code.ToString() == MateraInputs.Sanzu)
             {
-                if (state.TryInstallSanzu()) Take(slot, 1);
+                if (state.HasSanzu) { Tell(player, "A Sanzu Rift is already installed."); return; }
+                if (!state.Repaired) { Tell(player, "Repair the Transplanar before installing the Sanzu Rift."); return; }
+                if (!state.FullMatera) { Tell(player, "Fill the Matera reserves before installing the Sanzu Rift (use Jonas' Matera Container)."); return; }
+                if (state.TryInstallSanzu())
+                {
+                    if (creative) { Refresh(); Tell(player, "Sanzu Rift installed. Now place the 16 focus items.", false); }
+                    else { Take(slot, 1); Tell(player, "Sanzu Rift installed. Now place the 16 focus items.", false); }
+                }
                 return;
             }
             if (!state.Ready || player.Entity.Controls.Sneak)
             {
-                if (!state.Repaired) return;
+                if (!state.Repaired) { Tell(player, "Repair the Transplanar first (temporal gears, metal parts, metal scraps)."); return; }
                 if (MateraInputs.Solid(stack) is { } category)
                     Take(slot, state.ContributeMatera(category, stack.StackSize));
                 else if (MateraInputs.TryWater(stack, TransplanarState.MateraTarget - state.Matera.GetValueOrDefault("water"),
@@ -175,6 +191,13 @@ public sealed class FocusEntity : BlockEntity
         scroll.MarkDirty();
         Refresh();
         return true;
+    }
+
+    private void Tell(IPlayer player, string message, bool error = true)
+    {
+        if (player is not Vintagestory.API.Server.IServerPlayer sp) return;
+        if (error) sp.SendIngameError("retrotale-dt", message);
+        else sp.SendMessage(Vintagestory.API.Config.GlobalConstants.GeneralChatGroup, message, EnumChatType.Notification);
     }
 
     private void Take(ItemSlot slot, int count)
