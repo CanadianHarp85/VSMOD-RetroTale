@@ -45,9 +45,9 @@ public sealed class MateraContainerSystem : ModSystem
     {
         public override string? ToggleKeyCombinationCode => null;
     }
-    private int waterRate = 10;
+    private int waterRate = 20;
 
-    public sealed class Config { public int WaterUnitsPerSecond { get; set; } = 10; }
+    public sealed class Config { public int WaterUnitsPerSecond { get; set; } = 20; }
     private sealed class Session(ItemSlot slot, ItemStack stack)
     {
         public readonly string Ticket = Guid.NewGuid().ToString("N");
