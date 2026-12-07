@@ -1,0 +1,31 @@
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.Loader;
+using HarmonyLib;
+using RetroTale;
+var root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Vintagestory");
+AssemblyLoadContext.Default.Resolving += (ctx, name) =>
+{
+    var candidate = new[] { root, Path.Combine(root, "Lib"), Path.Combine(root, "Mods") }
+        .Select(dir => Path.Combine(dir, name.Name + ".dll")).FirstOrDefault(File.Exists);
+    return candidate == null ? null : ctx.LoadFromAssemblyPath(candidate);
+};
+var engine = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(root, "VintagestoryLib.dll"));
+var startup = engine.GetType("Vintagestory.Client.NoObf.ClientSystemStartup", true)!;
+var target = AccessTools.DeclaredMethod(startup, "FinaliseTextureAtlas");
+bool IsWorkerSwitch(CodeInstruction instruction) => instruction.operand is MethodInfo { Name: "get_OffThreadMipMapCreation" };
+var original = PatchProcessor.GetCurrentInstructions(target);
+int i = original.FindIndex(IsWorkerSwitch);
+if (i < 0) throw new Exception("Expected the original worker-setting call.");
+using (var workaround = new ClientAtlasWorkaround())
+{
+    var current = PatchProcessor.GetCurrentInstructions(target);
+    if (current.Any(IsWorkerSwitch) || current[i].opcode != OpCodes.Ldc_I4_0 ||
+        (current[i+1].opcode != OpCodes.Brfalse && current[i+1].opcode != OpCodes.Brfalse_S))
+        throw new Exception("Atlas method does not select the main-thread branch.");
+    Console.WriteLine("Verified v1.22.7 actual client method selects the main-thread atlas branch.");
+}
+if (!PatchProcessor.GetCurrentInstructions(target).Any(IsWorkerSwitch))
+    throw new Exception("The previous engine instructions were not restored.");
+Console.WriteLine("Verified disposal restores the previous engine method.");
+

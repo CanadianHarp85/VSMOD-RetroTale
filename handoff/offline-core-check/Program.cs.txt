@@ -1,0 +1,34 @@
+using System.Reflection;
+using Xunit;
+var cases = 0;
+foreach (var type in new[] { typeof(TransplanarTests), typeof(VisitCountdownTests), typeof(ReturnVisitTests), typeof(DynamicPlatformTests), typeof(MateraInfusionTests) })
+foreach (var method in type.GetMethods())
+{
+    if (method.GetCustomAttribute<FactAttribute>() != null) Run([]);
+    foreach (var data in method.GetCustomAttributes<InlineDataAttribute>()) Run(data.Args);
+    void Run(object[] args)
+    {
+        method.Invoke(Activator.CreateInstance(type), args);
+        Console.WriteLine($"Pass {method.Name}({string.Join(", ", args)})");
+        cases++;
+    }
+}
+Console.WriteLine($"{cases} cases passed using an offline assertion runner.");
+namespace Xunit
+{
+    public sealed class FactAttribute : Attribute;
+    public sealed class TheoryAttribute : Attribute;
+    [AttributeUsage(AttributeTargets.Method, AllowMultiple=true)]
+    public sealed class InlineDataAttribute(params object[] args) : Attribute { public object[] Args => args; }
+    public static class Assert
+    {
+        public static void True(bool x) { if (!x) throw new Exception("Expected true"); }
+        public static void False(bool x) => True(!x);
+        public static void Null(object? x) => True(x == null);
+        public static void Empty(System.Collections.IEnumerable x) { foreach (var item in x) throw new Exception("Expected empty"); }
+        public static void Equal<T>(T expected, T actual) { if (!EqualityComparer<T>.Default.Equals(expected, actual)) throw new Exception($"Expected {expected}, got {actual}"); }
+        public static void InRange(int n, int lo, int hi) => True(n >= lo && n <= hi);
+        public static void DoesNotContain<T>(T n, IEnumerable<T> value) => False(value.Contains(n));
+        public static void All<T>(IEnumerable<T> value, Action<T> check) { foreach (var item in value) check(item); }
+    }
+}

@@ -1,0 +1,130 @@
+using System.Reflection;
+using RetroTale;
+using RetroTale.Core;
+using Vintagestory.API.Common;
+using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
+
+public class BottleTest : ModSystem
+{
+    public class Fake : DispatchProxy
+    {
+        public ItemSlot Slot = null!;
+        public IPlayerInventoryManager Inventory = null!;
+        public EntityPlayer Avatar = null!;
+        protected override object? Invoke(MethodInfo? m, object?[]? a) => m!.Name switch {
+            "get_Entity" => Avatar, "get_InventoryManager" => Inventory,
+            "get_ActiveHotbarSlot" => Slot, "get_PlayerUID" => "bottle-probe",
+            "get_PlayerName" => "Bottle Probe", "get_LanguageCode" => "en",
+            "HasPrivilege" => true, _ => m.ReturnType.IsValueType ? Activator.CreateInstance(m.ReturnType) : null
+        };
+    }
+
+    public override void StartServerSide(ICoreServerAPI api) =>
+        api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () => api.Event.RegisterCallback(_ => Run(api), 1000));
+
+    public static bool AllowTestAccess(ref bool __result) { __result=true; return false; }
+    void Run(ICoreServerAPI api)
+    {
+        try {
+            void Need(bool b, string why) { if(!b) throw new Exception(why); }
+            var w=api.World;
+            var claimMethod=w.Claims.GetType().BaseType!.GetMethod("TryAccess",[typeof(IPlayer),typeof(BlockPos),typeof(EnumBlockAccessFlags)])!;
+            new HarmonyLib.Harmony("rift-test-unclaimed").Patch(claimMethod,prefix:new HarmonyLib.HarmonyMethod(typeof(BottleTest).GetMethod(nameof(AllowTestAccess))));
+            var items=new[] {"empty","rift","resolute","sanzu"}.Select(state =>
+                w.GetItem(new AssetLocation("standresolute:enlightenedbottle-"+state)) ?? throw new Exception("Missing "+state)).ToArray();
+            foreach(var item in items) {
+                Need(item.GetType().FullName=="StandResolute.ItemRiftBottle", "Wrong class "+item.Code);
+                Need(item.CreativeInventoryTabs?.Contains("almostmods")==true, "Wrong tab "+item.Code);
+                Need(api.Assets.TryGet(item.Shape.Base.Clone().WithPathPrefixOnce("shapes/").WithPathAppendixOnce(".json"))!=null, "Shape missing "+item.Code);
+                Mod.Logger.Notification("BOTTLE PASS registered {0} / {1}",item.Code,item.Shape.Base);
+            }
+            var pt=AppDomain.CurrentDomain.GetAssemblies().SelectMany(a=>{try{return a.GetTypes();}catch{return Array.Empty<Type>();}}).First(t=>t.Name=="ServerPlayer");
+            var bind=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+            Mod.Logger.Notification("BOTTLE PLAYER {0} {1}",pt.FullName,string.Join(" | ",pt.GetFields(bind).Select(z=>z.Name+":"+z.FieldType.FullName)));
+            Mod.Logger.Notification("BOTTLE PROPS {0}",string.Join(" | ",pt.GetProperties(bind).Select(z=>z.Name+":"+z.PropertyType.FullName)));
+            object New(Type t) => System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(t);
+            var p=(IServerPlayer)New(pt);
+            var cf=pt.GetField("client",bind)!;
+            var cl=New(cf.FieldType);
+            cf.SetValue(p,cl);
+            var avatar=new EntityPlayer();
+
+            var wd=pt.GetField("worlddata",bind)!;
+            var wdata = Activator.CreateInstance(wd.FieldType)!;
+            wd.SetValue(p,wdata);
+            wd.FieldType.GetField("Entityplayer",bind)!.SetValue(wdata,avatar);
+            wd.FieldType.GetField("PlayerUID",bind)!.SetValue(wdata,"bottle-probe");
+            wd.FieldType.GetField("GameMode",bind)!.SetValue(wdata,EnumGameMode.Creative);
+            cl.GetType().GetField("worlddata",bind)!.SetValue(cl,wdata);
+            var sd=pt.GetField("serverdata",bind)!;
+            var sdv=Activator.CreateInstance(sd.FieldType)!;
+            sd.SetValue(p,sdv);
+            sd.FieldType.GetField("PlayerUID",bind)!.SetValue(sdv,"bottle-probe");
+            sd.FieldType.GetField("PermaPrivileges",bind)!.SetValue(sdv,new HashSet<string>{"build","use","buildblock","breakblock","buildandbreak","alloweverywhere"});
+
+            foreach(var n in new[]{"client","worlddata","inventoryMgr","serverdata"}) {
+                var ft=pt.GetField(n, bind)!.FieldType;
+                Mod.Logger.Notification("BOTTLE DETAILS {0} {1} / {2}",n,string.Join(" | ",ft.GetFields(bind).Select(z=>z.Name+":"+z.FieldType.Name)),string.Join(" | ",ft.GetConstructors(bind).Select(z=>z.ToString())));
+            }
+            var efield=cl.GetType().GetFields(bind).FirstOrDefault(z=>z.FieldType.IsAssignableFrom(typeof(EntityPlayer)) && z.FieldType.Name.Contains("Entity"));
+            efield?.SetValue(cl,avatar);
+            var start=w.DefaultSpawnPosition.AsBlockPos.AddCopy(10,4,10);
+            avatar.Pos.SetPos(start.X+.5,start.Y+1,start.Z+.5);
+            var at=new BlockSelection { Position=start, Face=BlockFacing.UP };
+            void Call(object o,string name,params object?[] args) =>
+                o.GetType().GetMethod(name,BindingFlags.NonPublic|BindingFlags.Instance)!.Invoke(o,args);
+            ItemSlot Make(int i) => new DummySlot(new ItemStack(items[i]));
+            var stand=items[0].GetType().Assembly;
+            var system=api.ModLoader.Systems.First(x=>x.GetType().FullName=="StandResolute.ResoluteRiftSystem");
+            var spawn=system.GetType().GetMethod("Spawn")!;
+            object R(bool sanzu=false) => spawn.Invoke(system,[new Vec3d(start.X+.5,start.Y+1,start.Z+.5),0,0,2f,sanzu])!;
+            var empty=Make(0);
+            Call(items[0],"CaptureResolute",empty,p,R());
+            Need(empty.Itemstack.Item==items[2],"Resolute capture failed");
+            Call(items[2],"Release",empty,p,at);
+            Need(empty.Itemstack.Item==items[0],"Resolute release failed");
+            var rust=Make(1);
+            var rustAt=new BlockSelection {Position=start.AddCopy(4,0,0),Face=BlockFacing.UP};
+            Call(items[1],"Release",rust,p,rustAt);
+            Need(rust.Itemstack.Item==items[0],"Rusted release failed");
+            var vanilla=api.ModLoader.Systems.First(x=>x.GetType().Name=="ModSystemRifts");
+            var list=(System.Collections.IDictionary)vanilla.GetType().GetField("riftsById")!.GetValue(vanilla)!;
+            var rift=list.Values.Cast<object>().Last();
+            Call(items[0],"Capture",rust,p,vanilla,rift);
+            Need(rust.Itemstack.Item==items[1],"Rusted capture failed");
+            Call(items[1],"Release",rust,p,at);
+            Need(rust.Itemstack.Item==items[0],"Rusted bottle not emptied by fusion");
+            var fused=w.GetEntitiesAround(avatar.Pos.XYZ,4,4,e=>e.Alive&&e.Code?.ToString()=="standresolute:sanzurift").Single();
+            Call(items[0],"CaptureResolute",rust,p,fused);
+            Need(rust.Itemstack.Item==items[3],"Sanzu capture after fusion failed");
+            Mod.Logger.Notification("BOTTLE PASS captured and released Resolute and Rusted, fused same block, recaptured Sanzu.");
+            var dt=w.GetBlock(new AssetLocation("retrotale:dynamictransplanar-nw"));
+            var dp=start.AddCopy(6,0,7);
+            Need(dt.DoPlaceBlock(w,null!,new BlockSelection {Position=dp,Face=BlockFacing.UP},new ItemStack(dt)),"DT placement failed");
+            var be=(FocusEntity)w.BlockAccessor.GetBlockEntity(dp);
+            var state=(TransplanarState)typeof(FocusEntity).GetField("state",BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(be)!;
+            var hotbar=new InventoryGeneric(12,"hotbar","bottle-probe",api);
+            var fusedStack=rust.Itemstack;
+
+            var inventories=new Vintagestory.API.Datastructures.OrderedDictionary<string,InventoryBase>();
+            inventories.Add(hotbar.InventoryID,hotbar);
+            var inventory=pt.GetField("inventoryMgr",bind)!;
+            var concrete=pt.Assembly.GetTypes().First(t=>!t.IsAbstract && inventory.FieldType.IsAssignableFrom(t) && t.Name.Contains("Server"));
+            var ctor=concrete.GetConstructors(bind).OrderBy(c=>c.GetParameters().Length).First();
+            var ctorArgs=ctor.GetParameters().Select(q=>q.ParameterType.IsInstanceOfType(inventories)?(object)inventories:q.ParameterType.IsInstanceOfType(p)?p:q.ParameterType.IsInstanceOfType(w)?w:q.ParameterType.IsInstanceOfType(api)?api:null).ToArray();
+            inventory.SetValue(p,ctor.Invoke(ctorArgs));
+            rust=p.InventoryManager.ActiveHotbarSlot;
+            rust.Itemstack=fusedStack;
+
+            Call(be,"Interact",p);
+            Need(!rust.Empty&&!state.HasSanzu,"unrepaired DT accepted Sanzu");
+            foreach(var a in TransplanarState.RepairTargets) state.ContributeRepair(a.Key,a.Value);
+            foreach(var a in TransplanarState.MateraCategories) state.ContributeMatera(a,250);
+            Call(be,"Interact",p);
+            Need(rust.Empty&&state.HasSanzu&&state.Ready,"charged DT rejected fused Sanzu");
+            Mod.Logger.Notification("BOTTLE PASS actual fused Sanzu consumed by repaired and charged DT; unready DT refused it.");
+        } catch(Exception e){Mod.Logger.Error("BOTTLE FAIL {0}",e);}
+        api.Server.ShutDown();
+    }
+}

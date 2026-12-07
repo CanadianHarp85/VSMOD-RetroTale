@@ -1,0 +1,200 @@
+using System.Reflection;
+using RetroTale;
+using RetroTale.Core;
+using Vintagestory.API.Common;
+using Vintagestory.API.Datastructures;
+using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
+
+public sealed class SmokeProbe : ModSystem
+{
+    public override double ExecuteOrder() => 2.9;
+    public override void StartServerSide(ICoreServerAPI api) =>
+        api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () => Check(api));
+
+    private void Check(ICoreServerAPI api)
+    {
+        try
+        {
+            void Need(bool b, string what) { if (!b) throw new InvalidOperationException(what); }
+            var w = api.World;
+            var acc = w.BlockAccessor;
+            Block B(string code) => w.GetBlock(new AssetLocation(code)) ?? throw new Exception(code);
+            Item I(string code) => w.GetItem(new AssetLocation(code)) ?? throw new Exception(code);
+            var platform = (DynamicPlatform)B("retrotale:dynamictransplanar-nw");
+            Need(w.GridRecipes.Any(r => r.Output?.Code?.ToString() == "retrotale:dynamictransplanar-nw"), "DT recipe not registered");
+            Need(platform.PlacedPriorityInteract, "Crouch + use must reach the DT before block placement");
+            var presetCreative = I("retrotale:apportationdirective-township");
+            var craftedDirective = I("retrotale:apportationdirective");
+            Need(platform.CreativeInventoryTabs?.Contains("almostmods") == true, "DT not in AlmostMods");
+            Need(presetCreative.CreativeInventoryTabs?.Contains("almostmods") == true, "Township scroll not in AlmostMods");
+            Need(craftedDirective.CreativeInventoryTabs?.Contains("almostmods") != true, "Unfilled generic scroll incorrectly exposed");
+            Mod.Logger.Notification("V22 CREATIVE PASS: {0} and {1} are registered in almostmods; generic inscribed scroll also registered.", platform.Code, presetCreative.Code);
+            var finishedContainer = I("retrotale:materacontainer");
+            var dormantContainer = I("retrotale:materacontainer-dormant");
+            Need(finishedContainer.CreativeInventoryTabs?.Contains("almostmods") == true &&
+                dormantContainer.CreativeInventoryTabs?.Contains("almostmods") != true &&
+                w.GridRecipes.Any(r => r.Output?.Code?.ToString() == "retrotale:materacontainer-dormant"), "Container recipe or creative registration incorrect");
+            var spawn = w.DefaultSpawnPosition;
+            var pos = new BlockPos((int)spawn.X + 12, (int)spawn.Y + 10, (int)spawn.Z + 12, 0);
+            Need(Math.Abs(platform.GetCollisionBoxes(acc, pos)[0].Y2 - .1875) < .001, "Collision is not the deck height");
+            var onSurface = typeof(DynamicPlatform).GetMethod("OnSurface", BindingFlags.Static | BindingFlags.NonPublic)!;
+            Need((bool)onSurface.Invoke(null, [pos.Y, pos.Y + .1875])! &&
+                !(bool)onSurface.Invoke(null, [pos.Y, pos.Y + 1d])!, "Standing test still uses the old full height");
+            var sel = new BlockSelection { Position = pos, Face = BlockFacing.UP };
+            Need(platform.DoPlaceBlock(w, null!, sel, new ItemStack(platform)), "2x2 placement refused");
+            var anchor = acc.GetBlockEntity(pos) as FocusEntity ?? throw new Exception("No anchor entity");
+            var parts = new[] { ("ne", new BlockPos(pos.X + 1, pos.Y, pos.Z, 0)), ("sw", new BlockPos(pos.X, pos.Y, pos.Z + 1, 0)), ("se", new BlockPos(pos.X + 1, pos.Y, pos.Z + 1, 0)) };
+            foreach (var (name, part) in parts)
+            {
+                Need(acc.GetBlock(part).Code.ToString() == $"retrotale:dynamictransplanar-{name}", "Missing proxy " + name);
+                Need(acc.GetBlockEntity(part) == null, "Second entity on " + name);
+            }
+
+            Type inputs = typeof(FocusEntity).Assembly.GetType("RetroTale.MateraInputs", true)!;
+            string? Solid(ItemStack s) => (string?)inputs.GetMethod("Solid", BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, [s]);
+            Need(Solid(new ItemStack(B("game:cobblestone-granite"))) == "stone", "Cobblestone rejected");
+            Need(Solid(new ItemStack(B("game:gravel-granite"))) == "gravel-sand", "Gravel rejected");
+            Need(Solid(new ItemStack(B("game:soil-medium-none"))) == "soil", "Soil rejected");
+            Need(Solid(new ItemStack(I("game:cattailtops"))) == "nature", "Cattails rejected");
+            Need(Solid(new ItemStack(I("game:drygrass"))) == null, "Dry grass accepted");
+            Need(Solid(new ItemStack(I("game:rot"))) == "rot", "Rot rejected");
+            Need(I("standresolute:enlightenedbottle-sanzu").Code.Path.EndsWith("-sanzu"), "Sanzu not registered");
+            var bucket = new ItemStack(B("game:woodbucket"));
+            var water = new ItemStack(I("game:waterportion"), 300);
+            bucket.Block.GetType().GetMethod("TryPutLiquid", [typeof(ItemStack), typeof(ItemStack), typeof(float)])!
+                .Invoke(bucket.Block, [bucket, water, 3f]);
+            object?[] drain = [bucket, 2, null, 0];
+            Need((bool)inputs.GetMethod("TryWater", BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, drain)!
+                && (int)drain[3]! == 2, "Water did not drain two litres");
+
+            var state = (TransplanarState)typeof(FocusEntity).GetField("state", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(anchor)!;
+            var unready = new DummySlot(new ItemStack(I("retrotale:apportationdirective-township")));
+            var redeemUnready = typeof(FocusEntity).GetMethod("TryRedeem", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            Need(!(bool)redeemUnready.Invoke(anchor,[unready])! && !unready.Empty, "Preset bypassed repair, Matera or Sanzu");
+            foreach (var p in TransplanarState.RepairTargets) Need(state.ContributeRepair(p.Key, p.Value + 1) == p.Value, "Repair cap");
+            foreach (var key in TransplanarState.MateraCategories) Need(state.ContributeMatera(key, 260) == 250, "Matera cap");
+            Need(state.TryInstallSanzu(), "Sanzu activation rejected");
+            var data = new TreeAttribute();
+            anchor.ToTreeAttributes(data);
+            var slots = new TreeAttribute();
+            for (int n = 0; n < 16; n++) slots.SetItemstack(n.ToString(), n < 8 ? new ItemStack(B("game:cobblestone-granite")) :
+                n < 12 ? new ItemStack(I("game:clay-blue")) : new ItemStack(I("game:flaxfibers")));
+            var tagged = new ItemStack(B("game:cobblestone-andesite"));
+            tagged.Attributes.SetString("rt-test", "preserve");
+            slots.SetItemstack("0", tagged);
+            data["focus"] = slots;
+            anchor.FromTreeAttributes(data, w);
+            var matched = typeof(FocusEntity).GetProperty("Matched", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            Need((bool)matched.GetValue(anchor)!, "Persisted 16-channel recipe did not match");
+            var inscribe = typeof(FocusEntity).GetMethod("TryInscribe", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var redeem = typeof(FocusEntity).GetMethod("TryRedeem", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var paper = new DummySlot(new ItemStack(I("game:paper-parchment"), 2));
+            var scroll = (ItemStack?)inscribe.Invoke(anchor, [paper]);
+            Need(scroll?.StackSize == 1 && paper.Itemstack?.StackSize == 1, "Inscription must consume one paper");
+            var emptyFocus = new TreeAttribute();
+            anchor.ToTreeAttributes(emptyFocus);
+            Need(emptyFocus.GetTreeAttribute("focus").Count == 0 && emptyFocus.GetLong("deadline") == 0,
+                "Inscription must consume focus without opening a link");
+            Need(inscribe.Invoke(anchor, [paper]) == null && paper.Itemstack?.StackSize == 1, "Repeated inscription consumed paper");
+            using var reader = new BinaryReader(new MemoryStream(scroll!.ToBytes()));
+            var restoredScroll = new ItemStack(reader, w);
+            var forged = restoredScroll.Clone();
+            forged.Attributes.GetTreeAttribute("retrotaleDirective").SetString("destination", "unavailable");
+            var bad = new DummySlot(forged);
+            Need(!(bool)redeem.Invoke(anchor, [bad])! && !bad.Empty, "Invalid destination was consumed or accepted");
+            var corrupted = restoredScroll.Clone();
+            var contents = corrupted.Attributes.GetTreeAttribute("retrotaleDirective").GetTreeAttribute("contents");
+            contents.GetTreeAttribute("0").SetString("code", "game:soil-medium-none");
+            var wrongMaterial = new DummySlot(corrupted);
+            Need(!(bool)redeem.Invoke(anchor, [wrongMaterial])! && !wrongMaterial.Empty, "Wrong material recipe was accepted");
+            var heldDirective = new DummySlot(restoredScroll);
+            Need((bool)redeem.Invoke(anchor, [heldDirective])! && heldDirective.Empty, "Valid scroll not consumed");
+            Need(!(bool)redeem.Invoke(anchor, [heldDirective])!, "Consumed scroll redeemed again");
+            var exact = new TreeAttribute();
+            anchor.ToTreeAttributes(exact);
+            var returned = exact.GetTreeAttribute("focus").GetItemstack("0");
+            Need(returned.Collectible.Code.ToString() == "game:cobblestone-andesite" &&
+                returned.Attributes.GetString("rt-test") == "preserve", "Exact focus identity or attributes were lost");
+            var preset = new DummySlot(new ItemStack(I("retrotale:apportationdirective-township")));
+            Need(!(bool)redeem.Invoke(anchor,[preset])! && !preset.Empty, "Occupied channels were overwritten");
+            Need(inscribe.Invoke(anchor, [paper]) != null && paper.Empty, "Could not inscribe restored recipe");
+            Need((bool)redeem.Invoke(anchor, [preset])! && preset.Empty, "Creative preset was not single-use");
+            typeof(DynamicPlatform).GetMethod("SetDialedAppearance", BindingFlags.Static | BindingFlags.NonPublic)!
+                .Invoke(null, [w,pos,true]);
+            Need(ReferenceEquals(acc.GetBlockEntity(pos),anchor) &&
+                acc.GetBlock(pos).Code.ToString() == "retrotale:dynamictransplanar-lit-nw" &&
+                parts.All(p => acc.GetBlock(p.Item2).Code.Path.StartsWith("dynamictransplanar-lit-")),
+                "Dialed appearance did not preserve the single controller and all four parts");
+            long deadline = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + 660_000;
+            var opened = (List<ItemStack>?)typeof(FocusEntity).GetMethod("Open", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(anchor, [deadline]);
+            Need(opened?.Count == 16 && state.Link?.ExpiresAtUnixMs == deadline, "Link did not commit exact focus and shared deadline");
+            var link = state.Link!.Id;
+            var system = api.ModLoader.GetModSystem<RetroSystem>();
+            var visits = (Dictionary<string, ReturnVisit>)typeof(RetroSystem).GetField("visits", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(system)!;
+            visits["test-expired"] = new ReturnVisit(pos.X, pos.Y, pos.Z, 0, deadline - 10, LinkId: link);
+            var expire = typeof(FocusEntity).GetMethod("Expire", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            expire.Invoke(anchor, [deadline]);
+            int total = state.MateraTotal;
+            Need(total < 1750 && state.HasSanzu && state.Link == null, "Buffered Sanzu or wear failed");
+            expire.Invoke(anchor, [deadline]);
+            Need(total == state.MateraTotal, "Wear applied twice");
+            visits.Remove("test-expired");
+
+            acc.GetBlock(parts[2].Item2).OnBlockBroken(w, parts[2].Item2, null!);
+            Need(acc.GetBlock(pos).Id == 0 && parts.All(p => acc.GetBlock(p.Item2).Id == 0), "Breaking proxy left a part behind");
+            CheckInfusion(api, pos, dormantContainer);
+            Mod.Logger.Notification("V21 PROBE PASS: thin deck, lit exchange, serialized exact scroll round-trip, invalid and repeat rejection, creative preset, persisted DT, shared deadline and one-time wear.");
+        }
+        catch (Exception error) { Mod.Logger.Error("V2 PROBE FAIL: {0}", error); }
+    }
+    private void CheckInfusion(ICoreServerAPI api, BlockPos near, Item dormant)
+    {
+        void Need(bool b, string what) { if (!b) throw new InvalidOperationException(what); }
+        var world = api.World;
+        var stack = new ItemStack(dormant);
+        var itemType = typeof(MateraContainerItem);
+        var store = itemType.GetMethod("Store", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var read = itemType.GetMethod("Read", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var infusion = MateraInfusion.Restore([500,500,0,497,500,500,0]);
+        store.Invoke(null, [stack, infusion]);
+        using var reader = new BinaryReader(new MemoryStream(stack.ToBytes()));
+        var loaded = new ItemStack(reader, world);
+        var target = new DummySlot(loaded);
+        var system = api.ModLoader.GetModSystem<MateraContainerSystem>();
+        var sessionType = typeof(MateraContainerSystem).GetNestedType("Session", BindingFlags.NonPublic)!;
+        var session = Activator.CreateInstance(sessionType, target, loaded)!;
+        sessionType.GetField("Category")!.SetValue(session,3);
+        var add = typeof(MateraContainerSystem).GetMethod("Contribute", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        var decoded = (MateraInfusion)read.Invoke(null,[loaded])!;
+        Need(decoded.Reserves[3] == 497 && decoded.Completed == 4, "Partial infusion did not survive binary save");
+        var invalid = new DummySlot(new ItemStack(world.GetItem(new AssetLocation("game:flaxfibers")), 10));
+        Need(!(bool)add.Invoke(system,[session,invalid,decoded])! && invalid.Itemstack.StackSize == 10,"Mismatched item consumed");
+        var rot = new DummySlot(new ItemStack(world.GetItem(new AssetLocation("game:rot")),10));
+        Need((bool)add.Invoke(system,[session,rot,decoded])! && rot.Itemstack.StackSize == 7 &&
+            target.Itemstack.Collectible.Code.ToString() == "retrotale:materacontainer", "Completion or excess handling failed");
+        Need(!(bool)add.Invoke(system,[session,rot,decoded])! && rot.Itemstack.StackSize == 7, "Repeated contribution consumed extra items");
+        Mod.Logger.Notification("V23 SOLID PASS: persistence, filtered validation, capped transfer, completed conversion, no replay consumption.");
+
+        var pos = new BlockPos(near.X + 3, near.Y, near.Z, 0);
+        var acc = world.BlockAccessor;
+        var stone = world.GetBlock(new AssetLocation("game:cobblestone-granite"));
+        var water = world.GetBlock(new AssetLocation("game:water-still-7"));
+        Need(stone != null && water != null, "Water test assets not found");
+        acc.SetBlock(stone!.Id, pos.DownCopy());
+        foreach (var face in BlockFacing.HORIZONTALS) acc.SetBlock(stone.Id, pos.AddCopy(face));
+        acc.SetBlock(water!.Id, pos, BlockLayersAccess.Fluid);
+        var wetStack = new ItemStack(dormant);
+        store.Invoke(null, [wetStack, MateraInfusion.Restore([500,500,488,500,500,0,0])]);
+        var dropped = (EntityItem)world.SpawnItemEntity(wetStack, new Vec3d(pos.X+.5,pos.Y+.12,pos.Z+.5))!;
+        api.Event.RegisterCallback(_ =>
+        {
+            var code = dropped.Itemstack?.Collectible.Code.ToString();
+            if(code == "retrotale:materacontainer")
+                Mod.Logger.Notification("V23 WATER PASS: dropped item absorbed water and transformed on its fifth reserve.");
+            else
+                Mod.Logger.Error("V23 WATER FAIL: {0} pos={1} water={2}", code,dropped.Pos,
+                    dropped.Itemstack == null ? -1 : ((MateraInfusion)read.Invoke(null,[dropped.Itemstack])!).Reserves[2]);
+        }, 5000);
+    }
+}

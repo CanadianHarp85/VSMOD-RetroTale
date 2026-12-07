@@ -1,0 +1,15 @@
+using System.IO.Compression;
+using System.Runtime.Loader;
+AssemblyLoadContext load = AssemblyLoadContext.Default;
+System.Reflection.Assembly Load(string file) {
+    using var zip = ZipFile.OpenRead(file);
+    using var dll = zip.GetEntry("RetroTale.dll")!.Open();
+    using var stream = new MemoryStream();
+    dll.CopyTo(stream);
+    stream.Position = 0;
+    return load.LoadFromStream(stream);
+}
+var old = Load(args[0]);
+var next = Load(args[1]);
+if (old.GetName().Name == next.GetName().Name || ReferenceEquals(old, next)) throw new Exception("Assemblies collide");
+Console.WriteLine($"Co-loaded {old.GetName()} and {next.GetName()} in one process.");

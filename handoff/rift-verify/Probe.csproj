@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><AssemblyName>RetroTaleSmokeProbe</AssemblyName>
+<ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+<ItemGroup><Reference Include="VintagestoryAPI" HintPath="$(APPDATA)/Vintagestory/VintagestoryAPI.dll" Private="false" />
+<Reference Include="RetroTale.0.2.3" HintPath="../bin/Release/net10.0/RetroTale.0.2.3.dll" Private="false" /><Reference Include="0Harmony" HintPath="$(APPDATA)/Vintagestory/Lib/0Harmony.dll" Private="false" /></ItemGroup>
+</Project>

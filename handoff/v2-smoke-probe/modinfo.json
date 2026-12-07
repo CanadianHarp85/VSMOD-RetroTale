@@ -1,0 +1,12 @@
+{
+  "type": "code",
+  "modid": "retrotalesmokeprobe",
+  "name": "RetroTale isolated integration probe",
+  "version": "0.0.1",
+  "side": "Server",
+  "dependencies": {
+    "game": "1.22.7",
+    "retrotale": "0.2.3",
+    "standresolute": "1.2.0"
+  }
+}

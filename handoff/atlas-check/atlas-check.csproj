@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/ClientAtlasWorkaround.cs" />
+    <Reference Include="0Harmony" HintPath="$(APPDATA)/Vintagestory/Lib/0Harmony.dll" />
+  </ItemGroup>
+</Project>
