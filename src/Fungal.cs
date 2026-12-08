@@ -143,10 +143,9 @@ public sealed class EntityFungalHole : Entity
         var type = World.GetEntityType(new AssetLocation("retrotale", code));
         if (type == null) return null;
         var mob = World.ClassRegistry.CreateEntity(type);
-        mob.ServerPos.SetPos(x, y, z);
-        mob.ServerPos.Dimension = Pos.Dimension;
-        mob.ServerPos.Yaw = (float)(World.Rand.NextDouble() * GameMath.TWOPI);
-        mob.Pos.SetFrom(mob.ServerPos);
+        mob.Pos.SetPos(x, y, z);
+        mob.Pos.Dimension = Pos.Dimension;
+        mob.Pos.Yaw = (float)(World.Rand.NextDouble() * GameMath.TWOPI);
         World.SpawnEntity(mob);
         return mob;
     }
@@ -220,10 +219,9 @@ public sealed class FungalSystem : ModSystem
         var type = api.World.GetEntityType(HoleCode);
         if (type == null) return null;
         var hole = (EntityFungalHole)api.World.ClassRegistry.CreateEntity(type);
-        hole.ServerPos.SetPos(x, y, z);
-        hole.ServerPos.Dimension = dim;
-        hole.ServerPos.Yaw = (float)(api.World.Rand.NextDouble() * GameMath.TWOPI);
-        hole.Pos.SetFrom(hole.ServerPos);
+        hole.Pos.SetPos(x, y, z);
+        hole.Pos.Dimension = dim;
+        hole.Pos.Yaw = (float)(api.World.Rand.NextDouble() * GameMath.TWOPI);
         api.World.SpawnEntity(hole);
         return hole;
     }
@@ -256,7 +254,8 @@ public sealed class FungalSystem : ModSystem
             double angle = rand.NextDouble() * GameMath.TWOPI;
             int dist = 24 + rand.Next(41);
             int x = origin.X + (int)(Math.Cos(angle) * dist), z = origin.Z + (int)(Math.Sin(angle) * dist);
-            if (!ba.IsValidPos(x, 1, z) || ba.GetChunkAtBlockPos(new BlockPos(x, origin.Y, z, 0)) == null) continue;
+            var sample = new BlockPos(x, origin.Y, z, 0);
+            if (!ba.IsValidPos(sample) || ba.GetChunkAtBlockPos(sample) == null) continue;
             int top = ba.GetRainMapHeightAt(x, z);
             if (surface)
             {
