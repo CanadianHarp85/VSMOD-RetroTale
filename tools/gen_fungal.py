@@ -129,6 +129,7 @@ glirt = el("body", [4.5, 4, 4.5], [11.5, 12, 11.5], "#body", "#face", children=[
     el("legR", [2.5, -4, 1], [4.5, 0, 3], "#leg", origin=[3.5, 0, 2]),
     el("legL", [2.5, -4, 4], [4.5, 0, 6], "#leg", origin=[3.5, 0, 5]),
 ])
+glirt["attachmentpoints"] = [{"code": "Center", "posX": 3.5, "posY": 4, "posZ": 3.5, "rotationX": 0, "rotationY": 0, "rotationZ": 0}]
 save_shape("glirt", {"body": "glirt-body", "face": "glirt-face", "cap": "glirt-cap", "leg": "glirt-leg"}, [glirt], [
     walk_anim(("legR", "legL"), 35, 20, "body"),
     anim("attack", 16, [(0, {"armR": {"rotationZ": 0}}), (6, {"armR": {"rotationZ": -110}}), (12, {"armR": {"rotationZ": 20}})], "Stop"),
@@ -152,6 +153,7 @@ tiollic = el("stalk", [6, 4, 6], [10, 42, 10], "#stalk", children=[
     el("armR", [1, 20, -1.2], [2.2, 34, 0], "#stalk", origin=[1.6, 34, -0.6]),
     el("armL", [1, 20, 4], [2.2, 34, 5.2], "#stalk", origin=[1.6, 34, 4.6]),
 ])
+tiollic["attachmentpoints"] = [{"code": "Center", "posX": 2, "posY": 24, "posZ": 2, "rotationX": 0, "rotationY": 0, "rotationZ": 0}]
 save_shape("tiollic", {"stalk": "tiollic-stalk", "face": "tiollic-face", "cap": "tiollic-cap", "tendril": "tiollic-tendril"}, [tiollic], [
     anim("walk", 40, [(0, {"stalk": {"rotationZ": 4, "rotationX": 3}, "armR": {"rotationZ": 15}, "armL": {"rotationZ": -15}}),
                       (20, {"stalk": {"rotationZ": -4, "rotationX": -3}, "armR": {"rotationZ": -15}, "armL": {"rotationZ": 15}})]),
@@ -169,6 +171,7 @@ sod = el("face", [5, 1.5, 5.5], [10, 5, 10.5], "#face", "#face", children=[
     el("legR", [2, -1.5, 1], [3, 0, 2], "#leg", origin=[2.5, 0, 1.5]),
     el("legL", [2, -1.5, 3], [3, 0, 4], "#leg", origin=[2.5, 0, 3.5]),
 ])
+sod["attachmentpoints"] = [{"code": "Center", "posX": 2.5, "posY": 2.5, "posZ": 2.5, "rotationX": 0, "rotationY": 0, "rotationZ": 0}]
 save_shape("sod", {"face": "sod-face", "cap": "sod-cap", "leg": "sod-leg"}, [sod], [
     walk_anim(("legR", "legL"), 40, 12),
     anim("idle", 60, [(0, {"capTip": {"rotationX": -6}}), (30, {"capTip": {"rotationX": 6}})]),

@@ -453,6 +453,17 @@
       3.5
      ]
     }
+   ],
+   "attachmentpoints": [
+    {
+     "code": "Center",
+     "posX": 2.5,
+     "posY": 2.5,
+     "posZ": 2.5,
+     "rotationX": 0,
+     "rotationY": 0,
+     "rotationZ": 0
+    }
    ]
   }
  ],
