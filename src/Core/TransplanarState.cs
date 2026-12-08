@@ -6,10 +6,10 @@ namespace RetroTale.Core;
 
 public sealed record DestinationDefinition(string Id, string Name, string Color,
     int? VisitMinutes, Dictionary<string, int> Focus, string Kind,
-    bool Bulk = false, int MinimumEidolons = 0);
+    bool Bulk = false, int MinimumEidolons = 0, bool Implemented = false);
 public sealed record FocusItem(string AssetCode, string Category);
 public sealed record LinkState(Guid Id, string DestinationId, string DimensionCode,
-    string Color, long OpenedAtUnixMs, long? ExpiresAtUnixMs)
+    string Color, long OpenedAtUnixMs, long? ExpiresAtUnixMs, int Seed = 0)
 {
     public bool IsOpen(long now) => ExpiresAtUnixMs is null || now < ExpiresAtUnixMs.Value;
 }
@@ -97,14 +97,14 @@ public sealed class TransplanarState
     }
     // Call only after the unique fresh instance has been provisioned successfully.
     // The game adapter must make consumption and persistence atomic.
-    public bool CommitLink(DestinationDefinition destination, Guid id, string dimensionCode, long now)
+    public bool CommitLink(DestinationDefinition destination, Guid id, string dimensionCode, long now, int seed = 0)
     {
         if (id == Guid.Empty || string.IsNullOrWhiteSpace(dimensionCode) ||
             Match(new[] { destination }) == null ||
             (destination.VisitMinutes is <= 0 || (destination.Kind == "void" && destination.VisitMinutes != null))) return false;
         long? expires = destination.VisitMinutes is int minutes
             ? checked(now + minutes * 60_000L) : null;
-        Link = new LinkState(id, destination.Id, dimensionCode, destination.Color, now, expires);
+        Link = new LinkState(id, destination.Id, dimensionCode, destination.Color, now, expires, seed);
         Focus.Clear();
         return true;
     }

@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using RetroTale.Core;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
@@ -19,44 +20,20 @@ public sealed class Platform : Block
 public sealed class FocusEntity : BlockEntity
 {
     private readonly TransplanarState state = new();
-    private static readonly DestinationDefinition Township = new(Directive.TownshipId, "Forgotten Township", "#669c57", 11,
-        new() { ["cobblestone"] = 8, ["clay"] = 4, ["flax-fiber"] = 4 }, "overworld");
+    private DestinationCatalog Catalog => Api.ModLoader.GetModSystem<RetroSystem>().Destinations;
     internal bool IsDynamic => Block?.Code.Path.StartsWith(DynamicPlatform.Family, StringComparison.Ordinal) == true;
     internal Guid? LinkId => state.Link?.Id;
+    internal LinkState? ActiveLink => state.Link;
     private List<ItemStack> items = new(TransplanarState.ChannelCount);
     internal long Deadline { get; private set; }
     internal Guid Session { get; private set; } = Guid.NewGuid();
-    internal bool Matched
-    {
-        get
-        {
-            if (!IsDynamic)
-                return items.Count == 16 && items.Count(i => FocusCategory(i) == "cobblestone") == 8 &&
-                    items.Count(i => FocusCategory(i) == "clay") == 4 && items.Count(i => FocusCategory(i) == "flax-fiber") == 4;
-            return MatchesCandidate(items);
-        }
-    }
-
-    private bool MatchesCandidate(IReadOnlyList<ItemStack> candidate)
-    {
-        if (!state.Ready || candidate.Count != TransplanarState.ChannelCount ||
-            candidate.Any(s => s.StackSize != 1)) return false;
-        var match = new TransplanarState { Repairs = state.Repairs, Matera = state.Matera, HasSanzu = state.HasSanzu,
-            Focus = DescribeFocus(candidate) };
-        return match.Match([Township]) != null;
-    }
-
-    private static List<FocusItem> DescribeFocus(IEnumerable<ItemStack> focus) =>
-        focus.Select(i => new FocusItem(i.Collectible.Code.ToString(), FocusCategory(i) ?? "unmatched")).ToList();
-
-    private static string? FocusCategory(ItemStack i) =>
-        Is(i, "cobblestone-", true) ? "cobblestone" : Is(i, "clay-", false) ? "clay" :
-        i.Collectible.Code == new AssetLocation("game", "flaxfibers") ? "flax-fiber" : null;
-
-    private static bool Is(ItemStack stack, string prefix, bool block) =>
-        (stack.Class == EnumItemClass.Block) == block &&
-        stack.Collectible.Code.Domain == "game" && stack.Collectible.Code.Path.StartsWith(prefix, StringComparison.Ordinal);
-
+    internal DestinationDefinition? Destination => IsDynamic
+        ? Catalog.Match(state, items)
+        : items.Count == TransplanarState.ChannelCount &&
+          Catalog.Township.Focus.All(rule => Catalog.Describe(items, Catalog.Township)
+              .Count(item => item.Category == rule.Key) == rule.Value)
+            ? Catalog.Township : null;
+    internal bool Matched => Destination != null;
     public override void Initialize(ICoreAPI api)
     {
         base.Initialize(api);
@@ -77,7 +54,13 @@ public sealed class FocusEntity : BlockEntity
     internal void Interact(IPlayer player)
     {
         Expire(RetroSystem.Now);
-        if (Deadline != 0) { Tell(player, "The link is open. Wait for it to close before changing the Transplanar."); return; }
+        if (Deadline != 0)
+        {
+            if (player is Vintagestory.API.Server.IServerPlayer server && player.InventoryManager.ActiveHotbarSlot.Empty &&
+                LinkId is Guid id && Api.ModLoader.GetModSystem<RetroSystem>().TryCloseLink(server, id)) return;
+            Tell(player, "The link is open. Wait for it to close before changing the Transplanar.");
+            return;
+        }
         if (!Api.World.Claims.TryAccess(player, Pos, EnumBlockAccessFlags.Use)) return;
         if (IsDynamic && !DynamicPlatform.IsComplete(Api.World.BlockAccessor, Pos)) { Tell(player, "The Dynamic Transplanar is incomplete: all four 2x2 pieces are needed."); return; }
         var slot = player.InventoryManager.ActiveHotbarSlot;
@@ -111,7 +94,7 @@ public sealed class FocusEntity : BlockEntity
                 if (TryRedeem(slot)) PlayDialedSound();
                 return;
             }
-            if (MateraInputs.Repair(stack) is { } repair)
+            if (!state.Repaired && MateraInputs.Repair(stack) is { } repair)
             {
                 int used = state.ContributeRepair(repair, stack.StackSize);
                 if (used <= 0) Tell(player, "That repair is already complete.");
@@ -144,7 +127,7 @@ public sealed class FocusEntity : BlockEntity
                 }
                 return;
             }
-            if (FocusCategory(stack) == null) return;
+            if (!Catalog.CanFocus(stack)) return;
         }
         bool wasMatched = Matched;
         if (!slot.Empty && items.Count < 16)
@@ -169,9 +152,9 @@ public sealed class FocusEntity : BlockEntity
 
     internal ItemStack? TryInscribe(ItemSlot paper)
     {
-        if (Api.Side != EnumAppSide.Server || !IsDynamic || Deadline != 0 || !Matched ||
+        if (Api.Side != EnumAppSide.Server || !IsDynamic || Deadline != 0 || Destination is not { Implemented: true } destination ||
             paper.Empty || paper.Itemstack.Collectible.Code.ToString() != "game:paper-parchment" ||
-            Directive.Inscribe(Api.World, items) is not { } output) return null;
+            Directive.Inscribe(Api.World, items, destination.Id) is not { } output) return null;
 
         paper.TakeOut(1);
         items.Clear();
@@ -183,8 +166,8 @@ public sealed class FocusEntity : BlockEntity
     internal bool TryRedeem(ItemSlot scroll)
     {
         if (Api.Side != EnumAppSide.Server || !IsDynamic || Deadline != 0 || !state.Ready ||
-            items.Count != 0 || scroll.Empty || Directive.Read(Api.World, scroll.Itemstack) is not { } restored ||
-            !MatchesCandidate(restored)) return false;
+            items.Count != 0 || scroll.Empty || Directive.Read(Api.World, scroll.Itemstack, Catalog, out var id) is not { } restored ||
+            Catalog.Match(state, restored) is not { Implemented: true } target || target.Id != id) return false;
 
         scroll.TakeOut(1);
         items = restored;
@@ -227,17 +210,18 @@ public sealed class FocusEntity : BlockEntity
         }
     }
 
-    internal List<ItemStack>? Open(long deadline)
+    internal List<ItemStack>? Open(LinkState link)
     {
         if (IsDynamic)
         {
-            state.Focus = DescribeFocus(items);
-            if (!state.CommitLink(Township, Guid.NewGuid(), "retrotale:township",
-                deadline - VisitCountdown.DurationMilliseconds)) return null;
+            if (Destination is not { Implemented: true } destination) return null;
+            state.Focus = Catalog.Describe(items, destination);
+            if (!state.CommitLink(destination, link.Id, link.DimensionCode, link.OpenedAtUnixMs, link.Seed)) return null;
         }
+        else state.Link = link;
         var consumed = items;
         items = new(TransplanarState.ChannelCount);
-        Deadline = deadline;
+        Deadline = link.ExpiresAtUnixMs ?? long.MaxValue;
         return consumed;
     }
 
@@ -250,6 +234,9 @@ public sealed class FocusEntity : BlockEntity
     }
     internal void Expire(long now)
     {
+        if (Deadline == long.MaxValue && state.Link is { ExpiresAtUnixMs: null } untimed &&
+            !Api.ModLoader.GetModSystem<RetroSystem>().IsRegistered(untimed.Id))
+            CloseUntimed(untimed.Id);
         if (Deadline == 0 || Deadline > now) return;
         if (state.Link is { } link)
         {
@@ -267,6 +254,14 @@ public sealed class FocusEntity : BlockEntity
         Deadline = 0;
         Session = Guid.NewGuid();
         MarkDirty();
+    }
+
+    internal void CloseUntimed(Guid id)
+    {
+        if (state.Link is not { ExpiresAtUnixMs: null } link || link.Id != id) return;
+        state.CloseLink(id);
+        Deadline = 0;
+        Refresh();
     }
 
     public override void GetBlockInfo(IPlayer forPlayer, StringBuilder text)
@@ -291,7 +286,7 @@ public sealed class FocusEntity : BlockEntity
         }
         if (Matched || Deadline > RetroSystem.Now)
         {
-            text.AppendLine("Forgotten Township");
+            text.AppendLine(Destination?.Name ?? Catalog.Township.Name);
             text.AppendLine("Sit down (G) on the platform for 3 seconds to travel.");
         }
         if (IsDynamic && Matched && Deadline == 0) text.AppendLine("Right-click with parchment to inscribe a directive.");
@@ -304,7 +299,11 @@ public sealed class FocusEntity : BlockEntity
         tree.SetBool("sanzu", state.HasSanzu);
         foreach (var p in state.Repairs) tree.SetInt("repair-" + p.Key, p.Value);
         foreach (var p in state.Matera) tree.SetInt("matera-" + p.Key, p.Value);
-        if (state.Link is { } link) tree.SetString("linkId", link.Id.ToString());
+        if (state.Link is { } link)
+        {
+            tree.SetString("linkId", link.Id.ToString());
+            tree.SetString("link", JsonSerializer.Serialize(link));
+        }
         if (state.LastWearLink is { } last) tree.SetString("lastWear", last.ToString());
         var focus = new TreeAttribute();
         for (var i = 0; i < items.Count; i++) focus.SetItemstack(i.ToString(), items[i]);
@@ -322,8 +321,10 @@ public sealed class FocusEntity : BlockEntity
             state.Matera[k] = Math.Clamp(tree.GetInt("matera-" + k), 0, TransplanarState.MateraTarget);
         state.LastWearLink = Guid.TryParse(tree.GetString("lastWear"), out var last) ? last : null;
         state.Link = Deadline != 0 && Guid.TryParse(tree.GetString("linkId"), out var id)
-            ? new LinkState(id, Township.Id, "retrotale:township", Township.Color,
+            ? new LinkState(id, Directive.TownshipId, "retrotale:township", "#669c57",
                 Deadline - VisitCountdown.DurationMilliseconds, Deadline) : null;
+        if (tree.GetString("link") is { Length: > 0 } encoded)
+            state.Link = JsonSerializer.Deserialize<LinkState>(encoded);
         items.Clear();
         if (tree.GetTreeAttribute("focus") is not { } focus) return;
         for (var i = 0; i < 16; i++)

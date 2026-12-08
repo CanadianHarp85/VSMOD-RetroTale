@@ -1,4 +1,6 @@
 using System.Text;
+using System.Text.Json;
+using Vintagestory.API.Config;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 
@@ -10,8 +12,28 @@ public sealed class Directive : Item
     internal const string CreativeCode = "retrotale:apportationdirective-township";
     internal const string TownshipId = "forgotten-township";
     private const string PayloadKey = "retrotaleDirective";
+    private const string CreativeKey = "retrotaleCreativeDestination";
 
-    internal static ItemStack? Inscribe(IWorldAccessor world, IReadOnlyList<ItemStack> focus)
+    internal static void PopulateCreative(IWorldAccessor world, DestinationCatalog catalog)
+    {
+        var item = world.GetItem(new AssetLocation(CraftedCode))
+            ?? throw new InvalidOperationException("RetroTale apportation directive is missing.");
+        item.CreativeInventoryStacks = [new CreativeTabAndStackList
+        {
+            Tabs = ["almostmods"],
+            Stacks = catalog.Implemented.Where(destination => destination.Id != TownshipId &&
+                catalog.SampleFocus(destination) != null).Select(destination => new JsonItemStack
+            {
+                Type = EnumItemClass.Item,
+                Code = item.Code,
+                StackSize = 1,
+                Attributes = JsonObject.FromJson(JsonSerializer.Serialize(new Dictionary<string, string>
+                    { [CreativeKey] = destination.Id }))
+            }).ToArray()
+        }];
+    }
+
+    internal static ItemStack? Inscribe(IWorldAccessor world, IReadOnlyList<ItemStack> focus, string destination)
     {
         if (focus.Count != 16 || focus.Any(s => s.StackSize != 1) ||
             world.GetItem(new AssetLocation(CraftedCode)) is not { } item) return null;
@@ -29,19 +51,21 @@ public sealed class Directive : Item
             contents[i.ToString()] = entry;
         }
         payload.SetInt("version", 1);
-        payload.SetString("destination", TownshipId);
+        payload.SetString("destination", destination);
         payload["contents"] = contents;
         stack.Attributes[PayloadKey] = payload;
         return stack;
     }
 
-    internal static List<ItemStack>? Read(IWorldAccessor world, ItemStack scroll)
+    internal static List<ItemStack>? Read(IWorldAccessor world, ItemStack scroll, DestinationCatalog catalog, out string? destination)
     {
+        destination = null;
         if (scroll.StackSize != 1 || scroll.Item is not Directive) return null;
 
         var result = new List<ItemStack>(16);
         if (scroll.Collectible.Code.ToString() == CreativeCode)
         {
+            destination = TownshipId;
             if (world.GetBlock(new AssetLocation("game:cobblestone-granite")) is not { } cobble ||
                 world.GetItem(new AssetLocation("game:clay-blue")) is not { } clay ||
                 world.GetItem(new AssetLocation("game:flaxfibers")) is not { } flax) return null;
@@ -50,10 +74,18 @@ public sealed class Directive : Item
             return result;
         }
 
+        if (scroll.Attributes.GetString(CreativeKey) is { } creative &&
+            catalog.Get(creative) is { Implemented: true } definition)
+        {
+            destination = creative;
+            return catalog.SampleFocus(definition);
+        }
         if (scroll.Collectible.Code.ToString() != CraftedCode ||
             scroll.Attributes.GetTreeAttribute(PayloadKey) is not { } payload ||
-            payload.GetInt("version") != 1 || payload.GetString("destination") != TownshipId ||
+            payload.GetInt("version") != 1 || payload.GetString("destination") is not { } id ||
+            catalog.Get(id) is not { Implemented: true } ||
             payload.GetTreeAttribute("contents") is not { Count: 16 } contents) return null;
+        destination = id;
 
         for (int i = 0; i < 16; i++)
         {
@@ -71,9 +103,11 @@ public sealed class Directive : Item
     public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder description, IWorldAccessor world, bool withDebugInfo)
     {
         base.GetHeldItemInfo(inSlot, description, world, withDebugInfo);
-        if (Code.ToString() == CreativeCode ||
-            inSlot.Itemstack?.Attributes.GetTreeAttribute(PayloadKey)?.GetString("destination") == TownshipId)
-            description.AppendLine("Forgotten Township");
-        description.AppendLine("Single-use. Right-click an empty operational Dynamic Transplanar to restore its focus.");
+        var attributes = inSlot.Itemstack?.Attributes;
+        var destination = Code.ToString() == CreativeCode ? TownshipId :
+            attributes?.GetString(CreativeKey) ?? attributes?.GetTreeAttribute(PayloadKey)?.GetString("destination");
+        if (destination != null && api.ModLoader.GetModSystem<RetroSystem>().Destinations.Get(destination) is { } definition)
+            description.AppendLine(definition.Name);
+        description.AppendLine(Lang.Get("retrotale:notice-directive-use"));
     }
 }

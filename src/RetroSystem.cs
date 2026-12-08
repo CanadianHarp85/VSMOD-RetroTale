@@ -6,6 +6,7 @@ using Manifold.Api.Server;
 using Manifold.Api.Transitions;
 using RetroTale.Core;
 using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 
@@ -26,7 +27,15 @@ public sealed class RetroSystem : ModSystem
     private readonly Dictionary<string, long> retryReturnAt = new();
     private const string SaveKey = "retrotale-visits-v1";
     private const string WearKey = "retrotale-wear-v2";
+    private const string InstanceKey = "retrotale-instances-v1";
     private Dictionary<Guid, bool> extractionWear = new();
+    private Dictionary<Guid, DestinationInstance> instances = new();
+    private DestinationInstances instanceRegistry = null!;
+    private long nextCleanup;
+    private long nextGlow;
+    private readonly Dictionary<BlockPos, (long Until, string Tint)> interference = new();
+    private readonly Dictionary<string, (Guid Link, long Deadline)> closePrompts = new();
+    private readonly Dictionary<Guid, long> originLoadRequests = new();
     private static readonly Guid ReturnSession = new("853c2610-3db7-434b-b4d5-cb04458b6782");
     private ICoreServerAPI api = null!;
     private IManifoldServer manifold = null!;
@@ -37,9 +46,22 @@ public sealed class RetroSystem : ModSystem
     private readonly Dictionary<string, SneakTracker> trackers = new();
     private readonly HashSet<string> mustStand = new();
     internal const string StandUpKey = "retrotale-standup";
+    internal DestinationCatalog Destinations { get; private set; } = null!;
     internal static long Now => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
     public override double ExecuteOrder() => 1.1;
+
+    public override void AssetsLoaded(ICoreAPI core)
+    {
+        Destinations = new DestinationCatalog(core);
+        Destinations.Load();
+    }
+
+    public override void AssetsFinalize(ICoreAPI core)
+    {
+        Destinations.ValidateAssets();
+        Directive.PopulateCreative(core.World, Destinations);
+    }
     public override void Start(ICoreAPI core)
     {
         // The Normal phase (StartClientSide) follows texture atlas startup.
@@ -99,16 +121,24 @@ public sealed class RetroSystem : ModSystem
         api = sapi;
         clockChannel = sapi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>();
         manifold = sapi.GetManifoldServer(this) ?? throw new InvalidOperationException("RetroTale requires Manifold 0.6.1.");
+        instanceRegistry = new DestinationInstances(sapi, manifold);
         var worldgen = new Township();
-        manifold.Registry.ColumnGenerated += worldgen.StockChest;
+        manifold.Registry.ColumnGenerated += (_, column) =>
+        {
+            if (column.Dimension.Code == TownshipCode) worldgen.StockChest(column);
+            else if (InstanceFor(column.Dimension.InternalId) is { } active)
+                instanceRegistry.Strategy(active.Link.Id)?.StockChest(column);
+        };
         township = manifold.Registry.Define(TownshipCode).WithWorldgen(worldgen)
             .WithFixedSpawn(new BlockPos(Township.X, Township.Floor + 1, Township.Z, 0))
             .WithGenerationRadius(1).WithRespawnBehavior(RespawnBehavior.Overworld).RegisterStatic().InternalId;
-        death = new TownshipDeath(township);
+        death = new TownshipDeath((dimension, damage) => Destinations.RetainInventory &&
+            DestinationFor(dimension) is { } destination &&
+            (destination.Kind != "void" || damage?.Source != EnumDamageSource.Void));
         manifold.Transitions.PlayerEntered += OnEnteredDimension;
         api.Event.PlayerDeath += (player, _) =>
         {
-            if (player.Entity.Pos.Dimension != township) return;
+            if (!IsDestination(player.Entity.Pos.Dimension)) return;
             if (visits.TryGetValue(player.PlayerUID, out var record))
                 BeginReturn(player, record, ReturnReason.Death);
             else
@@ -126,10 +156,18 @@ public sealed class RetroSystem : ModSystem
             if (data != null) visits = JsonSerializer.Deserialize<Dictionary<string, ReturnVisit>>(data) ?? new();
             var wear = api.WorldManager.SaveGame.GetData(WearKey);
             if (wear != null) extractionWear = JsonSerializer.Deserialize<Dictionary<Guid, bool>>(wear) ?? new();
+            var links = api.WorldManager.SaveGame.GetData(InstanceKey);
+            if (links != null) instances = JsonSerializer.Deserialize<Dictionary<Guid, DestinationInstance>>(links) ?? new();
             Mod.Logger.Notification("[visit debug] Loaded {0} visitor records", visits.Count);
         };
         api.Event.GameWorldSave += SaveVisits;
-        api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, PrepareTownship);
+        api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () =>
+        {
+            foreach (var instance in instances.Values) instanceRegistry.Register(instance);
+            foreach (var (code, id) in instanceRegistry.OwnedDimensions().ToArray())
+                if (!instances.ContainsKey(id) && !visits.Values.Any(visit => visit.LinkId == id))
+                    instanceRegistry.TryPurge(code, id);
+        });
         api.Event.PlayerLeave += player =>
         {
             string uid = player.PlayerUID;
@@ -140,6 +178,27 @@ public sealed class RetroSystem : ModSystem
             if (visits.TryGetValue(uid, out var disconnected)) Trace(player, "disconnect; record retained", disconnected);
         };
         api.Event.RegisterGameTickListener(Tick, 50);
+        api.ChatCommands.Create("retrotale").RequiresPrivilege(Privilege.chat).RequiresPlayer()
+            .WithArgs(api.ChatCommands.Parsers.Word("action"))
+            .HandleWith(args =>
+            {
+                if (args.Caller.Player is not IServerPlayer player) return TextCommandResult.Error(Lang.Get("retrotale:notice-link-select"));
+                var instance = InstanceFor(player.Entity.Pos.Dimension);
+                var selection = player.CurrentBlockSelection;
+                if (instance == null && selection != null && api.World.BlockAccessor.GetBlock(selection.Position) is DynamicPlatform part)
+                {
+                    var focus = part.GetFocus(api.World.BlockAccessor, selection.Position);
+                    if (focus?.LinkId is Guid id) instance = instances.GetValueOrDefault(id);
+                }
+                if (instance == null) return TextCommandResult.Error(Lang.Get("retrotale:notice-link-select"));
+                return args[0] switch
+                {
+                    "seed" => TextCommandResult.Success(Lang.Get("retrotale:notice-seed", instance.Link.Seed)),
+                    "closelink" when player.HasPrivilege(Privilege.controlserver) && CloseUntimed(instance) =>
+                        TextCommandResult.Success(Lang.Get("retrotale:notice-link-closed")),
+                    _ => TextCommandResult.Error(Lang.Get("retrotale:notice-link-close-refused"))
+                };
+            });
     }
 
     public override void Dispose()
@@ -165,17 +224,20 @@ public sealed class RetroSystem : ModSystem
         var player = e.Player;
         string uid = player.PlayerUID;
         StandUp(player);
-        if (e.TargetDimension.InternalId == township)
+        if (IsDestination(e.TargetDimension.InternalId))
         {
             if (visits.TryGetValue(uid, out var arrival))
             {
                 Trace(player, "arrival committed", arrival);
                 SetClock(player, arrival.Deadline);
-                Tell(player, $"RetroTale: Forgotten Township. Time remaining {VisitCountdown.Display(VisitCountdown.Remaining(arrival.Deadline, Now))}. If you die here you keep your items (except falling into the Void).");
+                var destination = DestinationFor(e.TargetDimension.InternalId);
+                var notice = !Destinations.RetainInventory ? null :
+                    destination?.Kind == "void" ? "retrotale:notice-entry" : "retrotale:notice-entry-retain";
+                if (notice != null) Tell(player, Lang.Get(notice));
             }
             return;
         }
-        if (e.SourceDimension.InternalId != township) return;
+        if (!IsDestination(e.SourceDimension.InternalId)) return;
         SetClock(player, 0);
         lastClock.Remove(uid);
         if (!visits.TryGetValue(uid, out var visit)) return;
@@ -184,7 +246,7 @@ public sealed class RetroSystem : ModSystem
         Trace(player, $"Manifold departure event respawn={e.IsRespawn} target={e.TargetDimension.InternalId}/{e.TargetPosition.X}/{e.TargetPosition.Y}/{e.TargetPosition.Z}; awaiting actual arrival", visits[uid]);
     }
     private void SetClock(IServerPlayer player, long deadline) =>
-        clockChannel.SendPacket(new CountdownPacket { DeadlineUnixMs = deadline, ServerUnixMs = Now }, player);
+        clockChannel.SendPacket(new CountdownPacket { DeadlineUnixMs = deadline == long.MaxValue ? 0 : deadline, ServerUnixMs = Now }, player);
 
     private void Trace(IServerPlayer player, string action, ReturnVisit? visit)
     {
@@ -201,6 +263,134 @@ public sealed class RetroSystem : ModSystem
     {
         api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(visits));
         api.WorldManager.SaveGame.StoreData(WearKey, JsonSerializer.SerializeToUtf8Bytes(extractionWear));
+        api.WorldManager.SaveGame.StoreData(InstanceKey, JsonSerializer.SerializeToUtf8Bytes(instances));
+    }
+
+    private DestinationInstance? InstanceFor(int dimension)
+    {
+        if (dimension == 0 || manifold.Registry.GetByInternalId(dimension) is not { } registered ||
+            !registered.Metadata.TryGetValue("retrotale-link", out var marker) ||
+            marker is not string encoded || !Guid.TryParseExact(encoded, "N", out var id))
+            return null;
+        return instances.GetValueOrDefault(id);
+    }
+
+    private bool IsDestination(int dimension) => dimension == township || InstanceFor(dimension) != null;
+
+    internal bool TryCloseLink(IServerPlayer player, Guid id)
+    {
+        if (!instances.TryGetValue(id, out var instance) || instance.Link.ExpiresAtUnixMs != null) return false;
+        string uid = player.PlayerUID;
+        var now = Now;
+        if (closePrompts.TryGetValue(uid, out var prompt) && prompt.Link == id && prompt.Deadline > now)
+        {
+            closePrompts.Remove(uid);
+            Tell(player, Lang.Get(CloseUntimed(instance) ? "retrotale:notice-link-closed" : "retrotale:notice-link-close-refused"));
+        }
+        else if (!IsVacant(instance)) Tell(player, Lang.Get("retrotale:notice-link-close-refused"));
+        else
+        {
+            closePrompts[uid] = (id, now + 10000);
+            Tell(player, Lang.Get("retrotale:notice-link-confirm",
+                Destinations.Get(instance.Link.DestinationId)?.Name ?? instance.Link.DestinationId));
+        }
+        return true;
+    }
+
+    private bool IsVacant(DestinationInstance instance) =>
+        !visits.Values.Any(visit => visit.LinkId == instance.Link.Id) &&
+        manifold.GetPlayersIn(new AssetLocation(instance.Link.DimensionCode)).Count == 0;
+
+    private bool CloseUntimed(DestinationInstance instance)
+    {
+        if (instance.Link.ExpiresAtUnixMs != null || !IsVacant(instance) || !instanceRegistry.TryPurge(instance)) return false;
+        instances.Remove(instance.Link.Id);
+        if (api.World.BlockAccessor.GetBlockEntity(instance.Origin) is FocusEntity focus)
+            focus.CloseUntimed(instance.Link.Id);
+        SaveVisits();
+        return true;
+    }
+
+    internal bool IsRegistered(Guid id) => instances.ContainsKey(id);
+
+    private DestinationDefinition? DestinationFor(int dimension) => dimension == township ? Destinations.Township :
+        InstanceFor(dimension) is { } instance ? Destinations.Get(instance.Link.DestinationId) : null;
+
+    private void CleanupInstances(long now)
+    {
+        foreach (var instance in instances.Values.ToArray())
+        {
+            var link = instance.Link;
+            if (link.IsOpen(now) || visits.Values.Any(visit => visit.LinkId == link.Id)) continue;
+            if (!instanceRegistry.TryPurge(instance)) continue;
+            instances.Remove(link.Id);
+            SaveVisits();
+        }
+    }
+
+    private void DrawLinks(long now)
+    {
+        var accessor = api.World.BlockAccessor;
+        foreach (var expired in interference.Where(pair => pair.Value.Until <= now).Select(pair => pair.Key).ToArray())
+            interference.Remove(expired);
+        foreach (var instance in instances.Values)
+        {
+            var endpoint = instanceRegistry.Endpoint(instance);
+            var origin = instance.Origin;
+            if (endpoint == null || !instance.Link.IsOpen(now)) continue;
+            if (CanSeeCloche(endpoint) && !EnsureOriginLoaded(instance, now)) continue;
+            bool clear = new[] { origin, endpoint }.All(pos =>
+                DynamicPlatform.IsComplete(accessor, pos) && DynamicPlatform.HasClearance(accessor, pos));
+            if (clear)
+            {
+                DrawCloche(origin, instance.Link.Color);
+                DrawCloche(endpoint, instance.Link.Color);
+            }
+        }
+        if ((now / 140 & 1) == 0)
+            foreach (var (pos, flash) in interference)
+                DrawCloche(pos, flash.Tint);
+    }
+
+    private bool EnsureOriginLoaded(DestinationInstance instance, long now)
+    {
+        var origin = instance.Origin;
+        var accessor = api.World.BlockAccessor;
+        if (accessor.GetChunkAtBlockPos(origin) != null &&
+            accessor.GetChunkAtBlockPos(origin.AddCopy(1, 4, 1)) != null)
+        {
+            originLoadRequests.Remove(instance.Link.Id);
+            return true;
+        }
+        if (origin.dimension == 0 && originLoadRequests.GetValueOrDefault(instance.Link.Id) <= now)
+        {
+            originLoadRequests[instance.Link.Id] = now + 5000;
+            api.WorldManager.LoadChunkColumnPriority(origin.X >> 5, origin.Z >> 5,
+                (origin.X + 1) >> 5, (origin.Z + 1) >> 5, new ChunkLoadOptions());
+        }
+        return false;
+    }
+
+    private bool CanSeeCloche(BlockPos anchor) =>
+        api.World.AllOnlinePlayers.Any(player => player.Entity.Pos.Dimension == anchor.dimension &&
+            Math.Abs(player.Entity.Pos.X - anchor.X) < 40 && Math.Abs(player.Entity.Pos.Z - anchor.Z) < 40);
+
+    private void DrawCloche(BlockPos anchor, string tint)
+    {
+        if (!CanSeeCloche(anchor)) return;
+        if (!int.TryParse(tint.TrimStart('#'), System.Globalization.NumberStyles.HexNumber, null, out int rgb))
+            rgb = 0xfff5a4;
+        int color = ColorUtil.ToRgba(190, rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255);
+        for (int i = 0; i < 100; i++)
+        {
+            double y = api.World.Rand.NextDouble() * 4;
+            double angle = api.World.Rand.NextDouble() * Math.Tau;
+            double dome = Math.Max(0, y - 2.65) / 1.35;
+            double radius = .94 * Math.Sqrt(1 - dome * dome);
+            var point = new Vec3d(anchor.X + 1 + Math.Cos(angle) * radius,
+                anchor.InternalY + DynamicPlatform.SurfaceHeight + y, anchor.Z + 1 + Math.Sin(angle) * radius);
+            api.World.SpawnParticles(1, color, point, point, new Vec3f(), new Vec3f(), .4f, 0, .11f);
+        }
     }
 
     internal bool ShouldChargeWear(Guid link, long now) =>
@@ -315,13 +505,23 @@ public sealed class RetroSystem : ModSystem
     private void Tick(float dt)
     {
         long now = Now, elapsed = api.World.ElapsedMilliseconds;
+        if (elapsed >= nextCleanup)
+        {
+            nextCleanup = elapsed + 2000;
+            CleanupInstances(now);
+        }
+        if (elapsed >= nextGlow)
+        {
+            nextGlow = elapsed + 240;
+            DrawLinks(now);
+        }
         foreach (var player in api.World.AllOnlinePlayers.OfType<IServerPlayer>())
         {
             if (player.ConnectionState != EnumClientState.Playing || player.Entity is not { Alive: true } entity) continue;
             string uid = player.PlayerUID;
             if (!trackers.TryGetValue(uid, out var tracker)) trackers[uid] = tracker = new();
             var pos = entity.Pos;
-            bool inside = pos.Dimension == township;
+            bool inside = IsDestination(pos.Dimension);
 
             if (visits.TryGetValue(uid, out var visit))
             {
@@ -342,18 +542,19 @@ public sealed class RetroSystem : ModSystem
                 }
                 if (inside)
                 {
-                    long remaining = VisitCountdown.Remaining(visit.Deadline, now);
+                    long remaining = visit.Deadline == long.MaxValue ? 0 : VisitCountdown.Remaining(visit.Deadline, now);
                     if (sync == 0 || elapsed >= sync)
                     {
                         SetClock(player, visit.Deadline);
                         sync = elapsed + 5000;
                     }
-                    var (mask, notice) = VisitCountdown.Warnings(remaining, visit.Warnings);
+                    var (mask, notice) = VisitCountdown.Warnings(remaining, visit.Warnings, Destinations.WarningSeconds);
                     if (notice != 0)
                     {
                         visits[uid] = visit = visit with { Warnings = mask };
                         Trace(player, $"warning threshold {notice}s", visit);
-                        Tell(player, $"RetroTale: {VisitCountdown.Display(remaining)} remaining in Forgotten Township.");
+                        Tell(player, Lang.Get("retrotale:notice-remaining", VisitCountdown.Display(remaining),
+                            DestinationFor(pos.Dimension)?.Name ?? Destinations.Township.Name));
                     }
                 }
                 lastClock[uid] = (sync, trace);
@@ -372,6 +573,24 @@ public sealed class RetroSystem : ModSystem
             string key = $"{feet.dimension}/{feet.X}/{feet.Y}/{feet.Z}";
             if (inside)
             {
+                if (InstanceFor(pos.Dimension) is { } linked)
+                {
+                    var endpoint = instanceRegistry.Endpoint(linked);
+                    if (endpoint == null || block is not DynamicPlatform part || !part.Anchor(feet).Equals(endpoint) ||
+                        !entity.OnGround || !DynamicPlatform.OnSurface(feet.Y, pos.Y))
+                    {
+                        tracker.Reset();
+                        continue;
+                    }
+                    if (!EnsureOriginLoaded(linked, now)) { tracker.Reset(); continue; }
+                    if (!linked.Link.IsOpen(now) || !tracker.Update(linked.Link.Id, linked.Link.DimensionCode, true, elapsed))
+                        continue;
+                    if (!CheckClearance(player, linked.Origin, linked.Link.Color, endpoint)) continue;
+                    visit ??= new ReturnVisit(linked.X, linked.Y, linked.Z, linked.OriginDimension,
+                        linked.Link.ExpiresAtUnixMs ?? long.MaxValue, LinkId: linked.Link.Id);
+                    BeginReturn(player, visit, ReturnReason.Pad);
+                    continue;
+                }
                 var pad = feet;
                 if (block.Code != PadCode)
                     pad = new BlockPos(feet.X, (int)Math.Ceiling(pos.Y - SneakTracker.ReturnPadVerticalTolerance) - 1, feet.Z, pos.Dimension);
@@ -401,6 +620,12 @@ public sealed class RetroSystem : ModSystem
             key = $"{focus.Pos.dimension}/{focus.Pos.X}/{focus.Pos.Y}/{focus.Pos.Z}";
             focus.Expire(now);
             if (focus.Deadline == 0 && !focus.Matched) { tracker.Reset(); continue; }
+            if (focus.Deadline == 0 && focus.Destination is { Implemented: false })
+            {
+                if (tracker.Update(focus.Session, key, true, elapsed))
+                    Tell(player, Lang.Get("retrotale:notice-unreachable"));
+                continue;
+            }
             if (tracker.Update(focus.Session, key, true, elapsed)) Enter(player, feet, focus);
         }
     }
@@ -418,27 +643,70 @@ public sealed class RetroSystem : ModSystem
         }
     }
 
-    private void Enter(IServerPlayer player, BlockPos pos, FocusEntity focus)
+    private void Enter(IServerPlayer player, BlockPos pos, FocusEntity focus, ItemSlot? gear = null)
     {
         bool opening = focus.Deadline == 0;
-        PrepareTownship();
         long now = Now;
-        long deadline = VisitCountdown.LinkDeadline(focus.Deadline, now);
+        DestinationInstance? instance = null;
+        if (opening)
+        {
+            if (focus.Destination is not { Implemented: true } destination) return;
+            if (focus.IsDynamic && gear == null && !CheckClearance(player, focus.Pos, destination.Color)) return;
+            instance = DestinationInstance.Create(destination, focus.Pos, now);
+            instances.Add(instance.Link.Id, instance);
+            try
+            {
+                instanceRegistry.Register(instance);
+                instanceRegistry.Prepare(instance);
+            }
+            catch (Exception error)
+            {
+                DiscardUnopened(instance);
+                Mod.Logger.Error("Could not prepare destination {0}: {1}", instance.Link.DimensionCode, error);
+                Tell(player, Lang.Get("retrotale:notice-link-failed"));
+                return;
+            }
+            Mod.Logger.Notification("Opened destination {0} with seed {1}.", instance.Link.DimensionCode, instance.Link.Seed);
+        }
+        else if (focus.LinkId is Guid existing)
+            instance = instances.GetValueOrDefault(existing);
+        if (instance != null && focus.IsDynamic &&
+            (gear == null ? !CheckClearance(player, focus.Pos, instance.Link.Color, instanceRegistry.Endpoint(instance)) :
+                !ClearInterference(player, gear, focus.Pos, instanceRegistry.Endpoint(instance))))
+        {
+            if (opening) DiscardUnopened(instance);
+            return;
+        }
+        if (instance == null) PrepareTownship();
+        long deadline = opening ? instance!.Link.ExpiresAtUnixMs ?? long.MaxValue : focus.Deadline;
         if (deadline <= now) { focus.Expire(now); return; }
 
         var uid = player.PlayerUID;
         var original = focus.Pos;
         var visit = new ReturnVisit(original.X, original.Y, original.Z, original.dimension, deadline);
         Trace(player, $"original DT [{At(original.dimension, original.X, original.Y, original.Z)}] sampled feet [{At(pos.dimension, pos.X, pos.Y, pos.Z)}]", visit);
-        var consumed = opening ? focus.Open(deadline) : null;
+        var consumed = opening ? focus.Open(instance!.Link) : null;
         var previous = visits.GetValueOrDefault(uid);
-        if (opening && consumed == null) return;
-        visit = visit with { LinkId = focus.LinkId };
+        if (opening && consumed == null)
+        {
+            DiscardUnopened(instance!);
+            return;
+        }
+        visit = visit with { LinkId = instance?.Link.Id ?? focus.LinkId };
         visits[uid] = visit;
         lastClock.Remove(uid);
         Trace(player, opening ? "opening shared link" : "re-entry using existing shared link", visit);
+        if (gear != null)
+        {
+            // Force changes the link but does not override sitting or teleport a killed entity.
+            if (previous == null) visits.Remove(uid); else visits[uid] = previous;
+            focus.MarkDirty();
+            SaveVisits();
+            return;
+        }
         bool moved = false;
-        try { moved = manifold.Transitions.TryTeleportPlayer(player, TownshipCode); }
+        var destinationCode = instance == null ? TownshipCode : new AssetLocation(instance.Link.DimensionCode);
+        try { moved = manifold.Transitions.TryTeleportPlayer(player, destinationCode); }
         finally
         {
             if (!moved)
@@ -446,12 +714,96 @@ public sealed class RetroSystem : ModSystem
                 if (previous == null) visits.Remove(uid); else visits[uid] = previous;
                 Trace(player, "entry rejected; restored previous state", previous);
                 if (consumed != null) focus.Cancel(consumed);
+                if (opening) DiscardUnopened(instance!);
             }
         }
         if (!moved) return;
         if (opening) focus.MarkDirty();
         SaveVisits();
 
+    }
+
+    private void DiscardUnopened(DestinationInstance instance)
+    {
+        if (instanceRegistry.TryPurge(instance)) instances.Remove(instance.Link.Id);
+        else instances[instance.Link.Id] = instance with { Link = instance.Link with { ExpiresAtUnixMs = Now } };
+        SaveVisits();
+    }
+
+    private bool CheckClearance(IServerPlayer player, BlockPos origin, string tint, BlockPos? endpoint = null)
+    {
+        var accessor = api.World.BlockAccessor;
+        if (!DynamicPlatform.IsComplete(accessor, origin) || !DynamicPlatform.HasClearance(accessor, origin))
+        {
+            interference[origin.Copy()] = (Now + 8000, tint);
+            if (endpoint != null) interference[endpoint.Copy()] = (Now + 8000, tint);
+            Tell(player, Lang.Get("retrotale:notice-interference-origin"));
+            return false;
+        }
+        if (endpoint != null && (!DynamicPlatform.IsComplete(accessor, endpoint) || !DynamicPlatform.HasClearance(accessor, endpoint)))
+        {
+            interference[origin.Copy()] = (Now + 8000, tint);
+            interference[endpoint.Copy()] = (Now + 8000, tint);
+            Tell(player, Lang.Get("retrotale:notice-interference-destination"));
+            return false;
+        }
+        return true;
+    }
+
+    internal bool TryForce(IServerPlayer player, BlockPos anchor, ItemSlot slot)
+    {
+        if (slot.Empty || slot.Itemstack.Collectible.Code.ToString() != "game:gear-temporal") return false;
+        var instance = InstanceFor(anchor.dimension);
+        if (instance != null && instanceRegistry.Endpoint(instance)?.Equals(anchor) != true) return false;
+        var origin = instance?.Origin ?? anchor;
+        if (interference.GetValueOrDefault(origin).Until <= Now) return false;
+        if (instance != null)
+        {
+            if (instance.Link.IsOpen(Now) && EnsureOriginLoaded(instance, Now)) ClearInterference(player, slot, origin, anchor);
+            return true;
+        }
+        if (api.World.BlockAccessor.GetBlockEntity(origin) is not FocusEntity focus ||
+            (focus.Deadline == 0 && focus.Destination is not { Implemented: true })) return false;
+        if (focus.LinkId is Guid id && instances.TryGetValue(id, out var existing))
+            ClearInterference(player, slot, origin, instanceRegistry.Endpoint(existing));
+        else if (focus.Deadline == 0) Enter(player, origin, focus, slot);
+        return true;
+    }
+
+    private bool ClearInterference(IServerPlayer player, ItemSlot slot, BlockPos origin, BlockPos? endpoint)
+    {
+        var accessor = api.World.BlockAccessor;
+        if (endpoint == null || !DynamicPlatform.IsComplete(accessor, origin) ||
+            !DynamicPlatform.IsComplete(accessor, endpoint)) return false;
+        BlockPos[] blocked = new[] { origin, endpoint }.Where(pos => !DynamicPlatform.HasClearance(accessor, pos)).ToArray();
+        var volume = blocked.SelectMany(DynamicPlatform.Clearance).ToArray();
+        if (volume.Length == 0 || volume.Any(pos => !accessor.IsValidPos(pos) ||
+            ((accessor.GetBlock(pos, BlockLayersAccess.Solid).Id != 0 ||
+              accessor.GetBlock(pos, BlockLayersAccess.Fluid).Id != 0) &&
+             !api.World.Claims.TryAccess(player, pos, EnumBlockAccessFlags.BuildOrBreak)))) return false;
+        slot.TakeOut(1);
+        slot.MarkDirty();
+        foreach (var pos in volume)
+        {
+            if (accessor.GetBlock(pos, BlockLayersAccess.Solid).Id != 0) accessor.SetBlock(0, pos, BlockLayersAccess.Solid);
+            if (accessor.GetBlock(pos, BlockLayersAccess.Fluid).Id != 0) accessor.SetBlock(0, pos, BlockLayersAccess.Fluid);
+        }
+        foreach (var deck in blocked)
+        {
+            var center = new Vec3d(deck.X + 1, deck.InternalY + 3, deck.Z + 1);
+            foreach (var entity in api.World.GetEntitiesAround(center, 6, 8, e => e.Pos.Dimension == deck.dimension))
+            {
+                var box = entity.CollisionBox;
+                var p = entity.Pos;
+                if (p.X + box.X2 > deck.X && p.X + box.X1 < deck.X + 2 &&
+                    p.Y + box.Y2 > deck.Y + 1 && p.Y + box.Y1 < deck.Y + 5 &&
+                    p.Z + box.Z2 > deck.Z && p.Z + box.Z1 < deck.Z + 2)
+                    entity.Die(EnumDespawnReason.Death, new DamageSource { Source = EnumDamageSource.Internal, Type = EnumDamageType.Injury });
+            }
+            interference.Remove(deck);
+        }
+        interference.Remove(origin);
+        return true;
     }
 
     private void BeginReturn(IServerPlayer player, ReturnVisit visit, ReturnReason reason)
@@ -464,7 +816,7 @@ public sealed class RetroSystem : ModSystem
         var origin = manifold.Transitions.GetOrigin(player);
         string manifoldOrigin = origin == null ? "missing" : At(origin.Dimension.InternalId, origin.X, origin.Y, origin.Z);
         Trace(player, $"{reason} return started; Manifold origin [{manifoldOrigin}] diagnostic only; default spawn [{At(worldSpawn.Dimension, worldSpawn.X, worldSpawn.Y, worldSpawn.Z)}] not used", pending);
-        if (reason == ReturnReason.Expiry && player.Entity.Pos.Dimension == township)
+        if (reason == ReturnReason.Expiry && IsDestination(player.Entity.Pos.Dimension))
         {
             var p = player.Entity.Pos;
             // Particles and sound only. The engine lightning strike also applies damage and fire.

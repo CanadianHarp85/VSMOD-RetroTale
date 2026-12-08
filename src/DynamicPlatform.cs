@@ -21,7 +21,7 @@ public sealed class DynamicPlatform : Block
     }
 
     private string Part => Variant["part"];
-    private BlockPos Anchor(BlockPos at)
+    internal BlockPos Anchor(BlockPos at)
     {
         var part = Parts.First(p => p.Part == Part);
         return new BlockPos(at.X - part.X, at.Y, at.Z - part.Z, at.dimension);
@@ -29,7 +29,7 @@ public sealed class DynamicPlatform : Block
 
     private static BlockPos At(BlockPos at, int x, int z) => new(at.X + x, at.Y, at.Z + z, at.dimension);
     internal FocusEntity? GetFocus(IBlockAccessor acc, BlockPos at) => acc.GetBlockEntity(Anchor(at)) as FocusEntity;
-    private static AssetLocation CodeFor(string part, bool lit = false) =>
+    internal static AssetLocation CodeFor(string part, bool lit = false) =>
         new("retrotale", Family + (lit ? "lit-" : "") + part);
 
     private static bool IsPart(Block block, string part) =>
@@ -37,6 +37,18 @@ public sealed class DynamicPlatform : Block
 
     internal static bool IsComplete(IBlockAccessor acc, BlockPos anchor) =>
         Parts.All(p => IsPart(acc.GetBlock(At(anchor, p.X, p.Z)), p.Part));
+
+    internal static IEnumerable<BlockPos> Clearance(BlockPos anchor)
+    {
+        foreach (var part in Parts)
+        for (int height = 1; height <= 4; height++)
+            yield return anchor.AddCopy(part.X, height, part.Z);
+    }
+
+    internal static bool HasClearance(IBlockAccessor accessor, BlockPos anchor) =>
+        Clearance(anchor).All(pos => accessor.IsValidPos(pos) &&
+            accessor.GetBlock(pos, BlockLayersAccess.Solid).Id == 0 &&
+            accessor.GetBlock(pos, BlockLayersAccess.Fluid).Id == 0);
 
     internal static void SetDialedAppearance(IWorldAccessor world, BlockPos anchor, bool lit)
     {
@@ -87,7 +99,13 @@ public sealed class DynamicPlatform : Block
     {
         if (world.Side == EnumAppSide.Server &&
             world.Claims.TryAccess(player, selection.Position, EnumBlockAccessFlags.Use))
-            GetFocus(world.BlockAccessor, selection.Position)?.Interact(player);
+        {
+            var system = api.ModLoader.GetModSystem<RetroSystem>();
+            if (player is Vintagestory.API.Server.IServerPlayer server &&
+                system.TryForce(server, Anchor(selection.Position), player.InventoryManager.ActiveHotbarSlot))
+                return true;
+            if (selection.Position.dimension == 0) GetFocus(world.BlockAccessor, selection.Position)?.Interact(player);
+        }
         return true;
     }
 
@@ -98,6 +116,7 @@ public sealed class DynamicPlatform : Block
 
     public override void OnBlockBroken(IWorldAccessor world, BlockPos pos, IPlayer? player, float dropQuantityMultiplier = 1)
     {
+        if (pos.dimension != 0) return;
         var anchor = Anchor(pos);
         if (world.Side == EnumAppSide.Server && player != null && !Parts.All(p =>
             world.Claims.TryAccess(player, At(anchor, p.X, p.Z), EnumBlockAccessFlags.BuildOrBreak))) return;

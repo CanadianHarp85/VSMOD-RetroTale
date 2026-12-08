@@ -1,6 +1,7 @@
 [
   {
     "id": "forgotten-township",
+    "implemented": true,
     "name": "Forgotten Township",
     "color": "#669c57",
     "visitMinutes": 11,
@@ -15,6 +16,7 @@
   },
   {
     "id": "brigand-spire",
+    "implemented": false,
     "name": "Brigand Spire",
     "color": "#cd702f",
     "visitMinutes": 35,
@@ -28,6 +30,7 @@
   },
   {
     "id": "chieftains-hold",
+    "implemented": false,
     "name": "Chieftain's Hold",
     "color": "#b18a48",
     "visitMinutes": 20,
@@ -42,6 +45,7 @@
   },
   {
     "id": "silent-archive",
+    "implemented": false,
     "name": "Silent Archive",
     "color": "#e1cba1",
     "visitMinutes": 6,
@@ -56,6 +60,7 @@
   },
   {
     "id": "buried-labyrinth",
+    "implemented": false,
     "name": "Buried Labyrinth",
     "color": "#9b8870",
     "visitMinutes": 220,
@@ -70,6 +75,7 @@
   },
   {
     "id": "shattered-depths",
+    "implemented": false,
     "name": "Shattered Depths",
     "color": "#8b9099",
     "visitMinutes": 115,
@@ -83,6 +89,7 @@
   },
   {
     "id": "twisted-spire",
+    "implemented": false,
     "name": "Twisted Spire",
     "color": "#b62e31",
     "visitMinutes": 32,
@@ -96,6 +103,7 @@
   },
   {
     "id": "hollow-of-rust",
+    "implemented": false,
     "name": "Hollow of Rust",
     "color": "#9d4d32",
     "visitMinutes": 130,
@@ -109,6 +117,7 @@
   },
   {
     "id": "void-tangle",
+    "implemented": false,
     "name": "Void Tangle",
     "color": "#8a62be",
     "visitMinutes": null,
@@ -125,6 +134,7 @@
   },
   {
     "id": "cathedral-of-eternity",
+    "implemented": false,
     "name": "Cathedral of Eternity",
     "color": "#e7c44e",
     "visitMinutes": null,
@@ -140,6 +150,7 @@
   },
   {
     "id": "arctic-kings-valley",
+    "implemented": false,
     "name": "Arctic King's Valley",
     "color": "#81cde9",
     "visitMinutes": 75,
@@ -154,6 +165,7 @@
   },
   {
     "id": "jonas-workshop",
+    "implemented": false,
     "name": "Jonas' Workshop",
     "color": "#40b8a7",
     "visitMinutes": 20,
@@ -166,6 +178,7 @@
   },
   {
     "id": "violet-mycodom",
+    "implemented": false,
     "name": "Violet Mycodom",
     "color": "#70429b",
     "visitMinutes": null,
@@ -181,6 +194,7 @@
   },
   {
     "id": "veridescent-mycodom",
+    "implemented": false,
     "name": "Veridescent Mycodom",
     "color": "#709a68",
     "visitMinutes": null,
@@ -195,6 +209,7 @@
   },
   {
     "id": "cerulean-mycodom",
+    "implemented": false,
     "name": "Cerulean Mycodom",
     "color": "#358ea9",
     "visitMinutes": null,
@@ -213,6 +228,7 @@
   },
   {
     "id": "voidspires",
+    "implemented": false,
     "name": "Voidspires",
     "color": "#64518e",
     "visitMinutes": null,
@@ -230,6 +246,7 @@
   },
   {
     "id": "void-monarchium",
+    "implemented": false,
     "name": "Void Monarchium",
     "color": "#a65b85",
     "visitMinutes": null,
@@ -250,6 +267,7 @@
   },
   {
     "id": "deserted-valley",
+    "implemented": false,
     "name": "The Deserted Valley",
     "color": "#d4b477",
     "visitMinutes": 18,
@@ -268,6 +286,7 @@
   },
   {
     "id": "skytedel",
+    "implemented": false,
     "name": "The Skytedel",
     "color": "#c3d8e5",
     "visitMinutes": 56,
@@ -295,6 +314,7 @@
   },
   {
     "id": "discus",
+    "implemented": false,
     "name": "Discus",
     "color": "#a34e39",
     "visitMinutes": 27,
@@ -320,6 +340,7 @@
   },
   {
     "id": "evergrowth",
+    "implemented": false,
     "name": "Evergrowth",
     "color": "#e6d69a",
     "visitMinutes": 43,

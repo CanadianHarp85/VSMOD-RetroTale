@@ -19,9 +19,11 @@ public static class VisitCountdown
 
     // Mark all crossed thresholds, but only show the most urgent after a late join.
     public static (int Mask, int Notice) Warnings(long remaining, int mask)
+        => Warnings(remaining, mask, VisitRules.WarningThresholds);
+
+    public static (int Mask, int Notice) Warnings(long remaining, int mask, ReadOnlySpan<int> thresholds)
     {
         if (remaining <= 0) return (mask, 0);
-        var thresholds = VisitRules.WarningThresholds;
         int notice = 0;
         for (int i = 0; i < thresholds.Length; i++)
         {
