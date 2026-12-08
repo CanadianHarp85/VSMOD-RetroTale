@@ -1,5 +1,11 @@
 # RetroTale changelog
 
+## 0.4.0 (unreleased)
+
+- Load destination recipes from data and generate a seeded Forgotten Township for each new link.
+- Pair the Transplanars, check both decks for interference, and support a temporal-gear override.
+- All 28 core tests pass. The isolated server verified generation, purge, and recovery of a saved link and modified block after restart. Live traversal, death handling, and the cloche appearance still need client verification.
+
 ## 0.3.2
 
 - Added the missing Center attachment to Glirt, Tiollic, and Sod.
