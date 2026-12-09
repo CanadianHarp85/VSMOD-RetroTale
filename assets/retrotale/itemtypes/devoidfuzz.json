@@ -1,0 +1,6 @@
+{
+  "code": "devoidfuzz",
+  "creativeinventory": { "almostmods": ["*"] },
+  "shape": { "base": "game:item/basic/flat" },
+  "texture": { "base": "game:item/resource/crushed/charcoal" }
+}

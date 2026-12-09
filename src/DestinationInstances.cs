@@ -43,6 +43,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             _ when definition.Id == "deserted-valley" => new DesertedValley(link.Seed),
             _ when OverworldPocket.Supports(definition.Id) => new OverworldPocket(link.Seed, definition.Id),
             "fungal" => new Mycodom(link.Seed, definition),
+            "void" => new VoidPocket(link.Seed, definition),
             _ when definition.Id == Directive.TownshipId => new Township(link.Seed),
             _ => throw new InvalidOperationException($"No generator for {definition.Id}.")
         };

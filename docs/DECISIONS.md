@@ -1,5 +1,10 @@
 # RetroTale development decisions
 
+## 0.7.0
+
+- Split the Void milestone. Start with all three layouts, travel, and ore placement. Use creative Devoid Fuzz to test Monarchium pending Witness drops.
+- Roll Void gold and silver deposits per 6×4×6 cell with a 4% combined base rate. Use the available vanilla gold- and silver-bearing variants in chert and slate. The timer multiplier changes deposit frequency and preserves deposit size.
+
 ## 0.6.6
 
 - Roll for a Royal Razorback once per occupied Violet pocket each spawn tick at a 1-in-120 chance. Cap the loaded population at one per pocket, separate from the fungal creature cap. Keep adult boar health and harvest yields.

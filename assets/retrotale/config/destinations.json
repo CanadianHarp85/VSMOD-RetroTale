@@ -117,7 +117,7 @@
   },
   {
     "id": "void-tangle",
-    "implemented": false,
+    "implemented": true,
     "name": "Void Tangle",
     "color": "#8a62be",
     "visitMinutes": null,
@@ -228,7 +228,7 @@
   },
   {
     "id": "voidspires",
-    "implemented": false,
+    "implemented": true,
     "name": "Voidspires",
     "color": "#64518e",
     "visitMinutes": null,
@@ -246,7 +246,7 @@
   },
   {
     "id": "void-monarchium",
-    "implemented": false,
+    "implemented": true,
     "name": "Void Monarchium",
     "color": "#a65b85",
     "visitMinutes": null,

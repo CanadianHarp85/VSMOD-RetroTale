@@ -1,5 +1,11 @@
 # RetroTale changelog
 
+## 0.7.0
+
+- First Void terrain release. Added untimed paired-DT destinations for Void Tangle, Voidspires, and Void Monarchium, with empty Hovels in the first two.
+- Added seeded gold and silver deposits to Void terrain and applied the untimed ore frequency bonus.
+- Added creative Devoid Fuzz for testing the Monarchium focus recipe. Void mobs, survival Fuzz drops, lootbags, and dimension effects are pending.
+
 ## 0.6.6
 
 - Add the Royal Razorback, a rare Violet Mycodom adult male boar with a purple coat and four times the normal scale.
