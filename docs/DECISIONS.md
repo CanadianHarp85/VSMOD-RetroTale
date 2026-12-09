@@ -1,5 +1,9 @@
 # RetroTale development decisions
 
+## 0.6.6
+
+- Roll for a Royal Razorback once per occupied Violet pocket each spawn tick at a 1-in-120 chance. Cap the loaded population at one per pocket, separate from the fungal creature cap. Keep adult boar health and harvest yields.
+
 ## 0.6.1
 
 - Keep Violet dark under the purple sky by using an invisible ceiling that blocks sunlight. Apply the ceilings, ponds, and plant placements to newly dialed Violet pockets so generated chunks and player edits are preserved.

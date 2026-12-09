@@ -1,0 +1,64 @@
+{
+  "code": "royal-razorback-male",
+  "class": "EntityAgent",
+  "tags": ["animal", "huntable", "adult", "habitat-land"],
+  "weight": 600,
+  "hitboxSize": { "x": 3.96, "y": 3.2 },
+  "deadHitboxSize": { "x": 3.96, "y": 2.0 },
+  "eyeHeight": 2.8,
+  "client": {
+    "renderer": "Shape",
+    "size": 4.4,
+    "shape": { "base": "game:entity/animal/mammal/hooved/pig/eurasian/adult" },
+    "texture": {
+      "base": "game:entity/animal/mammal/hooved/pig/eurasian-male1",
+      "blendedOverlays": [{ "base": "retrotale:entity/fungal/razorback-violet", "blendMode": "Overlay" }]
+    },
+    "behaviors": [
+      { "code": "repulseagents" },
+      { "code": "controlledphysics", "stepHeight": 1.1251 },
+      { "code": "interpolateposition" },
+      { "code": "harvestable" }
+    ],
+    "animations": [
+      { "code": "idle", "animation": "idle", "triggeredBy": { "defaultAnim": true } },
+      { "code": "walk", "animation": "Walk" },
+      { "code": "run", "animation": "Run" },
+      { "code": "attack", "animation": "Attack" },
+      { "code": "hurt", "animation": "hurt" },
+      { "code": "die", "animation": "die", "triggeredBy": { "onControls": ["dead"] } }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      { "code": "repulseagents" },
+      { "code": "controlledphysics", "stepHeight": 1.1251 },
+      { "code": "health", "currenthealth": 15, "maxhealth": 15 },
+      { "code": "deaddecay", "hoursToDecay": 96, "decayedBlock": "game:carcass-medium" },
+      { "code": "breathe" },
+      { "code": "harvestable", "drops": [
+        { "type": "item", "code": "game:redmeat-raw", "quantity": { "avg": 9, "var": 1.5 } },
+        { "type": "item", "code": "game:hide-raw-medium", "quantity": { "avg": 1.5, "var": 0 } },
+        { "type": "item", "code": "game:fat", "quantity": { "avg": 2, "var": 0 } }
+      ] },
+      { "code": "emotionstates", "states": [
+        { "code": "fleeondamage", "duration": 60, "chance": 0.8, "slot": 0, "priority": 5, "accumType": "max", "whenHealthRelBelow": 0.4 },
+        { "code": "aggressiveondamage", "duration": 20, "chance": 0.9, "slot": 0, "priority": 2, "accumType": "noaccum" }
+      ] },
+      { "code": "taskai", "aiCreatureType": "LandCreature", "aitasks": [
+        { "code": "meleeattack", "entityCodes": ["player"], "priority": 2, "damage": 5, "damageTier": 1, "mincooldown": 800, "maxcooldown": 1400, "attackDurationMs": 800, "damagePlayerAtMs": 350, "animation": "attack", "sound": "game:creature/pig/attack", "whenNotInEmotionState": "fleeondamage" },
+        { "code": "fleeentity", "entityCodes": ["player"], "priority": 1.8, "seekingRange": 18, "movespeed": 0.05, "animation": "run", "whenInEmotionState": "fleeondamage" },
+        { "code": "seekentity", "entityCodes": ["player"], "priority": 1.6, "seekingRange": 18, "movespeed": 0.042, "animation": "run", "whenInEmotionState": "aggressiveondamage" },
+        { "code": "seekentity", "entityCodes": ["player"], "priority": 1.4, "seekingRange": 7, "movespeed": 0.042, "animation": "run", "whenNotInEmotionState": "fleeondamage" },
+        { "code": "wander", "priority": 1, "movespeed": 0.015, "animation": "walk" },
+        { "code": "idle", "priority": 0.9, "minduration": 2000, "maxduration": 5000, "animation": "idle" }
+      ] }
+    ]
+  },
+  "sounds": {
+    "hurt": "game:creature/pig/hurt",
+    "death": "game:creature/pig/hurt",
+    "idle": "game:creature/pig/idle"
+  },
+  "idleSoundChance": 0.01
+}

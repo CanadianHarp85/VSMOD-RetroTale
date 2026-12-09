@@ -36,6 +36,8 @@ Data-driven focus recipes and visit minutes in assets/retrotale/config/destinati
 ## Confirmed visit limits
 All durations below are shared real-time minutes per active link; null means unlimited. Untimed Cathedral and Mycodoms must not be treated as Void for death policy or biome effects. No timed forced extraction or timed wear occurs in any untimed destination.
 
+For each ore deposit eligible to generate in a RetroTale destination, multiply its base generation rate by 1.10 if the destination is untimed or by 1.50 if it has a visit timer. Use the configured visit limit to select the multiplier. Keep each destination's ore selection and deposit sizes.
+
 | Destination | Minutes |
 | --- | ---: |
 | Forgotten Township | 11 |

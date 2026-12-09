@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.6.6
+
+- Add the Royal Razorback, a rare Violet Mycodom adult male boar with a purple coat and four times the normal scale.
+
 ## 0.6.5
 
 - Scatter loose stones and boulders matching the local rock in all three Mycodoms, with rare rib cages and dried carcasses in Violet.
