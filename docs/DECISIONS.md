@@ -1,5 +1,9 @@
 # RetroTale development decisions
 
+## 0.6.0
+
+- Keep Deserted Valley ruin sites on three separate, slightly jittered plots. Select from compatible surface house schematics by seed. Use sandstone dry-stone for chiseled blocks and omit schematic markers and block entities until full schematic placement is available.
+
 ## 0.5.0
 
 - Use enclosed caverns in a 3×3 chunk area. Solid roofs keep natural daylight out while players can bring their own light.

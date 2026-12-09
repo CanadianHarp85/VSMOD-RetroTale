@@ -39,6 +39,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             throw new InvalidOperationException($"Unknown RetroTale destination {link.DestinationId}.");
         IWorldgenStrategy strategy = definition.Kind switch
         {
+            _ when definition.Id == "deserted-valley" => new DesertedValley(link.Seed),
             "fungal" => new Mycodom(link.Seed, definition),
             _ when definition.Id == Directive.TownshipId => new Township(link.Seed),
             _ => throw new InvalidOperationException($"No generator for {definition.Id}.")

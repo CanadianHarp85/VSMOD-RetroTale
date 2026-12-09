@@ -267,6 +267,11 @@ public sealed class FocusEntity : BlockEntity
     public override void GetBlockInfo(IPlayer forPlayer, StringBuilder text)
     {
         base.GetBlockInfo(forPlayer, text);
+        if (IsDynamic && Pos.dimension != 0)
+        {
+            text.AppendLine("Sit down (G) on the platform for 3 seconds to return.");
+            return;
+        }
         text.AppendLine($"Focus: {items.Count}/16");
         if (IsDynamic)
         {
@@ -286,7 +291,8 @@ public sealed class FocusEntity : BlockEntity
         }
         if (Matched || Deadline > RetroSystem.Now)
         {
-            text.AppendLine(Destination?.Name ?? Catalog.Township.Name);
+            text.AppendLine((state.Link is { } link ? Catalog.Get(link.DestinationId)?.Name : null) ??
+                Destination?.Name ?? Catalog.Township.Name);
             text.AppendLine("Sit down (G) on the platform for 3 seconds to travel.");
         }
         if (IsDynamic && Matched && Deadline == 0) text.AppendLine("Right-click with parchment to inscribe a directive.");
