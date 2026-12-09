@@ -35,7 +35,9 @@ internal sealed class ClocheLights : IDisposable
         {
             var color = new Vec3f((packet.Tint >> 16 & 255) + 12, (packet.Tint >> 8 & 255) + 12,
                 (packet.Tint & 255) + 12).Normalize().Mul(5);
-            light = new Light(new Vec3d(packet.X + 1, packet.Y + 1.25, packet.Z + 1), color);
+            // The renderer transforms point lights in dimension-packed world coordinates.
+            var anchor = new BlockPos(packet.X, packet.Y, packet.Z, packet.Dimension);
+            light = new Light(new Vec3d(packet.X + 1, anchor.InternalY + 1.25, packet.Z + 1), color);
             lights.Add(key, light);
             api.Render.AddPointLight(light);
         }

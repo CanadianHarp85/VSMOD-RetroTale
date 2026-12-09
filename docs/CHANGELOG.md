@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.6.2
+
+- Position cloche point lights in dimension-aware coordinates so they can illuminate the destination deck.
+- Hide the selection outline and tooltip for Violet's invisible ceiling.
+
 ## 0.6.1
 
 - Active clochefields glow in the dark and cast a tinted light onto nearby blocks.

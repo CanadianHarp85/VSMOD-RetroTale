@@ -5,6 +5,7 @@
   "lightAbsorption": 32,
   "sideopaque": { "all": false },
   "sidesolid": { "all": true },
+  "selectionBoxes": [],
   "resistance": 1000,
   "drops": []
 }
