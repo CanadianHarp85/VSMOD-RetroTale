@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.10.4
+
+- Give Seraphs the standard respawn glow while they visit Resolute destinations and for ten real-time minutes after they leave.
+
 ## 0.10.3
 
 - Give Stability Spikes devices a chance to open a Sanzu Rift with repeated lightning and thunder.

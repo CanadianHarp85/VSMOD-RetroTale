@@ -23,6 +23,7 @@ public sealed class RetroSystem : ModSystem
     private CountdownHud? hud;
     private ClientAtlasWorkaround? atlasWorkaround;
     private VioletSkyRenderer? violetSky;
+    private ResoluteGlow? resoluteGlow;
     private VoidGravity? voidGravity;
     private VoidEncounters? voidEncounters;
     private VoidVisuals? voidVisuals;
@@ -74,6 +75,7 @@ public sealed class RetroSystem : ModSystem
     }
     public override void Start(ICoreAPI core)
     {
+        resoluteGlow = new ResoluteGlow();
         voidGravity = new VoidGravity(core, IsVoidDimension,
             dimension => instanceRegistry != null && DestinationFor(dimension)?.Kind is "void" or "rustworld");
         brigandTraders = new BrigandTraders();
@@ -261,6 +263,7 @@ public sealed class RetroSystem : ModSystem
         if (manifold != null) manifold.Transitions.PlayerEntered -= OnEnteredDimension;
         death?.Dispose();
         violetSky?.Dispose();
+        resoluteGlow?.Dispose();
         voidGravity?.Dispose();
         voidEncounters?.Dispose();
         voidVisuals?.Dispose();
@@ -313,6 +316,10 @@ public sealed class RetroSystem : ModSystem
     {
         var destination = DestinationFor(dimension);
         bool isVoid = destination?.Kind == "void";
+        var watched = player.Entity.WatchedAttributes;
+        if (destination?.Kind == "resolute") watched.SetLong(ResoluteGlow.UntilKey, long.MaxValue);
+        else if (watched.GetLong(ResoluteGlow.UntilKey) == long.MaxValue)
+            watched.SetLong(ResoluteGlow.UntilKey, Now + ResoluteGlow.AfterVisitMilliseconds);
         player.Entity.WatchedAttributes.SetInt(GearRestrictedDimension,
             destination?.Kind is "resolute" or "rustworld" ? dimension : -1);
         if (destination?.Kind != "resolute") player.Entity.WatchedAttributes.SetBool(InstabilityKey, false);
