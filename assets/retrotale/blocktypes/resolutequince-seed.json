@@ -1,0 +1,36 @@
+{
+  "code": "resolutequince-seed",
+  "class": "RetroTaleQuinceSeed",
+  "entityClass": "RetroTaleQuinceSapling",
+  "blockmaterial": "Plant",
+  "shape": {
+    "base": "retrotale:block/resolutequince-sapling"
+  },
+  "textures": {
+    "all": {
+      "base": "retrotale:block/resolutequince-bare"
+    }
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  },
+  "collisionBoxes": [],
+  "selectionbox": {
+    "x1": 0.3,
+    "y1": 0,
+    "z1": 0.3,
+    "x2": 0.7,
+    "y2": 0.4,
+    "z2": 0.7
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "resistance": 0.4,
+  "lightAbsorption": 0
+}

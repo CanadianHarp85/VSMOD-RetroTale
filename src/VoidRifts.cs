@@ -2,6 +2,7 @@ using HarmonyLib;
 using RetroTale.Core;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using Vintagestory.GameContent;
@@ -14,9 +15,11 @@ internal sealed class VoidRifts(ICoreServerAPI api, System.Func<int, Destination
     private ModSystemRifts? engine;
     private System.Func<int>? nextRiftId;
     private Action? publish;
+    private TagSetFast rustTag;
 
     internal void Start()
     {
+        rustTag = api.EntityTagRegistry.CreateTagSet((IEnumerable<string>)["rust-creature"]);
         engine = api.ModLoader.GetModSystem<ModSystemRifts>();
         if (engine != null)
         {
@@ -31,7 +34,7 @@ internal sealed class VoidRifts(ICoreServerAPI api, System.Func<int, Destination
 
     private void FilterRift(BlockPos pos, ref EnumHandling handling)
     {
-        if (destinationFor(pos.dimension) is { Kind: "void", Id: not "voidspires" })
+        if (destinationFor(pos.dimension) is { Kind: "void", Id: not "voidspires" } or { Kind: "resolute" })
             handling = EnumHandling.PreventSubsequent;
     }
 
@@ -39,8 +42,8 @@ internal sealed class VoidRifts(ICoreServerAPI api, System.Func<int, Destination
     {
         int dimension = new BlockPos(0).SetAndCorrectDimension(position).dimension;
         var definition = destinationFor(dimension);
-        if (!IsRust(properties.Code)) return true;
-        if (definition?.Kind == "rustworld") return false;
+        if (!IsRust(properties.Code) && !properties.Tags.Overlaps(rustTag)) return true;
+        if (definition?.Kind is "rustworld" or "resolute") return false;
         if (definition?.Kind != "void") return true;
         return definition.Id == "voidspires" && ActiveRifts(dimension).Any(rift =>
             rift.Position.SquareDistanceTo(position) <= 100);
@@ -116,8 +119,8 @@ internal sealed class VoidRifts(ICoreServerAPI api, System.Func<int, Destination
             acc.GetBlock(pos).Id == 0 && acc.GetBlock(pos.UpCopy()).Id == 0;
     }
 
-    private static bool IsRust(AssetLocation code) => code.Domain == "game" &&
-        code.Path.Split('-')[0] is "drifter" or "shiver" or "bowtorn" or "locust" or "bell" or "eidolon";
+    internal static bool IsRust(AssetLocation code) => code.Domain == "retrotale" && code.Path == "bulk" ||
+        code.Domain == "game" && code.Path.Split('-')[0] is "drifter" or "shiver" or "bowtorn" or "locust" or "bell" or "eidolon" or "erel";
 
     internal void Dispose()
     {

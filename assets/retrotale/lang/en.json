@@ -1,4 +1,13 @@
 {
+  "block-evergrowth-gilt": "Gilt Limestone",
+  "item-resolutequince": "Resolute Quince",
+  "block-resolutequince-seed": "Resolute Quince Seed",
+  "block-resolutequince-leaves-*": "Resolute Quince Leaves",
+  "block-eternity-meteoric": "Cathedral Meteoric Iron",
+  "entity-archvalkoyev": "Archvalkoyev",
+  "entity-tungster": "Tungster",
+  "entity-evergrowth-seraph": "Evergrowth Seraph",
+  "entity-resolute-valkoyev": "Valkoyev",
   "entity-seraph-survivor": "Seraph Survivor",
   "block-skytedel-applefoliage": "Apple-Laden Foliage",
   "item-irongear": "Iron Gear",

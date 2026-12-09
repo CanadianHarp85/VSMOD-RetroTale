@@ -80,6 +80,10 @@ public sealed class RetroSystem : ModSystem
         core.RegisterBlockClass("RetroTalePlatform", typeof(Platform));
         core.RegisterBlockClass("RetroTaleCrumblyFloor", typeof(CrumblyFloor));
         core.RegisterBlockClass("RetroTaleAppleFoliage", typeof(SkytedelAppleFoliage));
+        core.RegisterBlockClass("RetroTaleEternityStone", typeof(EternityStone));
+        core.RegisterBlockClass("RetroTaleQuinceLeaves", typeof(QuinceLeaves));
+        core.RegisterBlockClass("RetroTaleQuinceSeed", typeof(QuinceSeed));
+        core.RegisterBlockEntityClass("RetroTaleQuinceSapling", typeof(QuinceSapling));
         core.RegisterBlockClass("RetroTaleDynamicPlatform", typeof(DynamicPlatform));
         core.RegisterItemClass("RetroTaleDirective", typeof(Directive));
         core.RegisterBlockEntityClass("RetroTaleFocus", typeof(FocusEntity));
@@ -164,6 +168,7 @@ public sealed class RetroSystem : ModSystem
                     case DungeonPocket dungeon: dungeon.Furnish(column); break;
                     case RustPocket rust: rust.Furnish(column); break;
                     case Skytedel city: city.InitializeGardens(column); break;
+                    case ResolutePocket pocket: pocket.Furnish(column); break;
                 }
             }
         };
@@ -383,6 +388,11 @@ public sealed class RetroSystem : ModSystem
         InstanceFor(dimension) is { } instance ? Destinations.Get(instance.Link.DestinationId) : null;
 
     internal bool IsVoidDimension(int dimension) => instanceRegistry != null && DestinationFor(dimension)?.Kind == "void";
+
+    internal string? ResoluteDestination(int dimension) => instanceRegistry != null &&
+        DestinationFor(dimension) is { Kind: "resolute" } destination ? destination.Id : null;
+
+    internal bool IsEvergrowth(int dimension) => ResoluteDestination(dimension) == "evergrowth";
 
     private void CleanupInstances(long now)
     {

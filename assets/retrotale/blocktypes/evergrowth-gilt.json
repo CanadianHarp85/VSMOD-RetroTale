@@ -1,0 +1,10 @@
+{
+  "code": "evergrowth-gilt",
+  "shape": { "base": "game:block/basic/cube" },
+  "drawtype": "Cube",
+  "blockmaterial": "Stone",
+  "textures": { "all": { "base": "game:block/metal/plate/gold" } },
+  "creativeinventory": { "almostmods": ["*"] },
+  "drops": [{ "type": "block", "code": "game:stonebricks-limestone" }],
+  "resistance": 4
+}

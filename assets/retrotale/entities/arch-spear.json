@@ -1,0 +1,12 @@
+{
+  "code": "arch-spear",
+  "class": "RetroTaleArchSpear",
+  "hitboxSize": { "x": 0.18, "y": 0.18 },
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "shape": { "base": "game:item/tool/spear/ornategold", "offsetX": -0.8125 },
+    "behaviors": [{ "code": "interpolateposition" }]
+  },
+  "server": { "behaviors": [] }
+}

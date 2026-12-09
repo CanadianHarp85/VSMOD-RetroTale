@@ -1,0 +1,485 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "skin": "retrotale:entity/tungster"
+  },
+  "elements": [
+    {
+      "name": "Torso",
+      "from": [4, 8, 5],
+      "to": [12, 19, 11],
+      "rotationOrigin": [8, 9, 8],
+      "faces": {
+        "north": { "texture": "#skin", "uv": [0, 0, 8, 8] },
+        "east": { "texture": "#skin", "uv": [0, 0, 8, 8] },
+        "south": { "texture": "#skin", "uv": [0, 0, 8, 8] },
+        "west": { "texture": "#skin", "uv": [0, 0, 8, 8] },
+        "up": { "texture": "#skin", "uv": [0, 0, 8, 8] },
+        "down": { "texture": "#skin", "uv": [0, 0, 8, 8] }
+      }
+    },
+    {
+      "name": "Chest crest",
+      "from": [5, 14, 4.6],
+      "to": [11, 19.6, 5.1],
+      "faces": {
+        "north": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "east": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "south": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "west": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "up": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "down": { "texture": "#skin", "uv": [4, 8, 8, 16] }
+      }
+    },
+    {
+      "name": "Head",
+      "from": [5, 19, 5],
+      "to": [11, 24.5, 11],
+      "rotationOrigin": [8, 19, 8],
+      "faces": {
+        "north": { "texture": "#skin", "uv": [0, 8, 4, 16] },
+        "east": { "texture": "#skin", "uv": [0, 8, 4, 16] },
+        "south": { "texture": "#skin", "uv": [0, 8, 4, 16] },
+        "west": { "texture": "#skin", "uv": [0, 8, 4, 16] },
+        "up": { "texture": "#skin", "uv": [0, 8, 4, 16] },
+        "down": { "texture": "#skin", "uv": [0, 8, 4, 16] }
+      }
+    },
+    {
+      "name": "Left eye",
+      "from": [5.7, 21.7, 4.8],
+      "to": [6.8, 22.4, 5.05],
+      "faces": {
+        "north": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "east": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "south": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "west": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "up": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "down": { "texture": "#skin", "uv": [4, 8, 8, 16] }
+      }
+    },
+    {
+      "name": "Right eye",
+      "from": [9.15, 21.7, 4.8],
+      "to": [10.3, 22.4, 5.05],
+      "faces": {
+        "north": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "east": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "south": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "west": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "up": { "texture": "#skin", "uv": [4, 8, 8, 16] },
+        "down": { "texture": "#skin", "uv": [4, 8, 8, 16] }
+      }
+    },
+    {
+      "name": "Left arm",
+      "from": [0.8, 9, 5],
+      "to": [4, 18.5, 10.8],
+      "rotationOrigin": [2.5, 17, 8],
+      "faces": {
+        "north": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "east": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "south": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "west": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "up": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "down": { "texture": "#skin", "uv": [8, 0, 16, 8] }
+      }
+    },
+    {
+      "name": "Right arm",
+      "from": [12, 9, 5],
+      "to": [15.2, 18.5, 10.8],
+      "rotationOrigin": [13.5, 17, 8],
+      "faces": {
+        "north": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "east": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "south": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "west": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "up": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "down": { "texture": "#skin", "uv": [8, 0, 16, 8] }
+      }
+    },
+    {
+      "name": "Left leg",
+      "from": [4, 0, 5],
+      "to": [7.75, 8.8, 10.6],
+      "rotationOrigin": [5.9, 8.5, 8],
+      "faces": {
+        "north": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "east": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "south": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "west": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "up": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "down": { "texture": "#skin", "uv": [8, 0, 16, 8] }
+      }
+    },
+    {
+      "name": "Right leg",
+      "from": [8.25, 0, 5],
+      "to": [12, 8.8, 10.6],
+      "rotationOrigin": [10, 8.5, 8],
+      "faces": {
+        "north": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "east": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "south": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "west": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "up": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "down": { "texture": "#skin", "uv": [8, 0, 16, 8] }
+      }
+    },
+    {
+      "name": "Left lower arm",
+      "from": [-0.5, 6.9, 10.5],
+      "to": [4.5, 14.7, 14],
+      "rotationOrigin": [3.8, 13, 11],
+      "rotationZ": 17,
+      "faces": {
+        "north": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "east": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "south": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "west": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "up": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "down": { "texture": "#skin", "uv": [8, 0, 16, 8] }
+      }
+    },
+    {
+      "name": "Right lower arm",
+      "from": [11.5, 6.9, 10.5],
+      "to": [16.5, 14.7, 14],
+      "rotationOrigin": [12.2, 13, 11],
+      "rotationZ": -17,
+      "faces": {
+        "north": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "east": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "south": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "west": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "up": { "texture": "#skin", "uv": [8, 0, 16, 8] },
+        "down": { "texture": "#skin", "uv": [8, 0, 16, 8] }
+      }
+    }
+  ],
+  "animations": [
+    {
+      "name": "idle",
+      "code": "idle",
+      "quantityframes": 63,
+      "onAnimationEnd": "Repeat",
+      "onActivityStopped": "EaseOut",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "Torso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 31,
+          "elements": {
+            "Torso": {
+              "rotationX": 2,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 62,
+          "elements": {
+            "Torso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "walk",
+      "code": "walk",
+      "quantityframes": 41,
+      "onAnimationEnd": "Repeat",
+      "onActivityStopped": "EaseOut",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "Left arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Left leg": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right leg": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 10,
+          "elements": {
+            "Left arm": {
+              "rotationX": -22,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right arm": {
+              "rotationX": 22,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Left leg": {
+              "rotationX": 22,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right leg": {
+              "rotationX": -22,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 20,
+          "elements": {
+            "Left arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Left leg": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right leg": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 30,
+          "elements": {
+            "Left arm": {
+              "rotationX": 22,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right arm": {
+              "rotationX": -22,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Left leg": {
+              "rotationX": -22,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right leg": {
+              "rotationX": 22,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 40,
+          "elements": {
+            "Left arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Left leg": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right leg": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "attack",
+      "code": "attack",
+      "quantityframes": 30,
+      "onAnimationEnd": "Stop",
+      "onActivityStopped": "EaseOut",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "Left arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Left leg": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right leg": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "Left arm": {
+              "rotationX": -94,
+              "rotationY": 0,
+              "rotationZ": -12
+            },
+            "Right arm": {
+              "rotationX": -57,
+              "rotationY": 0,
+              "rotationZ": 15
+            },
+            "Torso": {
+              "rotationX": 14,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 29,
+          "elements": {
+            "Left arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Left leg": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right leg": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "die",
+      "code": "die",
+      "quantityframes": 36,
+      "onAnimationEnd": "Stop",
+      "onActivityStopped": "EaseOut",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "Left arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right arm": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Left leg": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right leg": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 35,
+          "elements": {
+            "Torso": {
+              "rotationX": 75,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Head": {
+              "rotationX": 90,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right arm": {
+              "rotationX": 80,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Left arm": {
+              "rotationX": 75,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Right leg": {
+              "rotationX": 73,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "Left leg": {
+              "rotationX": 72,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

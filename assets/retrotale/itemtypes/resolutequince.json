@@ -1,0 +1,18 @@
+{
+  "code": "resolutequince",
+  "shape": {
+    "base": "game:item/basic/flat"
+  },
+  "texture": {
+    "base": "retrotale:item/resolutequince"
+  },
+  "nutritionProps": {
+    "satiety": 110,
+    "foodcategory": "Fruit"
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  }
+}

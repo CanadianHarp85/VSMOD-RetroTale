@@ -1,0 +1,21 @@
+{
+  "code": "eternity-meteoric",
+  "shape": {
+    "base": "game:block/basic/cube"
+  },
+  "drawtype": "Cube",
+  "blockmaterial": "Metal",
+  "textures": {
+    "all": {
+      "base": "game:block/metal/plate/meteoriciron"
+    }
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  },
+  "class": "RetroTaleEternityStone",
+  "resistance": 1000000,
+  "drops": []
+}

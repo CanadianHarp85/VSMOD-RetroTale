@@ -48,6 +48,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             "void" => new VoidPocket(link.Seed, definition),
             "dungeon" => new DungeonPocket(link.Seed, definition),
             "rustworld" => new RustPocket(link.Seed, definition),
+            "resolute" => new ResolutePocket(link.Seed, definition),
             _ when definition.Id == Directive.TownshipId => new Township(link.Seed),
             _ => throw new InvalidOperationException($"No generator for {definition.Id}.")
         };
@@ -58,7 +59,8 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
                 .WithMetadata(InstanceMarker, link.Id.ToString("N"))
                 .WithWorldgen(strategy)
                 .WithFixedSpawn(new BlockPos(Township.X, Township.Floor + 1, Township.Z, 0))
-                .WithGenerationRadius(definition.Id switch { "discus" => 4, "skytedel" => 2, _ => 1 })
+                .WithGenerationRadius(definition.Id switch { "discus" => 4,
+                    "skytedel" or "evergrowth" or "cathedral-of-eternity" => 2, _ => 1 })
                 .WithRespawnBehavior(RespawnBehavior.Overworld);
             if (definition.Kind == "void") builder.WithDarkSky(104);
             builder.Create();
@@ -92,6 +94,8 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             rust.SpawnEncounters(endpoint.dimension);
         if (Strategy(instance.Link.Id) is Skytedel city)
             city.SpawnEncounters(endpoint.dimension);
+        if (Strategy(instance.Link.Id) is ResolutePocket resolute)
+            resolute.SpawnEncounters(endpoint.dimension, api.ModLoader.GetModSystem<ResoluteGuardians>());
         if (Strategy(instance.Link.Id) is Mycodom cavern)
         {
             cavern.TrackGeneratedLights(api.World.BlockAccessor);
@@ -176,6 +180,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
         api.ChatCommands.ExecuteUnparsed($"/manifold purge {code}", new TextCommandCallingArgs { Caller = caller });
         if (manifold.Registry.Get(code) != null) return false;
         voidEncounters.ClearRifts(dimension.InternalId);
+        api.ModLoader.GetModSystem<ResoluteGuardians>()?.Clear(dimension.InternalId);
         // Manifold may immediately recycle the dimension number. Clear any live entities
         // it left behind before another link can claim that number.
         foreach (var entity in inhabitants)

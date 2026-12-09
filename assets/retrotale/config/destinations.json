@@ -134,7 +134,7 @@
   },
   {
     "id": "cathedral-of-eternity",
-    "implemented": false,
+    "implemented": true,
     "name": "Cathedral of Eternity",
     "color": "#e7c44e",
     "visitMinutes": null,
@@ -340,7 +340,7 @@
   },
   {
     "id": "evergrowth",
-    "implemented": false,
+    "implemented": true,
     "name": "Evergrowth",
     "color": "#e6d69a",
     "visitMinutes": 43,

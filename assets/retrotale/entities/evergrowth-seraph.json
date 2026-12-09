@@ -1,0 +1,103 @@
+{
+  "code": "evergrowth-seraph",
+  "class": "RetroTaleResoluteGuardian",
+  "tags": [
+    "humanoid",
+    "habitat-land"
+  ],
+  "weight": 75,
+  "hitboxSize": {
+    "x": 0.7,
+    "y": 1.86
+  },
+  "deadHitboxSize": {
+    "x": 0.7,
+    "y": 0.7
+  },
+  "eyeHeight": 1.581,
+  "attributes": {
+    "retrotaleGuardianRole": "seraph"
+  },
+  "drops": [
+    {
+      "type": "item",
+      "code": "game:ingot-copper",
+      "quantity": {
+        "avg": 0.55,
+        "var": 0.35
+      }
+    }
+  ],
+  "client": {
+    "renderer": "Shape",
+    "size": 1,
+    "shape": {
+      "base": "retrotale:entity/evergrowth-seraph"
+    },
+    "texture": {
+      "base": "retrotale:entity/evergrowth-seraph"
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "weight": 1,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "weight": 1
+      },
+      {
+        "code": "attack",
+        "animation": "attack",
+        "weight": 8
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "weight": 8,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 26,
+        "currenthealth": 26
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 36
+      }
+    ]
+  }
+}

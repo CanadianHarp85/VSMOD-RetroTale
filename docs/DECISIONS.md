@@ -1,5 +1,12 @@
 # RetroTale development decisions
 
+## 0.10.0
+
+- Supply Archvalkoyev, Tungster, and Resolute Quince from RetroTale. Prefer Stand Resolute's Valkoyev and accept its future Quince item in the focus recipe. Use non-igniting particles for Archvalkoyev lightning and exempt Archvalkoyev from the installed Temporal Field target filter.
+- Harvest two fruit from each ripe Quince leaf block and roll one seed with one-third probability. Saplings mature in four in-game days when the canopy has room.
+- Store guard hostility by player UID. The first witnessed chest opening makes nearby witnesses follow for up to ten minutes. A second witnessed opening in that window, damage to one of the guards, or successful Quince planting makes the player hostile to the Resolute guards.
+- Use Survival- and explosion-resistant cathedral blocks that remain editable in Creative.
+
 ## 0.10.0-preview.1
 
 - Keep Skytedel on its 56-minute limit. Use limestone terraces, seeded houses, carrot plots, and harvestable apples. Populate it with Witnesses, Thieflets, and vanilla rust creatures alongside a single unarmored 2 HP survivor.

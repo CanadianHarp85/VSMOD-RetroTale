@@ -1,0 +1,103 @@
+{
+  "code": "tungster",
+  "class": "RetroTaleResoluteGuardian",
+  "tags": [
+    "humanoid",
+    "habitat-land"
+  ],
+  "weight": 180,
+  "hitboxSize": {
+    "x": 1.25,
+    "y": 2.35
+  },
+  "deadHitboxSize": {
+    "x": 1.25,
+    "y": 0.7
+  },
+  "eyeHeight": 1.9975,
+  "attributes": {
+    "retrotaleGuardianRole": "tungster"
+  },
+  "drops": [
+    {
+      "type": "item",
+      "code": "game:ingot-meteoriciron",
+      "quantity": {
+        "avg": 0.55,
+        "var": 0.35
+      }
+    }
+  ],
+  "client": {
+    "renderer": "Shape",
+    "size": 1.22,
+    "shape": {
+      "base": "retrotale:entity/tungster"
+    },
+    "texture": {
+      "base": "retrotale:entity/tungster"
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "weight": 1,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "weight": 1
+      },
+      {
+        "code": "attack",
+        "animation": "attack",
+        "weight": 8
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "weight": 8,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 58,
+        "currenthealth": 58
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 36
+      }
+    ]
+  }
+}

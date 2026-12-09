@@ -1,0 +1,103 @@
+{
+  "code": "archvalkoyev",
+  "class": "RetroTaleResoluteGuardian",
+  "tags": [
+    "humanoid",
+    "habitat-land"
+  ],
+  "weight": 75,
+  "hitboxSize": {
+    "x": 1.1,
+    "y": 2.5
+  },
+  "deadHitboxSize": {
+    "x": 1.1,
+    "y": 0.7
+  },
+  "eyeHeight": 2.125,
+  "attributes": {
+    "retrotaleGuardianRole": "arch"
+  },
+  "drops": [
+    {
+      "type": "item",
+      "code": "game:ingot-gold",
+      "quantity": {
+        "avg": 0.55,
+        "var": 0.35
+      }
+    }
+  ],
+  "client": {
+    "renderer": "Shape",
+    "size": 1.3,
+    "shape": {
+      "base": "retrotale:entity/archvalkoyev"
+    },
+    "texture": {
+      "base": "retrotale:entity/archvalkoyev"
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "weight": 1,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "weight": 1
+      },
+      {
+        "code": "attack",
+        "animation": "attack",
+        "weight": 8
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "weight": 8,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 100,
+        "currenthealth": 100
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 36
+      }
+    ]
+  }
+}

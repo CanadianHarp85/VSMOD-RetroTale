@@ -1,5 +1,11 @@
 # RetroTale changelog
 
+## 0.10.0
+
+- Add timed Evergrowth with a jungle ziggurat, exposed coliseum, glowworm cavern, Resolute Quince, and guarded loot.
+- Add the untimed Cathedral of Eternity with meteoric iron architecture, a waterfall and pool, and Resolute sentries.
+- Supply Archvalkoyev, Tungster, and Resolute Quince locally. Evergrowth's Quince unlocks the Cathedral.
+
 ## 0.10.0-preview.1
 
 - Open The Skytedel, a flying terraced city with a central citadel, gardens, harvestable apple trees, and one fleeing Seraph survivor.

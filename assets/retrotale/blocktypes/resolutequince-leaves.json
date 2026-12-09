@@ -1,0 +1,47 @@
+{
+  "code": "resolutequince-leaves",
+  "shape": {
+    "base": "game:block/basic/cube"
+  },
+  "drawtype": "Cube",
+  "blockmaterial": "Leaves",
+  "textures": {
+    "all": {
+      "base": "retrotale:block/resolutequince"
+    }
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  },
+  "class": "RetroTaleQuinceLeaves",
+  "variantgroups": [
+    {
+      "code": "stage",
+      "states": [
+        "ripe",
+        "bare"
+      ]
+    }
+  ],
+  "texturesByType": {
+    "*-ripe": {
+      "all": {
+        "base": "retrotale:block/resolutequince"
+      }
+    },
+    "*-bare": {
+      "all": {
+        "base": "retrotale:block/resolutequince-bare"
+      }
+    }
+  },
+  "renderpass": "OpaqueNoCull",
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 4,
+  "drops": [],
+  "resistance": 0.5
+}
