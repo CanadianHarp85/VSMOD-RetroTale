@@ -5,7 +5,7 @@
 - Use enclosed caverns in a 3×3 chunk area. Solid roofs keep natural daylight out while players can bring their own light.
 - Use the paired deck for Mycodom return travel. An empty-hand repeat interaction closes an untimed link only when nobody is inside and all saved returns have cleared.
 - Spawn at most 18 loaded fungal creatures per inhabited Mycodom, with a weight ratio of 6 Sod, 3 Glirt, and 1 Tiollic. The null placeholder contributes nothing. Fungal Holes are limited to the overworld.
-- Give Veridescent luminous caps and floor fungi. Cerulean gets low-output floor fungi and Violet gets no block light. Manifold 0.6.1 needs the corresponding base map columns loaded before propagating generated block light.
+- Give Veridescent luminous caps and floor fungi. Cerulean gets low-output floor fungi and Violet gets no block light. Manifold 0.6.1 needs the corresponding base map columns loaded before propagating generated block light. Seed Cerulean's generated dim light once if Manifold leaves its sources dark, using the Vintage Story 1.22.7 chunk-light representation.
 
 ## 0.4.0
 

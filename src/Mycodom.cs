@@ -10,10 +10,12 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
 {
     private readonly MycodomLayout layout = new(seed);
     private readonly ConcurrentQueue<BlockPos> generatedLights = new();
+    private readonly List<BlockPos> dimLights = [];
     private int stone, earth, water, stem, blue, teal, yellow, lamp;
     private int[] caps = [], small = [], deck = [];
     private static readonly string[] Species = ["flyagaric", "blacktrumpet", "devilbolete", "chanterelle"];
     internal bool EmitsLight => lamp != 0;
+    internal bool HasDimLighting => definition.Lighting == "provisional-dim";
 
     public void OnInitialize(IWorldgenInitContext context)
     {
@@ -73,7 +75,40 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
             if (chunk == null || accessor.GetBlock(pos).Id != lamp) continue;
             int index = ((pos.Y & 31) * 32 + (pos.Z & 31)) * 32 + (pos.X & 31);
             (chunk.LightPositions ??= []).Add(index);
+            if (HasDimLighting) dimLights.Add(pos);
         }
+    }
+
+    internal HashSet<(int X, int Z)> InitializeDimLight(IBlockAccessor accessor)
+    {
+        var queue = new Queue<(BlockPos Pos, int Brightness)>();
+        var dirty = new HashSet<IWorldChunk>();
+        var columns = new HashSet<(int X, int Z)>();
+        foreach (var source in dimLights)
+            if (accessor.GetBlock(source).Id == lamp && accessor.GetLightLevel(source, EnumLightLevelType.OnlyBlockLight) == 0)
+                queue.Enqueue((source, 10));
+        dimLights.Clear();
+        while (queue.TryDequeue(out var light))
+        {
+            var (pos, brightness) = light;
+            var chunk = accessor.GetChunkAtBlockPos(pos);
+            if (chunk == null) continue;
+            int index = ((pos.Y & 31) * 32 + (pos.Z & 31)) * 32 + (pos.X & 31);
+            if (chunk.Lighting.GetBlocklight(index) >= brightness) continue;
+            // In VS 1.22.7 the chunk stores block brightness in the five bits above sunlight.
+            chunk.Lighting.SetBlocklight(index, brightness << 5);
+            dirty.Add(chunk);
+            columns.Add((pos.X >> 5, pos.Z >> 5));
+            if (brightness <= 1) continue;
+            foreach (var face in BlockFacing.ALLFACES)
+            {
+                var next = pos.AddCopy(face);
+                int remaining = brightness - Math.Max(1, (int)accessor.GetBlock(next).LightAbsorption);
+                if (remaining > 0) queue.Enqueue((next, remaining));
+            }
+        }
+        foreach (var chunk in dirty) chunk.MarkModified();
+        return columns;
     }
 
     private void GenerateCell(int x, int z, Action<int, int> set)

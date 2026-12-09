@@ -29,6 +29,8 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
 {
     private const string InstanceMarker = "retrotale-link";
     private readonly Dictionary<Guid, IWorldgenStrategy> strategies = new();
+    private readonly Dictionary<AssetLocation, BlockPos> pendingRelights = new();
+    private bool loadingRelight;
     internal void Register(DestinationInstance instance)
     {
         var link = instance.Link;
@@ -74,20 +76,41 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
         {
             cavern.TrackGeneratedLights(api.World.BlockAccessor);
             if (cavern.EmitsLight) RelightCavern(instance, endpoint);
+            if (cavern.HasDimLighting)
+                api.Event.RegisterCallback(_ =>
+                {
+                    if (Strategy(instance.Link.Id) != cavern) return;
+                    var columns = cavern.InitializeDimLight(api.World.BlockAccessor);
+                    foreach (var player in manifold.GetPlayersIn(new AssetLocation(instance.Link.DimensionCode)))
+                    foreach (var (x, z) in columns)
+                        api.WorldManager.ForceSendChunkColumn(player, x, z, endpoint.dimension);
+                }, 12000);
         }
     }
 
     private void RelightCavern(DestinationInstance instance, BlockPos endpoint)
     {
-        var code = new AssetLocation(instance.Link.DimensionCode);
-        int chunkX = endpoint.X >> 5, chunkZ = endpoint.Z >> 5;
+        pendingRelights[new AssetLocation(instance.Link.DimensionCode)] = endpoint;
+        if (!loadingRelight) ProcessRelights();
+    }
+
+    private void ProcessRelights()
+    {
+        loadingRelight = pendingRelights.Count != 0;
+        if (!loadingRelight) return;
+        var (destination, arrival) = pendingRelights.First();
+        pendingRelights.Remove(destination);
+        int chunkX = arrival.X >> 5, chunkZ = arrival.Z >> 5;
         void Relight()
         {
-            if (manifold.Registry.Get(code)?.InternalId != endpoint.dimension) return;
-            manifold.RelightRegion(code, endpoint.AddCopy(-47, -10, -47), endpoint.AddCopy(47, 31, 47));
+            if (manifold.Registry.Get(destination)?.InternalId == arrival.dimension)
+                manifold.RelightRegion(destination, arrival.AddCopy(-47, -10, -47), arrival.AddCopy(47, 31, 47));
+            api.Event.RegisterCallback(_ => ProcessRelights(), 1500);
         }
-
-        // Manifold 0.6.1 defers its block-light work until the matching base map columns are available.
+        // Both caverns use the same base map columns. Queue one lighting pass at a time.
+        bool baseLoaded = Enumerable.Range(chunkX - 1, 3).All(x =>
+            Enumerable.Range(chunkZ - 1, 3).All(z => api.WorldManager.GetMapChunk(x, z) != null));
+        if (baseLoaded) { Relight(); return; }
         api.WorldManager.LoadChunkColumnPriority(chunkX - 1, chunkZ - 1, chunkX + 1, chunkZ + 1,
             new ChunkLoadOptions
             {
