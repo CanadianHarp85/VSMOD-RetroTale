@@ -1,0 +1,172 @@
+{
+  "code": "bulk",
+  "class": "RetroTaleBulk",
+  "tags": [
+    "rust-creature",
+    "habitat-land"
+  ],
+  "weight": 560,
+  "hitboxSize": {
+    "x": 1.65,
+    "y": 3.3
+  },
+  "deadHitboxSize": {
+    "x": 1.65,
+    "y": 0.8
+  },
+  "eyeHeight": 2.9,
+  "client": {
+    "renderer": "Shape",
+    "size": 2.08,
+    "shape": {
+      "base": "retrotale:entity/bulk"
+    },
+    "texture": {
+      "base": "retrotale:entity/bulk"
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "Average",
+        "weight": 1,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "blendMode": "Average",
+        "weight": 1
+      },
+      {
+        "code": "run",
+        "animation": "run",
+        "blendMode": "Average",
+        "weight": 1
+      },
+      {
+        "code": "claw",
+        "animation": "claw",
+        "blendMode": "Average",
+        "weight": 9
+      },
+      {
+        "code": "throw",
+        "animation": "throw",
+        "blendMode": "Average",
+        "weight": 9
+      },
+      {
+        "code": "slam",
+        "animation": "slam",
+        "blendMode": "Average",
+        "weight": 9
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "blendMode": "Average",
+        "weight": 9,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "health",
+        "currenthealth": 120,
+        "maxhealth": 120
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 36
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "priority": 3,
+            "entityCodes": [
+              "player"
+            ],
+            "damage": 12,
+            "damageTier": 3,
+            "damageType": "SlashingAttack",
+            "mincooldown": 850,
+            "maxcooldown": 1350,
+            "attackDurationMs": 1050,
+            "damagePlayerAtMs": 620,
+            "animation": "claw",
+            "sound": "game:creature/drifter-hit"
+          },
+          {
+            "code": "throwatentity",
+            "priority": 2,
+            "priorityForCancel": 4,
+            "entityCodes": [
+              "player"
+            ],
+            "mincooldown": 8500,
+            "maxcooldown": 13500,
+            "durationMs": 1550,
+            "releaseAtMs": 820,
+            "seekingRange": 15,
+            "yawInaccuracy": 0.19,
+            "projectileDamage": 5,
+            "projectileDamageTier": 2,
+            "animation": "throw"
+          },
+          {
+            "code": "seekentity",
+            "priority": 1.5,
+            "entityCodes": [
+              "player"
+            ],
+            "seekingRange": 23,
+            "movespeed": 0.038,
+            "animation": "run"
+          },
+          {
+            "code": "wander",
+            "priority": 1,
+            "movespeed": 0.012,
+            "animation": "walk"
+          }
+        ]
+      }
+    ]
+  },
+  "sounds": {
+    "hurt": "game:creature/drifter-hurt",
+    "death": "game:creature/drifter-death"
+  },
+  "drops": []
+}

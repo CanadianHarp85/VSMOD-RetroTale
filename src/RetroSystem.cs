@@ -85,6 +85,7 @@ public sealed class RetroSystem : ModSystem
         core.RegisterEntity("RetroTaleHeist", typeof(EntityHeist));
         core.RegisterEntity("RetroTaleCrumb", typeof(EntityCrumb));
         core.RegisterEntity("RetroTaleCrumbGloop", typeof(EntityCrumbGloop));
+        core.RegisterEntity("RetroTaleBulk", typeof(EntityBulk));
     }
 
     private void ConfigureClientAtlas()

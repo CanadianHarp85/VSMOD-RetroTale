@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.7.7
+
+- Add Bulk, an oversized rust creature with heavy claws, a stone throw, and a jump slam. It is available as a creative spawner ahead of dungeon integration.
+
 ## 0.7.6
 
 - Allow rifts in Voidspires and restrict Void rust-creature spawning to the area around active rifts there. Clear owned rifts when their pocket is purged.

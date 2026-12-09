@@ -1,5 +1,9 @@
 # RetroTale development decisions
 
+## 0.7.7
+
+- Build Bulk as an original RetroTale rust creature with Drifter proportions enlarged at the shoulders, forearms, and jaw. Use 120 HP and a four-block slam radius as initial balance values.
+
 ## 0.7.6
 
 - Roll for a natural Voidspires rift around an occupied pocket. Allow up to four loaded rust creatures, within ten blocks of active rifts. Use the existing rift renderer and keep the purple stability tint local to Void players.

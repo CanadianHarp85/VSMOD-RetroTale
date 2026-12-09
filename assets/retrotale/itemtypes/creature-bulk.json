@@ -1,0 +1,13 @@
+{
+  "code": "creature-bulk",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "texture": {
+    "base": "retrotale:entity/bulk"
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  }
+}
