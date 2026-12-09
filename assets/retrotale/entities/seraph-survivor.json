@@ -1,0 +1,38 @@
+{
+  "code": "seraph-survivor",
+  "class": "EntityAgent",
+  "tags": ["humanoid", "habitat-land"],
+  "hitboxSize": { "x": 0.6, "y": 1.75 },
+  "deadHitboxSize": { "x": 0.75, "y": 0.5 },
+  "eyeHeight": 1.6,
+  "weight": 75,
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "shape": { "base": "game:entity/humanoid/trader-female" },
+    "texture": { "base": "game:entity/humanoid/villagerbody/skin/normal5" },
+    "behaviors": [
+      { "code": "controlledphysics", "stepHeight": 1.1251 },
+      { "code": "repulseagents" },
+      { "code": "interpolateposition" }
+    ],
+    "animations": [
+      { "code": "idle", "animation": "balanced-idle", "triggeredBy": { "defaultAnim": true } },
+      { "code": "walk", "animation": "balanced-walk" },
+      { "code": "run", "animation": "balanced-run" },
+      { "code": "die", "animation": "die", "triggeredBy": { "onControls": ["dead"] } }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      { "code": "controlledphysics", "stepHeight": 1.1251 },
+      { "code": "repulseagents" },
+      { "code": "health", "currenthealth": 2, "maxhealth": 2 },
+      { "code": "deaddecay", "hoursToDecay": 48 },
+      { "code": "taskai", "aiCreatureType": "LandCreature", "aitasks": [
+        { "code": "fleeentity", "priority": 4, "entityCodes": ["player", "drifter-*", "shiver-*", "bowtorn-*", "witness", "thieflet"], "seekingRange": 17, "movespeed": 0.047, "animation": "run" },
+        { "code": "wander", "priority": 1, "movespeed": 0.013, "animation": "walk" }
+      ] }
+    ]
+  }
+}

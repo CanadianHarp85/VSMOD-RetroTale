@@ -286,7 +286,7 @@
   },
   {
     "id": "skytedel",
-    "implemented": false,
+    "implemented": true,
     "name": "The Skytedel",
     "color": "#c3d8e5",
     "visitMinutes": 56,

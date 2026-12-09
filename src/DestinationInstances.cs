@@ -42,6 +42,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
         IWorldgenStrategy strategy = definition.Kind switch
         {
             _ when definition.Id == "deserted-valley" => new DesertedValley(link.Seed),
+            _ when definition.Id == "skytedel" => new Skytedel(link.Seed),
             _ when OverworldPocket.Supports(definition.Id) => new OverworldPocket(link.Seed, definition.Id),
             "fungal" => new Mycodom(link.Seed, definition),
             "void" => new VoidPocket(link.Seed, definition),
@@ -57,7 +58,8 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
                 .WithMetadata(InstanceMarker, link.Id.ToString("N"))
                 .WithWorldgen(strategy)
                 .WithFixedSpawn(new BlockPos(Township.X, Township.Floor + 1, Township.Z, 0))
-                .WithGenerationRadius(definition.Id == "discus" ? 4 : 1).WithRespawnBehavior(RespawnBehavior.Overworld);
+                .WithGenerationRadius(definition.Id switch { "discus" => 4, "skytedel" => 2, _ => 1 })
+                .WithRespawnBehavior(RespawnBehavior.Overworld);
             if (definition.Kind == "void") builder.WithDarkSky(104);
             builder.Create();
         }
@@ -88,6 +90,8 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             dungeon.SpawnEncounters(endpoint.dimension);
         if (Strategy(instance.Link.Id) is RustPocket rust)
             rust.SpawnEncounters(endpoint.dimension);
+        if (Strategy(instance.Link.Id) is Skytedel city)
+            city.SpawnEncounters(endpoint.dimension);
         if (Strategy(instance.Link.Id) is Mycodom cavern)
         {
             cavern.TrackGeneratedLights(api.World.BlockAccessor);

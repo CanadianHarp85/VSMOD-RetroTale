@@ -79,6 +79,7 @@ public sealed class RetroSystem : ModSystem
         if (core.Side == EnumAppSide.Client) ConfigureClientAtlas();
         core.RegisterBlockClass("RetroTalePlatform", typeof(Platform));
         core.RegisterBlockClass("RetroTaleCrumblyFloor", typeof(CrumblyFloor));
+        core.RegisterBlockClass("RetroTaleAppleFoliage", typeof(SkytedelAppleFoliage));
         core.RegisterBlockClass("RetroTaleDynamicPlatform", typeof(DynamicPlatform));
         core.RegisterItemClass("RetroTaleDirective", typeof(Directive));
         core.RegisterBlockEntityClass("RetroTaleFocus", typeof(FocusEntity));
@@ -162,6 +163,7 @@ public sealed class RetroSystem : ModSystem
                     case VoidPocket pocket: pocket.Furnish(column); break;
                     case DungeonPocket dungeon: dungeon.Furnish(column); break;
                     case RustPocket rust: rust.Furnish(column); break;
+                    case Skytedel city: city.InitializeGardens(column); break;
                 }
             }
         };

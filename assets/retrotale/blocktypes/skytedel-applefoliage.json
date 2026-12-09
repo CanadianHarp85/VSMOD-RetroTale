@@ -1,0 +1,15 @@
+{
+  "code": "skytedel-applefoliage",
+  "class": "RetroTaleAppleFoliage",
+  "shape": { "base": "game:block/basic/cube" },
+  "blockmaterial": "Leaves",
+  "textures": {
+    "all": { "base": "game:block/plant/leaves/large/oak1",
+      "blendedOverlays": [{ "base": "retrotale:block/skytedel-apples", "blendMode": "Normal" }] }
+  },
+  "renderpass": "OpaqueNoCull",
+  "sideopaque": { "all": false },
+  "lightAbsorption": 4,
+  "drops": [{ "type": "item", "code": "game:fruit-redapple" }],
+  "creativeinventory": { "almostmods": ["*"] }
+}

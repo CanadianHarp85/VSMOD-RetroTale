@@ -1,5 +1,10 @@
 # RetroTale development decisions
 
+## 0.10.0-preview.1
+
+- Keep Skytedel on its 56-minute limit. Use limestone terraces, seeded houses, carrot plots, and harvestable apples. Populate it with Witnesses, Thieflets, and vanilla rust creatures alongside a single unarmored 2 HP survivor.
+- Finish Skytedel independently. The installed Stand Resolute 1.2.7 package contains Valkoyev, but no entity definitions for Archvalkoyev or Tungster and no Resolute Quince item. Evergrowth and the Cathedral require the missing companion content or a decision on owning those assets in RetroTale.
+
 ## 0.9.0
 
 - Give Twisted Spire an exterior spiral ramp and a rooftop Eidolon. Use winding basalt chambers for Hollow of Rust and a rounded nine-by-nine-chunk footprint for Discus.

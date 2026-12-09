@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.10.0-preview.1
+
+- Open The Skytedel, a flying terraced city with a central citadel, gardens, harvestable apple trees, and one fleeing Seraph survivor.
+- Evergrowth and Cathedral of Eternity remain pending the required Stand Resolute content.
+
 ## 0.9.0
 
 - Add Twisted Spire and its tower encounter, Hollow of Rust and its cavern Bulk, and the nine-chunk-wide Discus and its central Bulk sanctum.
