@@ -165,6 +165,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             .ToArray();
         api.ChatCommands.ExecuteUnparsed($"/manifold purge {code}", new TextCommandCallingArgs { Caller = caller });
         if (manifold.Registry.Get(code) != null) return false;
+        voidEncounters.ClearRifts(dimension.InternalId);
         // Manifold may immediately recycle the dimension number. Clear any live entities
         // it left behind before another link can claim that number.
         foreach (var entity in inhabitants)

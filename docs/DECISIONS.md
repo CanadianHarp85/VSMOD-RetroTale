@@ -1,5 +1,10 @@
 # RetroTale development decisions
 
+## 0.7.6
+
+- Roll for a natural Voidspires rift around an occupied pocket. Allow up to four loaded rust creatures, within ten blocks of active rifts. Use the existing rift renderer and keep the purple stability tint local to Void players.
+- The next milestone requires Bulk. The local Vintage Story 1.22.7 entity assets and the installed companion ZIPs provide no Bulk entity definition. The handoff calls for a decision before starting the dungeon milestone in this case.
+
 ## 0.7.5
 
 - Craft a Lootbag with seven cloth and one rope in the Void. Upgrade an empty Lootbag with eight Devoid Fuzz anywhere. Selecting a hotbar stack and then a numbered cell deposits it, and selecting a cell without a hotbar selection withdraws it.

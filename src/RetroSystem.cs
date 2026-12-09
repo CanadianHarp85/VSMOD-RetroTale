@@ -24,6 +24,8 @@ public sealed class RetroSystem : ModSystem
     private ClientAtlasWorkaround? atlasWorkaround;
     private VioletSkyRenderer? violetSky;
     private VoidGravity? voidGravity;
+    private VoidEncounters? voidEncounters;
+    private VoidVisuals? voidVisuals;
     private ClocheLights? clocheLights;
     private readonly Dictionary<string, (long Sync, long Trace)> lastClock = new();
     private readonly Dictionary<string, object> loadingReturn = new();
@@ -100,6 +102,7 @@ public sealed class RetroSystem : ModSystem
 
     public override void StartClientSide(ICoreClientAPI capi)
     {
+        voidVisuals = new VoidVisuals(capi);
         violetSky = new VioletSkyRenderer(capi, Mod.Logger);
         clocheLights = new ClocheLights(capi);
         var channel = capi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>()
@@ -139,8 +142,9 @@ public sealed class RetroSystem : ModSystem
         clockChannel = sapi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>()
             .RegisterMessageType<ClocheLightPacket>();
         manifold = sapi.GetManifoldServer(this) ?? throw new InvalidOperationException("RetroTale requires Manifold 0.6.1.");
-        var voidEncounters = new VoidEncounters(sapi, DestinationFor);
-        instanceRegistry = new DestinationInstances(sapi, manifold, Destinations, voidEncounters);
+        var encounters = new VoidEncounters(sapi, DestinationFor);
+        voidEncounters = encounters;
+        instanceRegistry = new DestinationInstances(sapi, manifold, Destinations, encounters);
         var worldgen = new Township();
         manifold.Registry.ColumnGenerated += (_, column) =>
         {
@@ -195,7 +199,7 @@ public sealed class RetroSystem : ModSystem
         {
             mycodomSpawns.Load();
             mycodomSpawns.Start(DestinationFor);
-            voidEncounters.Start();
+            encounters.Start();
             foreach (var instance in instances.Values) instanceRegistry.Register(instance);
             foreach (var (code, id) in instanceRegistry.OwnedDimensions().ToArray())
                 if (!instances.ContainsKey(id) && !visits.Values.Any(visit => visit.LinkId == id))
@@ -240,6 +244,8 @@ public sealed class RetroSystem : ModSystem
         death?.Dispose();
         violetSky?.Dispose();
         voidGravity?.Dispose();
+        voidEncounters?.Dispose();
+        voidVisuals?.Dispose();
         clocheLights?.Dispose();
         arcticKingHarvest?.Dispose();
         brigandTraders?.Dispose();

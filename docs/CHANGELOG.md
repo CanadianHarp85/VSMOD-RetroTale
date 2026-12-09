@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.7.6
+
+- Allow rifts in Voidspires and restrict Void rust-creature spawning to the area around active rifts there. Clear owned rifts when their pocket is purged.
+- Tint the stability gear and post-processing purple as a player's stability drops in the Void.
+
 ## 0.7.5
 
 - Add Void-crafted 24-slot Lootbags and 720-slot Bloatbags with server-controlled transfers, overworld tearing, and chest unloading.

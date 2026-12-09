@@ -60,6 +60,7 @@ public sealed class EntityWitness : EntityAgent
 internal sealed class VoidEncounters(ICoreServerAPI api, System.Func<int, DestinationDefinition?> destinationFor)
 {
     private readonly Dictionary<string, EntityProperties> species = new(StringComparer.Ordinal);
+    private readonly VoidRifts rifts = new(api, destinationFor);
 
     internal void Start()
     {
@@ -67,6 +68,7 @@ internal sealed class VoidEncounters(ICoreServerAPI api, System.Func<int, Destin
             species[name] = api.World.GetEntityType(new AssetLocation("retrotale", name))
                 ?? throw new InvalidOperationException($"Missing Void creature {name}.");
         api.Event.RegisterGameTickListener(Tick, 12000);
+        rifts.Start();
     }
 
     private void Tick(float dt)
@@ -80,11 +82,15 @@ internal sealed class VoidEncounters(ICoreServerAPI api, System.Func<int, Destin
             var loaded = world.LoadedEntities.Values.Where(e => e.Alive && e.Pos.Dimension == party.Key &&
                 e.Code.Domain == "retrotale").ToLookup(e => e.Code.Path);
             var anchor = party.First().Entity.Pos;
+            if (home.Id == "voidspires") rifts.Tick(anchor);
             if (loaded["witness"].Count() < 3) SpawnNear("witness", anchor, 1, party);
             if (home.Id != "void-monarchium" && loaded["tamper"].Count() < 6)
                 SpawnNear("tamper", anchor, Math.Min(6 - loaded["tamper"].Count(), world.Rand.Next(1, 4)), party);
         }
     }
+
+    internal void ClearRifts(int dimension) => rifts.Clear(dimension);
+    internal void Dispose() => rifts.Dispose();
 
     private void PhantomActivity(EntityPlayer player)
     {
