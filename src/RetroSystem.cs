@@ -36,6 +36,7 @@ public sealed class RetroSystem : ModSystem
     private readonly Dictionary<BlockPos, (long Until, string Tint)> interference = new();
     private readonly Dictionary<string, (Guid Link, long Deadline)> closePrompts = new();
     private readonly Dictionary<Guid, long> originLoadRequests = new();
+    private readonly Dictionary<Guid, long> endpointLoadRequests = new();
     private static readonly Guid ReturnSession = new("853c2610-3db7-434b-b4d5-cb04458b6782");
     private ICoreServerAPI api = null!;
     private IManifoldServer manifold = null!;
@@ -121,13 +122,13 @@ public sealed class RetroSystem : ModSystem
         api = sapi;
         clockChannel = sapi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>();
         manifold = sapi.GetManifoldServer(this) ?? throw new InvalidOperationException("RetroTale requires Manifold 0.6.1.");
-        instanceRegistry = new DestinationInstances(sapi, manifold);
+        instanceRegistry = new DestinationInstances(sapi, manifold, Destinations);
         var worldgen = new Township();
         manifold.Registry.ColumnGenerated += (_, column) =>
         {
             if (column.Dimension.Code == TownshipCode) worldgen.StockChest(column);
             else if (InstanceFor(column.Dimension.InternalId) is { } active)
-                instanceRegistry.Strategy(active.Link.Id)?.StockChest(column);
+                (instanceRegistry.Strategy(active.Link.Id) as Township)?.StockChest(column);
         };
         township = manifold.Registry.Define(TownshipCode).WithWorldgen(worldgen)
             .WithFixedSpawn(new BlockPos(Township.X, Township.Floor + 1, Township.Z, 0))
@@ -135,6 +136,7 @@ public sealed class RetroSystem : ModSystem
         death = new TownshipDeath((dimension, damage) => Destinations.RetainInventory &&
             DestinationFor(dimension) is { } destination &&
             (destination.Kind != "void" || damage?.Source != EnumDamageSource.Void));
+        var mycodomSpawns = new MycodomSpawns(api);
         manifold.Transitions.PlayerEntered += OnEnteredDimension;
         api.Event.PlayerDeath += (player, _) =>
         {
@@ -163,6 +165,8 @@ public sealed class RetroSystem : ModSystem
         api.Event.GameWorldSave += SaveVisits;
         api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () =>
         {
+            mycodomSpawns.Load();
+            mycodomSpawns.Start(DestinationFor);
             foreach (var instance in instances.Values) instanceRegistry.Register(instance);
             foreach (var (code, id) in instanceRegistry.OwnedDimensions().ToArray())
                 if (!instances.ContainsKey(id) && !visits.Values.Any(visit => visit.LinkId == id))
@@ -232,7 +236,8 @@ public sealed class RetroSystem : ModSystem
                 SetClock(player, arrival.Deadline);
                 var destination = DestinationFor(e.TargetDimension.InternalId);
                 var notice = !Destinations.RetainInventory ? null :
-                    destination?.Kind == "void" ? "retrotale:notice-entry" : "retrotale:notice-entry-retain";
+                    destination?.Kind == "void" ? "retrotale:notice-entry" :
+                    arrival.Deadline == long.MaxValue ? "retrotale:notice-untimed" : "retrotale:notice-entry-retain";
                 if (notice != null) Tell(player, Lang.Get(notice));
             }
             return;
@@ -305,6 +310,8 @@ public sealed class RetroSystem : ModSystem
     {
         if (instance.Link.ExpiresAtUnixMs != null || !IsVacant(instance) || !instanceRegistry.TryPurge(instance)) return false;
         instances.Remove(instance.Link.Id);
+        originLoadRequests.Remove(instance.Link.Id);
+        endpointLoadRequests.Remove(instance.Link.Id);
         if (api.World.BlockAccessor.GetBlockEntity(instance.Origin) is FocusEntity focus)
             focus.CloseUntimed(instance.Link.Id);
         SaveVisits();
@@ -324,6 +331,8 @@ public sealed class RetroSystem : ModSystem
             if (link.IsOpen(now) || visits.Values.Any(visit => visit.LinkId == link.Id)) continue;
             if (!instanceRegistry.TryPurge(instance)) continue;
             instances.Remove(link.Id);
+            originLoadRequests.Remove(link.Id);
+            endpointLoadRequests.Remove(link.Id);
             SaveVisits();
         }
     }
@@ -339,6 +348,7 @@ public sealed class RetroSystem : ModSystem
             var origin = instance.Origin;
             if (endpoint == null || !instance.Link.IsOpen(now)) continue;
             if (CanSeeCloche(endpoint) && !EnsureOriginLoaded(instance, now)) continue;
+            if (CanSeeCloche(origin) && !EnsureEndpointLoaded(instance, endpoint, now)) continue;
             bool clear = new[] { origin, endpoint }.All(pos =>
                 DynamicPlatform.IsComplete(accessor, pos) && DynamicPlatform.HasClearance(accessor, pos));
             if (clear)
@@ -367,6 +377,21 @@ public sealed class RetroSystem : ModSystem
             originLoadRequests[instance.Link.Id] = now + 5000;
             api.WorldManager.LoadChunkColumnPriority(origin.X >> 5, origin.Z >> 5,
                 (origin.X + 1) >> 5, (origin.Z + 1) >> 5, new ChunkLoadOptions());
+        }
+        return false;
+    }
+
+    private bool EnsureEndpointLoaded(DestinationInstance instance, BlockPos endpoint, long now)
+    {
+        if (api.World.BlockAccessor.GetChunkAtBlockPos(endpoint) != null)
+        {
+            endpointLoadRequests.Remove(instance.Link.Id);
+            return true;
+        }
+        if (endpointLoadRequests.GetValueOrDefault(instance.Link.Id) <= now)
+        {
+            endpointLoadRequests[instance.Link.Id] = now + 5000;
+            api.WorldManager.LoadChunkColumnForDimension(endpoint.X >> 5, endpoint.Z >> 5, endpoint.dimension);
         }
         return false;
     }
@@ -620,6 +645,12 @@ public sealed class RetroSystem : ModSystem
             key = $"{focus.Pos.dimension}/{focus.Pos.X}/{focus.Pos.Y}/{focus.Pos.Z}";
             focus.Expire(now);
             if (focus.Deadline == 0 && !focus.Matched) { tracker.Reset(); continue; }
+            if (focus.LinkId is Guid link && instances.GetValueOrDefault(link) is { } active &&
+                instanceRegistry.Endpoint(active) is { } deck && !EnsureEndpointLoaded(active, deck, now))
+            {
+                tracker.Reset();
+                continue;
+            }
             if (focus.Deadline == 0 && focus.Destination is { Implemented: false })
             {
                 if (tracker.Update(focus.Session, key, true, elapsed))

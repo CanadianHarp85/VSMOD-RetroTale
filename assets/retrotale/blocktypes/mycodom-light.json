@@ -1,0 +1,53 @@
+{
+  "code": "mycodom-light",
+  "variantgroups": [
+    {
+      "code": "strength",
+      "states": [
+        "glow",
+        "dim"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  },
+  "blockmaterial": "Plant",
+  "drawtype": "JSON",
+  "shape": {
+    "base": "block/mycodom-light"
+  },
+  "lightAbsorption": 0,
+  "sideOpaque": { "all": false },
+  "sideSolid": { "all": false },
+  "collisionBoxes": [],
+  "selectionBoxes": [
+    {
+      "x1": 0.25,
+      "y1": 0,
+      "z1": 0.25,
+      "x2": 0.75,
+      "y2": 0.375,
+      "z2": 0.75
+    }
+  ],
+  "lightHsvByType": {
+    "*-glow": [
+      19,
+      6,
+      24
+    ],
+    "*-dim": [
+      24,
+      5,
+      10
+    ]
+  },
+  "textures": {
+    "all": {
+      "base": "block/mycodom/{strength}"
+    }
+  }
+}

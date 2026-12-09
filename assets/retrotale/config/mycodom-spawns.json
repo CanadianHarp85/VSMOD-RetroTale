@@ -1,0 +1,10 @@
+{
+  "intervalMilliseconds": 8000,
+  "cap": 18,
+  "entries": [
+    { "code": "retrotale:sod", "weight": 6, "cap": 10 },
+    { "code": "retrotale:glirt", "weight": 3, "cap": 6 },
+    { "code": "retrotale:tiollic", "weight": 1, "cap": 4 },
+    { "code": null, "placeholder": "big-fungal-mob (TBD by SniperGecko)", "weight": 0, "cap": 0 }
+  ]
+}

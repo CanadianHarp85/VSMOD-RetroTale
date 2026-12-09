@@ -1,0 +1,106 @@
+using System.Text.Json;
+using RetroTale.Core;
+using Vintagestory.API.Common;
+using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
+
+namespace RetroTale;
+
+internal sealed class MycodomSpawns(ICoreServerAPI api)
+{
+    private SpawnRules rules = null!;
+    private SpawnEntry[] entries = [];
+
+    internal void Load()
+    {
+        var asset = api.Assets.Get(new AssetLocation("retrotale:config/mycodom-spawns.json"));
+        rules = JsonSerializer.Deserialize<SpawnRules>(asset.ToText(), new JsonSerializerOptions
+            { PropertyNameCaseInsensitive = true }) ?? throw new InvalidOperationException("Missing Mycodom spawn rules.");
+        entries = rules.Entries.Where(entry => entry.Code != null && entry.Weight > 0).ToArray();
+        if (entries.Length == 0 || rules.IntervalMilliseconds < 1000 || rules.Cap < 1 ||
+            entries.Any(entry => entry.Cap < 1 || api.World.GetEntityType(new AssetLocation(entry.Code!)) == null))
+            throw new InvalidOperationException("Invalid Mycodom spawn rules or unknown creature code.");
+    }
+
+    internal void Start(System.Func<int, DestinationDefinition?> destinationFor)
+    {
+        api.Event.RegisterGameTickListener(_ => Tick(dimension => destinationFor(dimension)?.Kind == "fungal"),
+            rules.IntervalMilliseconds);
+        api.Event.RegisterGameTickListener(_ => ScatterSpores(destinationFor), 1100);
+    }
+
+    private void ScatterSpores(System.Func<int, DestinationDefinition?> destinationFor)
+    {
+        var world = api.World;
+        foreach (var player in world.AllOnlinePlayers)
+        {
+            if (player.Entity is not { Alive: true } entity ||
+                destinationFor(entity.Pos.Dimension) is not { Kind: "fungal", Lighting: "none" or "bioluminescent" } home)
+                continue;
+            bool luminous = home.Lighting == "bioluminescent";
+            var pos = entity.Pos;
+            var near = new Vec3d(pos.X - 5, pos.InternalY, pos.Z - 5);
+            int color = luminous ? ColorUtil.ToRgba(165, 95, 241, 183) : ColorUtil.ToRgba(115, 121, 72, 150);
+            var spores = new SimpleParticleProperties(4, 7, color, near, near.AddCopy(10, 3, 10),
+                new Vec3f(-.05f, .03f, -.05f), new Vec3f(.05f, .14f, .05f), 2.4f, 0, .028f, .07f,
+                EnumParticleModel.Quad)
+            {
+                LightEmission = luminous ? ColorUtil.ToRgba(255, 95, 241, 183) : 0
+            };
+            world.SpawnParticles(spores);
+        }
+    }
+
+    private void Tick(System.Func<int, bool> isMycodom)
+    {
+        var world = api.World;
+        foreach (var group in world.AllOnlinePlayers.Where(player => player.Entity is { Alive: true } &&
+                     isMycodom(player.Entity.Pos.Dimension)).GroupBy(player => player.Entity.Pos.Dimension))
+        {
+            var population = world.LoadedEntities.Values.Where(entity => entity.Alive && entity.Pos.Dimension == group.Key)
+                .GroupBy(entity => entity.Code.ToString()).ToDictionary(species => species.Key, species => species.Count());
+            if (entries.Sum(entry => population.GetValueOrDefault(entry.Code!)) >= rules.Cap) continue;
+            var eligible = entries.Where(entry => population.GetValueOrDefault(entry.Code!) < entry.Cap).ToArray();
+            if (eligible.Length == 0) continue;
+            int roll = world.Rand.Next(eligible.Sum(entry => entry.Weight));
+            var entry = eligible.First(candidate => (roll -= candidate.Weight) < 0);
+            var players = group.ToArray();
+            var anchor = players[world.Rand.Next(players.Length)].Entity.Pos;
+            for (int attempt = 0; attempt < 16; attempt++)
+            {
+                double angle = world.Rand.NextDouble() * Math.Tau;
+                int radius = world.Rand.Next(10, 23);
+                var pos = new BlockPos((int)Math.Floor(anchor.X + Math.Cos(angle) * radius),
+                    Township.Floor + 4, (int)Math.Floor(anchor.Z + Math.Sin(angle) * radius), group.Key);
+                if (world.BlockAccessor.GetChunkAtBlockPos(pos) == null ||
+                    players.Any(player => player.Entity.Pos.XYZ.SquareDistanceTo(pos.X + .5, Township.Floor, pos.Z + .5) < 64))
+                    continue;
+                if (TrySpawn(entry.Code!, pos)) break;
+            }
+        }
+    }
+
+    private bool TrySpawn(string code, BlockPos pos)
+    {
+        var world = api.World;
+        var accessor = world.BlockAccessor;
+        while (pos.Y > Township.Floor - 4 &&
+            accessor.GetBlock(pos.DownCopy(), BlockLayersAccess.Solid).CollisionBoxes is not { Length: > 0 }) pos.Y--;
+        if (pos.Y <= Township.Floor - 4) return false;
+        for (int y = 0; y < 4; y++)
+        {
+            var space = pos.AddCopy(0, y, 0);
+            if (accessor.GetBlock(space, BlockLayersAccess.Solid).CollisionBoxes is { Length: > 0 } ||
+                accessor.GetBlock(space, BlockLayersAccess.Fluid).IsLiquid()) return false;
+        }
+        var creature = world.ClassRegistry.CreateEntity(world.GetEntityType(new AssetLocation(code)));
+        creature.Pos.SetPos(pos.X + .5, pos.Y + .02, pos.Z + .5);
+        creature.Pos.Dimension = pos.dimension;
+        creature.Pos.Yaw = (float)(world.Rand.NextDouble() * Math.Tau);
+        world.SpawnEntity(creature);
+        return true;
+    }
+
+    private sealed record SpawnRules(int IntervalMilliseconds, int Cap, SpawnEntry[] Entries);
+    private sealed record SpawnEntry(string? Code, int Weight, int Cap);
+}

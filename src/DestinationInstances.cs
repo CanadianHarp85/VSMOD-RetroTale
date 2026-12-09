@@ -2,6 +2,7 @@ using System.Buffers.Binary;
 using System.Security.Cryptography;
 using Manifold.Api.Server;
 using Manifold.Api.Transitions;
+using Manifold.Api.Worldgen;
 using RetroTale.Core;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -24,15 +25,22 @@ internal sealed record DestinationInstance(LinkState Link, int X, int Y, int Z, 
     }
 }
 
-internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer manifold)
+internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer manifold, DestinationCatalog catalog)
 {
     private const string InstanceMarker = "retrotale-link";
-    private readonly Dictionary<Guid, Township> strategies = new();
+    private readonly Dictionary<Guid, IWorldgenStrategy> strategies = new();
     internal void Register(DestinationInstance instance)
     {
         var link = instance.Link;
         var code = new AssetLocation(link.DimensionCode);
-        var strategy = new Township(link.Seed);
+        var definition = catalog.Get(link.DestinationId) ??
+            throw new InvalidOperationException($"Unknown RetroTale destination {link.DestinationId}.");
+        IWorldgenStrategy strategy = definition.Kind switch
+        {
+            "fungal" => new Mycodom(link.Seed, definition),
+            _ when definition.Id == Directive.TownshipId => new Township(link.Seed),
+            _ => throw new InvalidOperationException($"No generator for {definition.Id}.")
+        };
         strategies[link.Id] = strategy;
         try
         {
@@ -50,7 +58,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
         }
     }
 
-    internal Township? Strategy(Guid link) => strategies.GetValueOrDefault(link);
+    internal IWorldgenStrategy? Strategy(Guid link) => strategies.GetValueOrDefault(link);
 
     internal BlockPos? Endpoint(DestinationInstance instance)
     {
@@ -62,6 +70,29 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
     {
         var endpoint = Endpoint(instance) ?? throw new InvalidOperationException("Destination endpoint is unavailable.");
         manifold.GenerateRegion(new AssetLocation(instance.Link.DimensionCode), endpoint);
+        if (Strategy(instance.Link.Id) is Mycodom cavern)
+        {
+            cavern.TrackGeneratedLights(api.World.BlockAccessor);
+            if (cavern.EmitsLight) RelightCavern(instance, endpoint);
+        }
+    }
+
+    private void RelightCavern(DestinationInstance instance, BlockPos endpoint)
+    {
+        var code = new AssetLocation(instance.Link.DimensionCode);
+        int chunkX = endpoint.X >> 5, chunkZ = endpoint.Z >> 5;
+        void Relight()
+        {
+            if (manifold.Registry.Get(code)?.InternalId != endpoint.dimension) return;
+            manifold.RelightRegion(code, endpoint.AddCopy(-47, -10, -47), endpoint.AddCopy(47, 31, 47));
+        }
+
+        // Manifold 0.6.1 defers its block-light work until the matching base map columns are available.
+        api.WorldManager.LoadChunkColumnPriority(chunkX - 1, chunkZ - 1, chunkX + 1, chunkZ + 1,
+            new ChunkLoadOptions
+            {
+                OnLoaded = () => api.Event.EnqueueMainThreadTask(Relight, "retrotale-mycodom-light")
+            });
     }
 
     internal bool TryPurge(DestinationInstance instance)

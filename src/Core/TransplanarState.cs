@@ -6,7 +6,8 @@ namespace RetroTale.Core;
 
 public sealed record DestinationDefinition(string Id, string Name, string Color,
     int? VisitMinutes, Dictionary<string, int> Focus, string Kind,
-    bool Bulk = false, int MinimumEidolons = 0, bool Implemented = false);
+    bool Bulk = false, int MinimumEidolons = 0, bool Implemented = false,
+    string? Lighting = null, string? FungalPalette = null, bool GiantMushrooms = true, bool GiantRockPillars = false);
 public sealed record FocusItem(string AssetCode, string Category);
 public sealed record LinkState(Guid Id, string DestinationId, string DimensionCode,
     string Color, long OpenedAtUnixMs, long? ExpiresAtUnixMs, int Seed = 0)

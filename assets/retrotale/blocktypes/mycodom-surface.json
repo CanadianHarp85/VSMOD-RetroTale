@@ -1,0 +1,39 @@
+{
+  "code": "mycodom-surface",
+  "variantgroups": [
+    {
+      "code": "palette",
+      "states": [
+        "violetstone",
+        "violetground",
+        "violetstem",
+        "violetcap0",
+        "violetcap1",
+        "violetcap2",
+        "violetcap3",
+        "greenstone",
+        "greenground",
+        "greenstem",
+        "greencap0",
+        "greencap1",
+        "greencap2",
+        "greencap3",
+        "blueground",
+        "tealmoss",
+        "yellowmoss"
+      ]
+    }
+  ],
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  },
+  "blockmaterial": "Stone",
+  "drawtype": "Cube",
+  "textures": {
+    "all": {
+      "base": "block/mycodom/{palette}"
+    }
+  }
+}

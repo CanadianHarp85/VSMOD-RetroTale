@@ -1,0 +1,138 @@
+using Manifold.Api.Worldgen;
+using System.Collections.Concurrent;
+using RetroTale.Core;
+using Vintagestory.API.Common;
+using Vintagestory.API.MathTools;
+
+namespace RetroTale;
+
+internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWorldgenStrategy
+{
+    private readonly MycodomLayout layout = new(seed);
+    private readonly ConcurrentQueue<BlockPos> generatedLights = new();
+    private int stone, earth, water, stem, blue, teal, yellow, lamp;
+    private int[] caps = [], small = [], deck = [];
+    private static readonly string[] Species = ["flyagaric", "blacktrumpet", "devilbolete", "chanterelle"];
+    internal bool EmitsLight => lamp != 0;
+
+    public void OnInitialize(IWorldgenInitContext context)
+    {
+        int Block(string code) => context.Api.World.GetBlock(new AssetLocation(code))?.Id
+            ?? throw new InvalidOperationException($"Missing Mycodom block {code}.");
+        string palette = definition.FungalPalette switch
+        {
+            "violet" => "violet",
+            "green" => "green",
+            "blue-bluegreen-yellow" => "blue",
+            _ => throw new InvalidOperationException($"Unknown Mycodom palette {definition.FungalPalette}.")
+        };
+        stone = Block(palette == "blue" ? "game:rock-basalt" : $"retrotale:mycodom-surface-{palette}stone");
+        earth = Block($"retrotale:mycodom-surface-{palette}ground");
+        water = Block("game:water-still-7");
+        if (definition.GiantMushrooms)
+        {
+            stem = Block($"retrotale:mycodom-surface-{palette}stem");
+            caps = Enumerable.Range(0, 4).Select(i => Block($"retrotale:mycodom-surface-{palette}cap{i}")).ToArray();
+        }
+        blue = Block("retrotale:mycodom-surface-blueground");
+        teal = Block("retrotale:mycodom-surface-tealmoss");
+        yellow = Block("retrotale:mycodom-surface-yellowmoss");
+        lamp = definition.Lighting switch
+        {
+            "none" => 0,
+            "bioluminescent" => Block("retrotale:mycodom-light-glow"),
+            "provisional-dim" => Block("retrotale:mycodom-light-dim"),
+            _ => throw new InvalidOperationException($"Unknown Mycodom lighting {definition.Lighting}.")
+        };
+        small = Species.Select(species => Block($"game:mushroom-{species}-normal")).ToArray();
+        deck = new[] { "nw", "ne", "sw", "se" }.Select(part => Block(DynamicPlatform.CodeFor(part).ToString())).ToArray();
+    }
+
+    public void GenerateColumn(IWorldgenChunkContext context)
+    {
+        var pos = new BlockPos(0, 0, 0, context.DimensionId);
+        for (int x = context.ChunkX * 32; x < (context.ChunkX + 1) * 32; x++)
+        for (int z = context.ChunkZ * 32; z < (context.ChunkZ + 1) * 32; z++)
+        {
+            pos.X = x;
+            pos.Z = z;
+            GenerateCell(x - Township.X, z - Township.Z, (height, id) =>
+            {
+                pos.Y = Township.Floor + height;
+                context.BlockAccessor.SetBlock(id, pos);
+                if (id == lamp && lamp != 0) generatedLights.Enqueue(pos.Copy());
+            });
+        }
+    }
+
+    internal void TrackGeneratedLights(IBlockAccessor accessor)
+    {
+        while (generatedLights.TryDequeue(out var pos))
+        {
+            var chunk = accessor.GetChunkAtBlockPos(pos);
+            if (chunk == null || accessor.GetBlock(pos).Id != lamp) continue;
+            int index = ((pos.Y & 31) * 32 + (pos.Z & 31)) * 32 + (pos.X & 31);
+            (chunk.LightPositions ??= []).Add(index);
+        }
+    }
+
+    private void GenerateCell(int x, int z, Action<int, int> set)
+    {
+        int floor = layout.Ground(x, z), ceiling = layout.Ceiling(x, z);
+        bool wall = layout.Wall(x, z);
+        uint texture = layout.Hash(x, z, 20);
+        for (int y = -6; y <= (wall ? ceiling + 3 : floor); y++)
+            set(y, wall && definition.GiantRockPillars && y > 0 && (texture + y) % 7 == 0
+                ? ((texture & 1) == 0 ? teal : yellow) : stone);
+        if (wall) return;
+        for (int y = ceiling; y <= ceiling + 3; y++) set(y, stone);
+        if (x is 0 or 1 && z is 0 or 1) { set(1, deck[x + z * 2]); return; }
+        bool pooled = layout.Pool(x, z);
+        set(floor, definition.GiantRockPillars && texture % 9 == 0 ? teal : earth);
+        if (pooled)
+            for (int y = floor + 1; y <= 0; y++) set(y, water);
+        if (layout.Arrival(x, z) && (Math.Abs(x), Math.Abs(z)) != (4, 4)) return;
+
+        bool occupied = false;
+        for (int cx = (int)Math.Floor(x / 10d) - 1; cx <= (int)Math.Floor(x / 10d) + 1; cx++)
+        for (int cz = (int)Math.Floor(z / 10d) - 1; cz <= (int)Math.Floor(z / 10d) + 1; cz++)
+        {
+            var feature = layout.Feature(cx, cz, definition.GiantRockPillars);
+            if (feature.Height == 0) continue;
+            int dx = x - feature.X, dz = z - feature.Z;
+            if (Math.Abs(dx) > 5 || Math.Abs(dz) > 5) continue;
+            int d2 = dx * dx + dz * dz;
+            int top = layout.Ground(feature.X, feature.Z) + feature.Height;
+            if (definition.GiantRockPillars)
+            {
+                for (int y = floor + 1; y <= Math.Min(top, ceiling); y++)
+                {
+                    int width = 2 + (int)(layout.Hash(feature.X, feature.Z, y / 4 + 31) % 3);
+                    if (d2 > width * width) continue;
+                    if (y == floor + 1) occupied = true;
+                    bool coating = d2 > (width - 1) * (width - 1) && (texture + y) % 4 != 0;
+                    set(y, coating ? ((texture & 1) == 0 ? teal : yellow) : stone);
+                }
+            }
+            else if (definition.GiantMushrooms)
+            {
+                int radius = feature.Kind switch { 0 => 4, 1 => 3, 2 => 3, _ => 2 };
+                if (d2 <= (feature.Kind == 0 ? 1 : 0))
+                {
+                    occupied = true;
+                    for (int y = floor + 1; y < top; y++) set(y, stem);
+                }
+                if (d2 <= radius * radius)
+                {
+                    int offset = feature.Kind is 1 or 3 && d2 > radius ? 1 : 0;
+                    set(top + offset, lamp != 0 && texture % 6 == 0 ? lamp : caps[feature.Kind]);
+                    if (feature.Kind is 0 or 2 && d2 <= (radius - 1) * (radius - 1)) set(top + 1, caps[feature.Kind]);
+                }
+            }
+        }
+        if (pooled || occupied) return;
+        if (lamp != 0 && (layout.Arrival(x, z) || texture % (definition.GiantRockPillars ? 120 : 31) == 0))
+            set(floor + 1, lamp);
+        else if (texture % 17 == 0) set(floor + 1, small[texture % (uint)small.Length]);
+    }
+}

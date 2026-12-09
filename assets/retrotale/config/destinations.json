@@ -178,7 +178,7 @@
   },
   {
     "id": "violet-mycodom",
-    "implemented": false,
+    "implemented": true,
     "name": "Violet Mycodom",
     "color": "#70429b",
     "visitMinutes": null,
@@ -194,7 +194,7 @@
   },
   {
     "id": "veridescent-mycodom",
-    "implemented": false,
+    "implemented": true,
     "name": "Veridescent Mycodom",
     "color": "#709a68",
     "visitMinutes": null,
@@ -209,7 +209,7 @@
   },
   {
     "id": "cerulean-mycodom",
-    "implemented": false,
+    "implemented": true,
     "name": "Cerulean Mycodom",
     "color": "#358ea9",
     "visitMinutes": null,

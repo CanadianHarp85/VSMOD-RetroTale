@@ -1,5 +1,11 @@
 # RetroTale changelog
 
+## 0.5.0
+
+- Added the untimed Violet, Veridescent, and Cerulean Mycodoms with seeded pools and caverns, destination-specific lighting and terrain, and paired Transplanars.
+- Added creative Mycodom directives and a per-instance Sod, Glirt, and Tiollic spawner with configurable weights and caps.
+- Fixed mushroom focus matching for wall-growing varieties and load the destination deck on demand when a player approaches an active link after unloading or restart.
+
 ## 0.4.0 (unreleased)
 
 - Load destination recipes from data and generate a seeded Forgotten Township for each new link.

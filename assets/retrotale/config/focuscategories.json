@@ -25,7 +25,7 @@
   "snow": [{ "code": "game:snowblock", "class": "block" }],
   "rendered-fat": [{ "code": "game:fat-rendered", "class": "item" }],
   "jonas-part": [{ "code": "game:jonasparts-*", "class": "item" }],
-  "mushrooms": [{ "code": "game:mushroom-*-normal", "class": "block" }, { "code": "game:mushroomside-*", "class": "block" }],
+  "mushrooms": [{ "code": "game:mushroom-*-normal", "class": "block" }, { "code": "game:mushroom-*-normal-*", "class": "block" }],
   "rot": [{ "code": "game:rot", "class": "item" }],
   "stone": [{ "code": "game:stone-*", "class": "item" }],
   "silver-ingot": [{ "code": "game:ingot-silver", "class": "item" }],

@@ -31,6 +31,9 @@ public sealed class Directive : Item
                     { [CreativeKey] = destination.Id }))
             }).ToArray()
         }];
+        foreach (var sample in item.CreativeInventoryStacks[0].Stacks)
+            if (!sample.Resolve(world, "RetroTale creative directive", item.Code))
+                throw new InvalidOperationException("Could not resolve a RetroTale creative directive.");
     }
 
     internal static ItemStack? Inscribe(IWorldAccessor world, IReadOnlyList<ItemStack> focus, string destination)
@@ -103,11 +106,16 @@ public sealed class Directive : Item
     public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder description, IWorldAccessor world, bool withDebugInfo)
     {
         base.GetHeldItemInfo(inSlot, description, world, withDebugInfo);
-        var attributes = inSlot.Itemstack?.Attributes;
-        var destination = Code.ToString() == CreativeCode ? TownshipId :
-            attributes?.GetString(CreativeKey) ?? attributes?.GetTreeAttribute(PayloadKey)?.GetString("destination");
-        if (destination != null && api.ModLoader.GetModSystem<RetroSystem>().Destinations.Get(destination) is { } definition)
-            description.AppendLine(definition.Name);
         description.AppendLine(Lang.Get("retrotale:notice-directive-use"));
+    }
+
+    public override string GetHeldItemName(ItemStack stack)
+    {
+        if (Code.ToString() == CreativeCode) return base.GetHeldItemName(stack);
+        var destination = stack.Attributes.GetString(CreativeKey) ??
+            stack.Attributes.GetTreeAttribute(PayloadKey)?.GetString("destination");
+        var catalog = api?.ModLoader.GetModSystem<RetroSystem>()?.Destinations;
+        return destination != null && catalog?.Get(destination) is { } definition
+            ? Lang.Get("retrotale:directive-named", definition.Name) : base.GetHeldItemName(stack);
     }
 }
