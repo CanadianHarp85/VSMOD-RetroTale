@@ -1,5 +1,11 @@
 # RetroTale changelog
 
+## 0.6.5
+
+- Scatter loose stones and boulders matching the local rock in all three Mycodoms, with rare rib cages and dried carcasses in Violet.
+- Generate rare amethyst clusters on shale near Violet's cavern walls.
+- Give Violet's dry cavern floor more relief while keeping the DT landing flat.
+
 ## 0.6.4
 
 - Newly generated Mycodom terrain uses shale in Violet, andesite in Cerulean, and peridotite in Veridescent.

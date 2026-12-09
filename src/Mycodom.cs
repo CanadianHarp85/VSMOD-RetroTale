@@ -13,8 +13,9 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
     private readonly List<BlockPos> dimLights = [];
     private readonly (int X, int Z, int Radius)[] violetPonds =
         [Pond(16, 5, 40, seed), Pond(-12, 16, 41, seed), Pond(-13, -13, 42, seed), Pond(11, -18, 43, seed)];
-    private int stone, earth, water, stem, blue, teal, yellow, lamp, roof, twigPlant;
+    private int stone, earth, water, stem, blue, teal, yellow, lamp, roof, twigPlant, looseStone, boulder;
     private int[] caps = [], small = [], deck = [];
+    private int[] remains = [], amethyst = [];
     private static readonly string[] Species = ["flyagaric", "blacktrumpet", "devilbolete", "chanterelle"];
     internal bool EmitsLight => lamp != 0;
     internal bool HasDimLighting => definition.Lighting is "provisional-dim" or "violet-dim";
@@ -37,16 +38,24 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
             "blue-bluegreen-yellow" => "blue",
             _ => throw new InvalidOperationException($"Unknown Mycodom palette {definition.FungalPalette}.")
         };
-        stone = Block(palette switch
+        string rock = palette switch
         {
-            "violet" => "game:rock-shale",
-            "green" => "game:rock-peridotite",
-            _ => "game:rock-andesite"
-        });
+            "violet" => "shale",
+            "green" => "peridotite",
+            _ => "andesite"
+        };
+        stone = Block($"game:rock-{rock}");
+        looseStone = Block($"game:loosestones-{rock}-free");
+        boulder = Block($"game:looseboulders-{rock}-free");
         roof = VioletSky ? Block("retrotale:mycodom-skyceiling") : stone;
         earth = Block($"retrotale:mycodom-surface-{palette}ground");
         water = Block(VioletSky ? "retrotale:mycodom-poison" : "game:water-still-7");
-        if (VioletSky) twigPlant = Block("retrotale:violet-twigfan");
+        if (VioletSky)
+        {
+            twigPlant = Block("retrotale:violet-twigfan");
+            remains = [Block("game:bonyremains-ribcage"), Block("game:drycarcass-small"), Block("game:drycarcass-medium")];
+            amethyst = [Block("game:crystal-amethyst-cluster1-up"), Block("game:crystal-amethyst-cluster2-up")];
+        }
         if (definition.GiantMushrooms)
         {
             stem = Block($"retrotale:mycodom-surface-{palette}stem");
@@ -133,11 +142,10 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
 
     private void GenerateCell(int x, int z, Action<int, int> set)
     {
-        int floor = layout.Ground(x, z), ceiling = layout.Ceiling(x, z);
+        int floor = DryFloor(x, z), ceiling = layout.Ceiling(x, z);
         bool wall = layout.Wall(x, z);
         bool pond = VioletSky && NearVioletPond(x, z, 0);
-        if (VioletSky)
-            floor = pond ? -2 : Math.Max(floor, 0);
+        if (pond) floor = -2;
         uint texture = layout.Hash(x, z, 20);
         for (int y = -6; y <= (wall ? ceiling + 3 : floor); y++)
             set(y, wall && definition.GiantRockPillars && y > 0 && (texture + y) % 7 == 0
@@ -161,7 +169,7 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
             int dx = x - feature.X, dz = z - feature.Z;
             if (Math.Abs(dx) > 5 || Math.Abs(dz) > 5) continue;
             int d2 = dx * dx + dz * dz;
-            int top = layout.Ground(feature.X, feature.Z) + feature.Height;
+            int top = DryFloor(feature.X, feature.Z) + feature.Height;
             if (definition.GiantRockPillars)
             {
                 for (int y = floor + 1; y <= Math.Min(top, ceiling); y++)
@@ -195,6 +203,26 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
         else if (lamp != 0 && (layout.Arrival(x, z) || texture % (definition.GiantRockPillars ? 120 : 31) == 0))
             set(floor + 1, lamp);
         else if (texture % 17 == 0) set(floor + 1, small[texture % (uint)small.Length]);
+        else if (!layout.Arrival(x, z))
+        {
+            uint decoration = layout.Hash(x, z, 45);
+            if (remains.Length > 0 && decoration % 400 == 0)
+                set(floor + 1, remains[(decoration / 400) % (uint)remains.Length]);
+            else if (amethyst.Length > 0 && decoration % 75 == 3 &&
+                (layout.Wall(x + 3, z) || layout.Wall(x - 3, z) || layout.Wall(x, z + 3) || layout.Wall(x, z - 3)))
+            {
+                set(floor, stone);
+                set(floor + 1, amethyst[(decoration / 75) % (uint)amethyst.Length]);
+            }
+            else if (decoration % 140 == 1) set(floor + 1, boulder);
+            else if (decoration % 55 == 2) set(floor + 1, looseStone);
+        }
+    }
+
+    private int DryFloor(int x, int z)
+    {
+        int height = layout.Ground(x, z);
+        return VioletSky && !layout.Arrival(x, z) ? height + Math.Sign(height) : height;
     }
 
     private bool NearVioletPond(int x, int z, int margin)
