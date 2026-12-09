@@ -16,6 +16,7 @@ internal sealed class RustPocket(int seed, DestinationDefinition definition) : I
     private IWorldAccessor world = null!;
     private int basalt, dark, cracked, gravel, chest;
     private int[] deck = [];
+    private int[] degradedSoils = [];
     private Item[] loot = [];
     private (int X, int Y, int Z) treasure;
     private bool Tower => definition.Id == "twisted-spire";
@@ -33,6 +34,7 @@ internal sealed class RustPocket(int seed, DestinationDefinition definition) : I
         dark = Block("game:stonebricks-basalt");
         cracked = Block("game:crackedstonebricks-basalt");
         gravel = Block("game:gravel-basalt");
+        degradedSoils = RustSoils.Resolve(world);
         chest = Block("game:chest-east");
         deck = new[] { "nw", "ne", "sw", "se" }.Select(part => Block(DynamicPlatform.CodeFor(part).ToString())).ToArray();
         loot = new[] { "game:ingot-iron", "game:ingot-meteoriciron", "game:ingot-steel", "game:gear-temporal" }
@@ -95,7 +97,10 @@ internal sealed class RustPocket(int seed, DestinationDefinition definition) : I
             }
             for (int depth = -5; depth < y; depth++) Set(depth, basalt);
             uint roll = layout.Hash(dx, dz);
-            Set(y, roll % 9 == 1 ? gravel : basalt);
+            uint patch = layout.Hash((int)Math.Floor(dx / 5d), (int)Math.Floor(dz / 5d));
+            if (!Hollow || layout.HollowOpen(dx, dz))
+                Set(y, roll % 9 == 1 ? gravel : patch % 5 == 0 ? basalt : degradedSoils[(patch >> 9) % degradedSoils.Length]);
+            else Set(y, basalt);
             if (Hollow)
             {
                 int ceiling = 9 + (int)(layout.Hash(dx / 4, dz / 4) % 4);

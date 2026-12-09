@@ -153,6 +153,9 @@ public sealed class RetroSystem : ModSystem
             .RegisterMessageType<ClocheLightPacket>();
         manifold = sapi.GetManifoldServer(this) ?? throw new InvalidOperationException("RetroTale requires Manifold 0.6.1.");
         sapi.Event.DidPlaceBlock += OnInstabilityPlaced;
+        var sanzuRifts = new SanzuRifts(sapi, this);
+        sapi.Event.DidPlaceBlock += sanzuRifts.OnSpikePlacement;
+        sapi.Event.RegisterGameTickListener(_ => sanzuRifts.Tick(), 350);
         var encounters = new VoidEncounters(sapi, DestinationFor);
         voidEncounters = encounters;
         instanceRegistry = new DestinationInstances(sapi, manifold, Destinations, encounters);
@@ -975,6 +978,17 @@ public sealed class RetroSystem : ModSystem
             Tell(occupant, "The Temporal Field tears at this place. You are being forced out.");
         }
         SaveVisits();
+    }
+
+    internal bool TryReturnThroughSanzu(IServerPlayer player)
+    {
+        int dimension = player.Entity.Pos.Dimension;
+        if (!RestrictsTemporalGears(dimension) || InstanceFor(dimension) is not { } link) return false;
+        var visit = visits.GetValueOrDefault(player.PlayerUID) ?? new ReturnVisit(link.X, link.Y, link.Z,
+            link.OriginDimension, link.Link.ExpiresAtUnixMs ?? long.MaxValue, LinkId: link.Link.Id);
+        if (visit.PendingReason != null || visit.InstabilityAt != null || visit.Due(Now) != null) return false;
+        BeginReturn(player, visit, ReturnReason.Sanzu);
+        return true;
     }
 
     internal bool RestrictsTemporalGears(int dimension) =>

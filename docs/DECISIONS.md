@@ -1,5 +1,12 @@
 # RetroTale development decisions
 
+## 0.10.3
+
+- Placing a Stability Spikes spike, beacon, or lantern rolls a 5% Sanzu chance. A successful roll needs a clear site and no Sanzu within 12 blocks of the device. The lightning is audiovisual.
+- Occupied Rustworld and Resolute pockets without a loaded Sanzu have a 1-in-12 roll each minute. Natural rifts last three minutes. Inside those pockets, stepping into a Sanzu returns the player beside their original DT.
+- On spike placement, strip grass in a four-block radius for basic spikes or six for empowered spikes. Exposed bare soil becomes one of the damaged soils. Respect claims and leave crops and covered blocks alone.
+- Generate patches of barren soil, rammed earth, packed dirt, trampled earth, and all vanilla devastated soil coverages in new Rustworld terrain. Vanilla devastated soil retains its mining restrictions.
+
 ## 0.10.2
 
 - A Temporal Field placement starts a 3.5-second warning for everyone in the Resolute pocket. The forced return uses each visitor's linked origin and carries no timer-expiry wear.
@@ -12,6 +19,13 @@
 - Harvest two fruit from each ripe Quince leaf block and roll one seed with one-third probability. Saplings mature in four in-game days when the canopy has room.
 - Store guard hostility by player UID. The first witnessed chest opening makes nearby witnesses follow for up to ten minutes. A second witnessed opening in that window, damage to one of the guards, or successful Quince planting makes the player hostile to the Resolute guards.
 - Use Survival- and explosion-resistant cathedral blocks that remain editable in Creative.
+
+## 0.10.3
+
+- Placing a Stability Spikes spike, beacon, or lantern rolls a 5% Sanzu chance. A successful roll needs a clear site and no Sanzu within 12 blocks of the device. The lightning is audiovisual.
+- Occupied Rustworld and Resolute pockets without a loaded Sanzu have a 1-in-12 roll each minute. Natural rifts last three minutes. Inside those pockets, stepping into a Sanzu returns the player beside their original DT.
+- On spike placement, strip grass in a four-block radius for basic spikes or six for empowered spikes. Exposed bare soil becomes one of the damaged soils. Respect claims and leave crops and covered blocks alone.
+- Generate patches of barren soil, rammed earth, packed dirt, trampled earth, and all vanilla devastated soil coverages in new Rustworld terrain. Vanilla devastated soil retains its mining restrictions.
 
 ## 0.10.2
 

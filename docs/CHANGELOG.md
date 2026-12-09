@@ -1,5 +1,11 @@
 # RetroTale changelog
 
+## 0.10.3
+
+- Give Stability Spikes devices a chance to open a Sanzu Rift with repeated lightning and thunder.
+- Spawn rare natural Sanzu Rifts in Rustworld and Resolute pockets. Walk into one to return to the linked overworld origin.
+- Strip nearby grass and degrade exposed dirt when an Instability Spike is placed. Generate degraded soil patches across new Rustworld terrain.
+
 ## 0.10.2
 
 - Temporal Field idols and field blocks trigger a shaking, color-shifting ejection in Resolute destinations.
