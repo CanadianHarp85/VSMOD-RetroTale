@@ -24,6 +24,9 @@ public sealed class FocusEntity : BlockEntity
     internal bool IsDynamic => Block?.Code.Path.StartsWith(DynamicPlatform.Family, StringComparison.Ordinal) == true;
     internal Guid? LinkId => state.Link?.Id;
     internal LinkState? ActiveLink => state.Link;
+    internal string? LinkedDestinationName => state.Link is { } link && link.IsOpen(RetroSystem.Now)
+        ? Catalog.Get(link.DestinationId)?.Name
+        : null;
     private List<ItemStack> items = new(TransplanarState.ChannelCount);
     internal long Deadline { get; private set; }
     internal Guid Session { get; private set; } = Guid.NewGuid();
@@ -296,8 +299,8 @@ public sealed class FocusEntity : BlockEntity
         }
         if (Matched || Deadline > RetroSystem.Now)
         {
-            text.AppendLine((state.Link is { } link ? Catalog.Get(link.DestinationId)?.Name : null) ??
-                Destination?.Name ?? Catalog.Township.Name);
+            if (!IsDynamic || LinkedDestinationName == null)
+                text.AppendLine(LinkedDestinationName ?? Destination?.Name ?? Catalog.Township.Name);
             text.AppendLine("Sit down (G) on the platform for 3 seconds to travel.");
         }
         if (IsDynamic && Matched && Deadline == 0) text.AppendLine("Right-click with parchment to inscribe a directive.");

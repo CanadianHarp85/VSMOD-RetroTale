@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.10.6
+
+- Show the active destination in the Dynamic Transplanar hover title on all four quarters of the originating pad.
+
 ## 0.10.5
 
 - Route Lost Relics Avaloy casts in RetroTale destinations back to the original Transplanar through the safe return path.

@@ -1,5 +1,6 @@
 using RetroTale.Core;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 
 namespace RetroTale;
@@ -107,6 +108,13 @@ public sealed class DynamicPlatform : Block
             if (selection.Position.dimension == 0) GetFocus(world.BlockAccessor, selection.Position)?.Interact(player);
         }
         return true;
+    }
+
+    public override string GetPlacedBlockName(IWorldAccessor world, BlockPos pos)
+    {
+        var name = base.GetPlacedBlockName(world, pos);
+        var destination = GetFocus(world.BlockAccessor, pos)?.LinkedDestinationName;
+        return destination == null ? name : Lang.Get("retrotale:dt-linked-name", name, destination);
     }
 
     public override string GetPlacedBlockInfo(IWorldAccessor world, BlockPos pos, IPlayer player)
