@@ -89,7 +89,7 @@
   },
   {
     "id": "twisted-spire",
-    "implemented": false,
+    "implemented": true,
     "name": "Twisted Spire",
     "color": "#b62e31",
     "visitMinutes": 32,
@@ -103,7 +103,7 @@
   },
   {
     "id": "hollow-of-rust",
-    "implemented": false,
+    "implemented": true,
     "name": "Hollow of Rust",
     "color": "#9d4d32",
     "visitMinutes": 130,
@@ -314,7 +314,7 @@
   },
   {
     "id": "discus",
-    "implemented": false,
+    "implemented": true,
     "name": "Discus",
     "color": "#a34e39",
     "visitMinutes": 27,

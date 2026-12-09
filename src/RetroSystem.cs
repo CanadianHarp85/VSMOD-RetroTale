@@ -72,7 +72,8 @@ public sealed class RetroSystem : ModSystem
     }
     public override void Start(ICoreAPI core)
     {
-        voidGravity = new VoidGravity(core, dimension => instanceRegistry != null && DestinationFor(dimension)?.Kind == "void");
+        voidGravity = new VoidGravity(core, IsVoidDimension,
+            dimension => instanceRegistry != null && DestinationFor(dimension)?.Kind is "void" or "rustworld");
         brigandTraders = new BrigandTraders();
         // The Normal phase (StartClientSide) follows texture atlas startup.
         if (core.Side == EnumAppSide.Client) ConfigureClientAtlas();
@@ -160,6 +161,7 @@ public sealed class RetroSystem : ModSystem
                     case DesertedValley valley: valley.Furnish(column); break;
                     case VoidPocket pocket: pocket.Furnish(column); break;
                     case DungeonPocket dungeon: dungeon.Furnish(column); break;
+                    case RustPocket rust: rust.Furnish(column); break;
                 }
             }
         };
@@ -298,6 +300,8 @@ public sealed class RetroSystem : ModSystem
     {
         var destination = DestinationFor(dimension);
         bool isVoid = destination?.Kind == "void";
+        player.Entity.WatchedAttributes.SetInt(VoidGravity.ZeroStabilityDimension,
+            isVoid || destination?.Kind == "rustworld" ? dimension : -1);
         player.Entity.WatchedAttributes.SetBool(VioletSkyRenderer.VoidSkyKey, isVoid);
         player.Entity.WatchedAttributes.SetInt(VioletSkyRenderer.DimensionKey,
             isVoid || destination?.Lighting == "violet-dim" ? dimension : -1);

@@ -1,5 +1,10 @@
 # RetroTale development decisions
 
+## 0.9.0
+
+- Give Twisted Spire an exterior spiral ramp and a rooftop Eidolon. Use winding basalt chambers for Hollow of Rust and a rounded nine-by-nine-chunk footprint for Discus.
+- Place Discus's central Bulk separately from the outdoor hostile groups. Block independent vanilla rust spawns in Rustworld pockets.
+
 ## 0.8.0
 
 - Craft an Iron Gear by surrounding a rusty gear with four iron plates. Use a seeded room-and-passage maze for Labyrinth and Depths. Trap clusters on the edges of Depths corridors keep an untrapped route through each passage.

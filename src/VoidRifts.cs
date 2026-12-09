@@ -38,8 +38,10 @@ internal sealed class VoidRifts(ICoreServerAPI api, System.Func<int, Destination
     private bool FilterCreature(IBlockAccessor accessor, ref EntityProperties properties, Vec3d position, long herd)
     {
         int dimension = new BlockPos(0).SetAndCorrectDimension(position).dimension;
-        if (!IsRust(properties.Code) || destinationFor(dimension) is not { Kind: "void" } definition)
-            return true;
+        var definition = destinationFor(dimension);
+        if (!IsRust(properties.Code)) return true;
+        if (definition?.Kind == "rustworld") return false;
+        if (definition?.Kind != "void") return true;
         return definition.Id == "voidspires" && ActiveRifts(dimension).Any(rift =>
             rift.Position.SquareDistanceTo(position) <= 100);
     }

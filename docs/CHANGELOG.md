@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.9.0
+
+- Add Twisted Spire and its tower encounter, Hollow of Rust and its cavern Bulk, and the nine-chunk-wide Discus and its central Bulk sanctum.
+- Apply zero local stability within Rustworld and use destination-owned populations.
+
 ## 0.8.0
 
 - Open Buried Labyrinth with a seeded maze and a Bulk, Shattered Depths with collapsing floor traps, and Jonas' Workshop with fixed chambers and four Eidolons.

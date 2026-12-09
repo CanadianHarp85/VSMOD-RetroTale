@@ -46,6 +46,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             "fungal" => new Mycodom(link.Seed, definition),
             "void" => new VoidPocket(link.Seed, definition),
             "dungeon" => new DungeonPocket(link.Seed, definition),
+            "rustworld" => new RustPocket(link.Seed, definition),
             _ when definition.Id == Directive.TownshipId => new Township(link.Seed),
             _ => throw new InvalidOperationException($"No generator for {definition.Id}.")
         };
@@ -56,7 +57,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
                 .WithMetadata(InstanceMarker, link.Id.ToString("N"))
                 .WithWorldgen(strategy)
                 .WithFixedSpawn(new BlockPos(Township.X, Township.Floor + 1, Township.Z, 0))
-                .WithGenerationRadius(1).WithRespawnBehavior(RespawnBehavior.Overworld);
+                .WithGenerationRadius(definition.Id == "discus" ? 4 : 1).WithRespawnBehavior(RespawnBehavior.Overworld);
             if (definition.Kind == "void") builder.WithDarkSky(104);
             builder.Create();
         }
@@ -85,6 +86,8 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             voidEncounters.StockHovels(voidPocket, endpoint.dimension);
         if (Strategy(instance.Link.Id) is DungeonPocket dungeon)
             dungeon.SpawnEncounters(endpoint.dimension);
+        if (Strategy(instance.Link.Id) is RustPocket rust)
+            rust.SpawnEncounters(endpoint.dimension);
         if (Strategy(instance.Link.Id) is Mycodom cavern)
         {
             cavern.TrackGeneratedLights(api.World.BlockAccessor);
