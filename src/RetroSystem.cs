@@ -367,6 +367,8 @@ public sealed class RetroSystem : ModSystem
     private DestinationDefinition? DestinationFor(int dimension) => dimension == township ? Destinations.Township :
         InstanceFor(dimension) is { } instance ? Destinations.Get(instance.Link.DestinationId) : null;
 
+    internal bool IsVoidDimension(int dimension) => instanceRegistry != null && DestinationFor(dimension)?.Kind == "void";
+
     private void CleanupInstances(long now)
     {
         foreach (var instance in instances.Values.ToArray())

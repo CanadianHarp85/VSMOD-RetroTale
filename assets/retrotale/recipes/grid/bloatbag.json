@@ -1,0 +1,10 @@
+{
+  "ingredientPattern": "FFF,FBF,FFF",
+  "width": 3,
+  "height": 3,
+  "ingredients": {
+    "F": { "type": "item", "code": "retrotale:devoidfuzz" },
+    "B": { "type": "item", "code": "retrotale:lootbag" }
+  },
+  "output": { "type": "item", "code": "retrotale:bloatbag" }
+}

@@ -1,0 +1,12 @@
+{
+  "code": "bloatbag",
+  "class": "RetroTaleLootbag",
+  "maxstacksize": 1,
+  "shape": { "base": "game:item/bag/linensack" },
+  "textures": {
+    "linen": { "base": "game:item/bag/linensack/linen" },
+    "top": { "base": "game:item/bag/linensack/top" }
+  },
+  "creativeinventory": { "almostmods": ["*"] },
+  "guiTransform": { "rotation": { "x": -25, "y": 23, "z": 180 }, "origin": { "x": 0.53, "y": 0.23, "z": 0.5 }, "scale": 2.8 }
+}

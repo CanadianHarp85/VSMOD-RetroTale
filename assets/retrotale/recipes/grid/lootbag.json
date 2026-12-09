@@ -1,0 +1,10 @@
+{
+  "ingredientPattern": "CRC,C_C,CCC",
+  "width": 3,
+  "height": 3,
+  "ingredients": {
+    "C": { "type": "item", "code": "game:cloth-*" },
+    "R": { "type": "item", "code": "game:rope" }
+  },
+  "output": { "type": "item", "code": "retrotale:lootbag" }
+}

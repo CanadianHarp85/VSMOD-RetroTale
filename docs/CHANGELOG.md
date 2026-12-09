@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.7.5
+
+- Add Void-crafted 24-slot Lootbags and 720-slot Bloatbags with server-controlled transfers, overworld tearing, and chest unloading.
+
 ## 0.7.4
 
 - Add Heists outside Hovels. They pursue players and Tampers, haul captured prey inside, then release it for the Thieflets.

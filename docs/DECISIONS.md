@@ -1,5 +1,10 @@
 # RetroTale development decisions
 
+## 0.7.5
+
+- Craft a Lootbag with seven cloth and one rope in the Void. Upgrade an empty Lootbag with eight Devoid Fuzz anywhere. Selecting a hotbar stack and then a numbered cell deposits it, and selecting a cell without a hotbar selection withdraws it.
+- Show two rows of twelve slots at a time and use the scroll wheel to move through the Bloatbag. Count ten minutes of real time in the true overworld whenever the bag contains items. Emptying a bag restarts its lifetime.
+
 ## 0.7.4
 
 - Use 24 HP for Heists and auto-release prey if the route fails, the prey or Heist leaves the dimension, or the 25-second carry limit expires. A Crumb's gloop deals 3 damage and can deal 1 more every two seconds for six seconds. Contact attachment deals 1 damage every two seconds.

@@ -1,4 +1,9 @@
 {
+  "item-lootbag": "Lootbag",
+  "item-bloatbag": "Bloatbag",
+  "lootbag-deposit": "Click a numbered slot to deposit the selected hotbar stack.",
+  "lootbag-withdraw": "Click a numbered slot to withdraw, or select a hotbar stack to deposit.",
+  "lootbag-remaining": "Overworld time remaining: {0}",
   "entity-heist": "Heist",
   "entity-crumb": "Crumb",
   "entity-crumb-gloop": "Crumb Gloop",
