@@ -3,6 +3,35 @@ using Xunit;
 
 public class TransplanarTests
 {
+    [Fact]
+    public void TemporalGearsExtendRemainingEntryAndVisitTimeSeparately()
+    {
+        var link = new LinkState(Guid.NewGuid(), "test", "test", "#123456", 0, 60_000);
+        Assert.Equal(60_000L, link.VisitDeadline);
+        var first = Assert.IsType<LinkState>(link.AddTemporalGear(10_000, 40));
+        Assert.Equal(110_000L, first.ExpiresAtUnixMs);
+        Assert.Equal(115_000L, first.VisitDeadline);
+        var second = Assert.IsType<LinkState>(first.AddTemporalGear(20_000, 40));
+        Assert.Equal(200_000L, second.ExpiresAtUnixMs);
+        Assert.Equal(219_500L, second.VisitDeadline);
+        Assert.False(second.IsOpen(200_000));
+        Assert.Null(second.AddTemporalGear(200_000, 40));
+    }
+
+    [Fact]
+    public void FourthTemporalGearRequiresBaseTimerOverFortyMinutes()
+    {
+        var link = new LinkState(Guid.NewGuid(), "test", "test", "#123456", 0, 120_000);
+        Assert.Null(link.AddTemporalGear(0, null));
+        for (int i = 0; i < 3; i++) link = Assert.IsType<LinkState>(link.AddTemporalGear(0, 40));
+        Assert.Null(link.AddTemporalGear(0, 40));
+        var permanent = Assert.IsType<LinkState>(link.AddTemporalGear(0, 41));
+        Assert.Equal(4, permanent.TemporalGears);
+        Assert.Null(permanent.ExpiresAtUnixMs);
+        Assert.Equal(long.MaxValue, permanent.VisitDeadline);
+        Assert.Null(permanent.AddTemporalGear(0, 41));
+    }
+
     static TransplanarState Ready()
     {
         var s = new TransplanarState();

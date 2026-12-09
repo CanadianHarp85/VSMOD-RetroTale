@@ -115,7 +115,7 @@ public sealed class ResoluteGuardians : ModSystem
         return false;
     }
 
-    private void ProvokeWithGear(IServerPlayer player)
+    internal void ProvokeWithGear(IServerPlayer player)
     {
         var victim = player.Entity;
         int dimension = victim.Pos.Dimension;

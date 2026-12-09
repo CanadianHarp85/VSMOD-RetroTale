@@ -10,9 +10,30 @@ public sealed record DestinationDefinition(string Id, string Name, string Color,
     string? Lighting = null, string? FungalPalette = null, bool GiantMushrooms = true, bool GiantRockPillars = false);
 public sealed record FocusItem(string AssetCode, string Category);
 public sealed record LinkState(Guid Id, string DestinationId, string DimensionCode,
-    string Color, long OpenedAtUnixMs, long? ExpiresAtUnixMs, int Seed = 0)
+    string Color, long OpenedAtUnixMs, long? ExpiresAtUnixMs, int Seed = 0,
+    int TemporalGears = 0, long? DestinationExpiresAtUnixMs = null)
 {
     public bool IsOpen(long now) => ExpiresAtUnixMs is null || now < ExpiresAtUnixMs.Value;
+    public long VisitDeadline => DestinationExpiresAtUnixMs ?? ExpiresAtUnixMs ?? long.MaxValue;
+
+    public LinkState? AddTemporalGear(long now, int? baseMinutes)
+    {
+        if (baseMinutes is null || ExpiresAtUnixMs is not long expiry || expiry <= now)
+            return null;
+        if (TemporalGears >= 3)
+            return baseMinutes > 40 && TemporalGears == 3
+                ? this with { TemporalGears = 4, ExpiresAtUnixMs = null, DestinationExpiresAtUnixMs = null }
+                : null;
+
+        long activeTime = 2 * (expiry - now);
+        long destinationTime = 2 * (VisitDeadline - now);
+        return this with
+        {
+            TemporalGears = TemporalGears + 1,
+            ExpiresAtUnixMs = now + activeTime,
+            DestinationExpiresAtUnixMs = now + destinationTime + destinationTime / 20
+        };
+    }
 }
 
 // Server adapter must validate actual stacks, own mutations, and persist links and return records.

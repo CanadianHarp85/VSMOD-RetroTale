@@ -103,7 +103,8 @@ public sealed class DynamicPlatform : Block
         {
             var system = api.ModLoader.GetModSystem<RetroSystem>();
             if (player is Vintagestory.API.Server.IServerPlayer server &&
-                system.TryForce(server, Anchor(selection.Position), player.InventoryManager.ActiveHotbarSlot))
+                (system.TryForce(server, Anchor(selection.Position), player.InventoryManager.ActiveHotbarSlot) ||
+                 system.TryLinkGear(server, Anchor(selection.Position), player.InventoryManager.ActiveHotbarSlot)))
                 return true;
             if (selection.Position.dimension == 0) GetFocus(world.BlockAccessor, selection.Position)?.Interact(player);
         }

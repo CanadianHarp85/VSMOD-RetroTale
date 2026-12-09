@@ -1,6 +1,6 @@
 namespace RetroTale.Core;
 
-public enum ReturnReason { Pad, Expiry, Death, Instability, Sanzu, Avaloy }
+public enum ReturnReason { Pad, Expiry, Death, Instability, Sanzu, Avaloy, ForcedClose }
 
 public sealed record ReturnLanding(int X, int Y, int Z, int Dimension)
 {

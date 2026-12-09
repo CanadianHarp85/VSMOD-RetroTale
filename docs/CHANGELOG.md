@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.10.7
+
+- Right-click a linked DT with at least four Rusty Gears to shut both ends and send visitors back through the safe return path. Keep the entire stack.
+- Spend Temporal Gears one at a time to double remaining entry time and give the doubled destination timer an additional 5%. A fourth gear makes links permanent when the disc starts above 40 minutes.
+
 ## 0.10.6
 
 - Show the active destination in the Dynamic Transplanar hover title on all four quarters of the originating pad.

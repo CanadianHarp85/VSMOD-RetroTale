@@ -267,6 +267,14 @@ public sealed class FocusEntity : BlockEntity
         Refresh();
     }
 
+    internal void UpdateLink(LinkState link)
+    {
+        if (LinkId != link.Id) return;
+        state.Link = link;
+        Deadline = link.VisitDeadline;
+        MarkDirty();
+    }
+
     public override void GetBlockInfo(IPlayer forPlayer, StringBuilder text)
     {
         base.GetBlockInfo(forPlayer, text);
@@ -296,6 +304,16 @@ public sealed class FocusEntity : BlockEntity
             if (!state.HasSanzu && Api.World.GetItem(new AssetLocation(MateraInputs.Sanzu)) == null)
                 text.AppendLine("Bottled Sanzu Rift unavailable. Load Stand Resolute to obtain it.");
             text.AppendLine("Right-click for focus. Sneak + right-click for repairs or Matera.");
+        }
+        if (IsDynamic && state.Link is { } current && current.VisitDeadline > RetroSystem.Now)
+        {
+            if (current.TemporalGears > 0)
+                text.AppendLine(Vintagestory.API.Config.Lang.Get("retrotale:dt-link-gears", current.TemporalGears));
+            if (!current.IsOpen(RetroSystem.Now))
+            {
+                text.AppendLine(Vintagestory.API.Config.Lang.Get("retrotale:dt-link-return-only"));
+                return;
+            }
         }
         if (Matched || Deadline > RetroSystem.Now)
         {

@@ -422,7 +422,7 @@ public sealed class RetroSystem : ModSystem
         foreach (var instance in instances.Values.ToArray())
         {
             var link = instance.Link;
-            if (link.IsOpen(now) || visits.Values.Any(visit => visit.LinkId == link.Id)) continue;
+            if (link.VisitDeadline > now || visits.Values.Any(visit => visit.LinkId == link.Id)) continue;
             if (!instanceRegistry.TryPurge(instance)) continue;
             instances.Remove(link.Id);
             originLoadRequests.Remove(link.Id);
@@ -440,14 +440,14 @@ public sealed class RetroSystem : ModSystem
         {
             var endpoint = instanceRegistry.Endpoint(instance);
             var origin = instance.Origin;
-            if (endpoint == null || !instance.Link.IsOpen(now)) continue;
+            if (endpoint == null || instance.Link.VisitDeadline <= now) continue;
             if (CanSeeCloche(endpoint) && !EnsureOriginLoaded(instance, now)) continue;
             if (CanSeeCloche(origin) && !EnsureEndpointLoaded(instance, endpoint, now)) continue;
             bool clear = new[] { origin, endpoint }.All(pos =>
                 DynamicPlatform.IsComplete(accessor, pos) && DynamicPlatform.HasClearance(accessor, pos));
             if (clear)
             {
-                DrawCloche(origin, instance.Link.Color, true);
+                if (instance.Link.IsOpen(now)) DrawCloche(origin, instance.Link.Color, true);
                 DrawCloche(endpoint, instance.Link.Color, true);
             }
         }
@@ -729,11 +729,11 @@ public sealed class RetroSystem : ModSystem
                         continue;
                     }
                     if (!EnsureOriginLoaded(linked, now)) { tracker.Reset(); continue; }
-                    if (!linked.Link.IsOpen(now) || !tracker.Update(linked.Link.Id, linked.Link.DimensionCode, true, elapsed))
+                    if (linked.Link.VisitDeadline <= now || !tracker.Update(linked.Link.Id, linked.Link.DimensionCode, true, elapsed))
                         continue;
                     if (!CheckClearance(player, linked.Origin, linked.Link.Color, endpoint)) continue;
                     visit ??= new ReturnVisit(linked.X, linked.Y, linked.Z, linked.OriginDimension,
-                        linked.Link.ExpiresAtUnixMs ?? long.MaxValue, LinkId: linked.Link.Id);
+                        linked.Link.VisitDeadline, LinkId: linked.Link.Id);
                     BeginReturn(player, visit, ReturnReason.Pad);
                     continue;
                 }
@@ -822,6 +822,7 @@ public sealed class RetroSystem : ModSystem
         }
         else if (focus.LinkId is Guid existing)
             instance = instances.GetValueOrDefault(existing);
+        if (!opening && instance != null && !instance.Link.IsOpen(now)) return;
         if (instance != null && focus.IsDynamic &&
             (gear == null ? !CheckClearance(player, focus.Pos, instance.Link.Color, instanceRegistry.Endpoint(instance)) :
                 !ClearInterference(player, gear, focus.Pos, instanceRegistry.Endpoint(instance))))
@@ -835,7 +836,8 @@ public sealed class RetroSystem : ModSystem
 
         var uid = player.PlayerUID;
         var original = focus.Pos;
-        var visit = new ReturnVisit(original.X, original.Y, original.Z, original.dimension, deadline);
+        var visit = new ReturnVisit(original.X, original.Y, original.Z, original.dimension,
+            instance?.Link.VisitDeadline ?? deadline);
         Trace(player, $"original DT [{At(original.dimension, original.X, original.Y, original.Z)}] sampled feet [{At(pos.dimension, pos.X, pos.Y, pos.Z)}]", visit);
         var consumed = opening ? focus.Open(instance!.Link) : null;
         var previous = visits.GetValueOrDefault(uid);
@@ -909,9 +911,77 @@ public sealed class RetroSystem : ModSystem
         return true;
     }
 
+    internal bool TryLinkGear(IServerPlayer player, BlockPos anchor, ItemSlot slot)
+    {
+        string? gear = slot.Itemstack?.Collectible.Code.ToString();
+        if (gear is not ("game:gear-rusty" or "game:gear-temporal")) return false;
+        long now = Now;
+        var instance = InstanceFor(anchor.dimension);
+        if (instance != null && instanceRegistry.Endpoint(instance)?.Equals(anchor) != true) return false;
+        if (instance == null && api.World.BlockAccessor.GetBlockEntity(anchor) is FocusEntity local &&
+            local.LinkId is Guid id)
+            instance = instances.GetValueOrDefault(id);
+        if (instance == null || instance.Link.VisitDeadline <= now) return false;
+
+        var link = instance.Link;
+        LinkState updated;
+        bool closing = gear == "game:gear-rusty";
+        if (closing)
+        {
+            if (slot.StackSize < 4)
+            {
+                Tell(player, Lang.Get("retrotale:notice-rusty-gear-stack"));
+                return true;
+            }
+            updated = link with { ExpiresAtUnixMs = now, DestinationExpiresAtUnixMs = now };
+        }
+        else
+        {
+            if (!link.IsOpen(now)) return false;
+            var upgrade = link.AddTemporalGear(now, Destinations.Get(link.DestinationId)?.VisitMinutes);
+            if (upgrade == null)
+            {
+                Tell(player, Lang.Get("retrotale:notice-link-gear-refused"));
+                return true;
+            }
+            updated = upgrade;
+        }
+
+        if (!EnsureOriginLoaded(instance, now))
+        {
+            Tell(player, Lang.Get("retrotale:notice-link-origin-loading"));
+            return true;
+        }
+        instances[link.Id] = instance with { Link = updated };
+        if (api.World.BlockAccessor.GetBlockEntity(instance.Origin) is FocusEntity focus)
+            focus.UpdateLink(updated);
+        foreach (var (uid, visit) in visits.ToArray())
+        {
+            if (visit.LinkId != link.Id || visit.Due(now) != null) continue;
+            visits[uid] = closing
+                ? visit.Begin(ReturnReason.ForcedClose)
+                : visit with { Deadline = updated.VisitDeadline, Warnings = 0 };
+            lastClock.Remove(uid);
+        }
+        SaveVisits();
+        if (!closing)
+        {
+            slot.TakeOut(1);
+            slot.MarkDirty();
+        }
+        Tell(player, Lang.Get(closing ? "retrotale:notice-link-closed" :
+            updated.ExpiresAtUnixMs == null ? "retrotale:notice-link-gear-permanent" : "retrotale:notice-link-gear-extended"));
+        return true;
+    }
+
     internal bool TryForce(IServerPlayer player, BlockPos anchor, ItemSlot slot)
     {
         if (slot.Empty || slot.Itemstack.Collectible.Code.ToString() != "game:gear-temporal") return false;
+        if (RestrictsTemporalGears(anchor.dimension))
+        {
+            api.ModLoader.GetModSystem<ResoluteGuardians>().ProvokeWithGear(player);
+            return true;
+        }
         var instance = InstanceFor(anchor.dimension);
         if (instance != null && instanceRegistry.Endpoint(instance)?.Equals(anchor) != true) return false;
         var origin = instance?.Origin ?? anchor;
@@ -1003,7 +1073,7 @@ public sealed class RetroSystem : ModSystem
         var visit = visits.GetValueOrDefault(player.PlayerUID);
         if (visit == null && link != null)
             visit = new ReturnVisit(link.X, link.Y, link.Z, link.OriginDimension,
-                link.Link.ExpiresAtUnixMs ?? long.MaxValue, LinkId: link.Link.Id);
+                link.Link.VisitDeadline, LinkId: link.Link.Id);
         if (visit == null) return false;
         if (visit.PendingReason != null || visit.InstabilityAt != null || visit.Due(Now) != null) return false;
         BeginReturn(player, visit, reason);

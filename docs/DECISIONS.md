@@ -1,5 +1,10 @@
 # RetroTale development decisions
 
+## 0.10.7
+
+- Apply the 5% bonus to remaining destination visit time after doubling, compounding on each accepted gear. Entry closes at the earlier cutoff and the destination pad remains available for return until the visit timer ends.
+- Right-click either paired pad with a stack of four or more Rusty Gears to force closure without spending gears or charging expiry wear for that closure. Respect existing Temporal Gear interference and destination restrictions. Spend a Temporal Gear only for a successful upgrade. Refuse a fourth gear on a disc whose original timer is 40 minutes or less.
+
 ## 0.10.3
 
 - Placing a Stability Spikes spike, beacon, or lantern rolls a 5% Sanzu chance. A successful roll needs a clear site and no Sanzu within 12 blocks of the device. The lightning is audiovisual.
