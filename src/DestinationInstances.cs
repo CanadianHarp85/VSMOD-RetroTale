@@ -45,6 +45,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             _ when OverworldPocket.Supports(definition.Id) => new OverworldPocket(link.Seed, definition.Id),
             "fungal" => new Mycodom(link.Seed, definition),
             "void" => new VoidPocket(link.Seed, definition),
+            "dungeon" => new DungeonPocket(link.Seed, definition),
             _ when definition.Id == Directive.TownshipId => new Township(link.Seed),
             _ => throw new InvalidOperationException($"No generator for {definition.Id}.")
         };
@@ -82,6 +83,8 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             pocket.SpawnEncounters(endpoint.dimension);
         if (Strategy(instance.Link.Id) is VoidPocket voidPocket)
             voidEncounters.StockHovels(voidPocket, endpoint.dimension);
+        if (Strategy(instance.Link.Id) is DungeonPocket dungeon)
+            dungeon.SpawnEncounters(endpoint.dimension);
         if (Strategy(instance.Link.Id) is Mycodom cavern)
         {
             cavern.TrackGeneratedLights(api.World.BlockAccessor);

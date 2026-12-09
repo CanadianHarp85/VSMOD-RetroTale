@@ -1,5 +1,10 @@
 # RetroTale development decisions
 
+## 0.8.0
+
+- Craft an Iron Gear by surrounding a rusty gear with four iron plates. Use a seeded room-and-passage maze for Labyrinth and Depths. Trap clusters on the edges of Depths corridors keep an untrapped route through each passage.
+- Give Jonas' Workshop a fixed cruciform chamber plan and vary chest loot per link. Use the installed Eidolon encounter entity for its four boss rooms.
+
 ## 0.7.7
 
 - Build Bulk as an original RetroTale rust creature with Drifter proportions enlarged at the shoulders, forearms, and jaw. Use 120 HP and a four-block slam radius as initial balance values.

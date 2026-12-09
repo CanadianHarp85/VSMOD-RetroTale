@@ -77,6 +77,7 @@ public sealed class RetroSystem : ModSystem
         // The Normal phase (StartClientSide) follows texture atlas startup.
         if (core.Side == EnumAppSide.Client) ConfigureClientAtlas();
         core.RegisterBlockClass("RetroTalePlatform", typeof(Platform));
+        core.RegisterBlockClass("RetroTaleCrumblyFloor", typeof(CrumblyFloor));
         core.RegisterBlockClass("RetroTaleDynamicPlatform", typeof(DynamicPlatform));
         core.RegisterItemClass("RetroTaleDirective", typeof(Directive));
         core.RegisterBlockEntityClass("RetroTaleFocus", typeof(FocusEntity));
@@ -158,6 +159,7 @@ public sealed class RetroSystem : ModSystem
                     case OverworldPocket pocket: pocket.Furnish(column); break;
                     case DesertedValley valley: valley.Furnish(column); break;
                     case VoidPocket pocket: pocket.Furnish(column); break;
+                    case DungeonPocket dungeon: dungeon.Furnish(column); break;
                 }
             }
         };

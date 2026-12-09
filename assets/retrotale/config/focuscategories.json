@@ -13,7 +13,7 @@
   "stone-brick": [{ "code": "game:stonebricks-*", "class": "block" }],
   "iron-gear": [{ "code": "retrotale:irongear", "class": "item" }],
   "rusty-gear": [{ "code": "game:gear-rusty", "class": "item" }],
-  "cracked-stone-brick": [{ "code": "game:crackedstonebricks-*", "class": "block" }, { "code": "game:crackedstonebricks", "class": "block" }],
+  "cracked-stone-brick": [{ "code": "game:crackedstonebricks-*", "class": "block" }],
   "metal-scrap": [{ "code": "game:metal-scraps", "class": "block" }],
   "temporal-gear": [{ "code": "game:gear-temporal", "class": "item" }],
   "clear-quartz": [{ "code": "game:clearquartz", "class": "item" }],

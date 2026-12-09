@@ -1,0 +1,8 @@
+{
+  "code": "irongear",
+  "shape": { "base": "game:item/gear-rusty" },
+  "textures": { "rusty-iron": { "base": "game:block/metal/plate/iron" } },
+  "guiTransform": { "rotation": { "x": 124, "y": 0, "z": 0 }, "scale": 1.8 },
+  "maxstacksize": 64,
+  "creativeinventory": { "almostmods": ["*"] }
+}

@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.8.0
+
+- Open Buried Labyrinth with a seeded maze and a Bulk, Shattered Depths with collapsing floor traps, and Jonas' Workshop with fixed chambers and four Eidolons.
+- Add an Iron Gear recipe for the Labyrinth focus. All three dungeons have paired DTs and use their configured visit limits.
+
 ## 0.7.7
 
 - Add Bulk, an oversized rust creature with heavy claws, a stone throw, and a jump slam. It is available as a creative spawner ahead of dungeon integration.

@@ -60,7 +60,7 @@
   },
   {
     "id": "buried-labyrinth",
-    "implemented": false,
+    "implemented": true,
     "name": "Buried Labyrinth",
     "color": "#9b8870",
     "visitMinutes": 220,
@@ -75,7 +75,7 @@
   },
   {
     "id": "shattered-depths",
-    "implemented": false,
+    "implemented": true,
     "name": "Shattered Depths",
     "color": "#8b9099",
     "visitMinutes": 115,
@@ -165,7 +165,7 @@
   },
   {
     "id": "jonas-workshop",
-    "implemented": false,
+    "implemented": true,
     "name": "Jonas' Workshop",
     "color": "#40b8a7",
     "visitMinutes": 20,

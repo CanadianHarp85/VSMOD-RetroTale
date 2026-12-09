@@ -1,0 +1,11 @@
+{
+  "code": "crumbledungeonfloor",
+  "class": "RetroTaleCrumblyFloor",
+  "shape": { "base": "game:block/basic/cube" },
+  "drawtype": "Cube",
+  "blockmaterial": "Stone",
+  "textures": { "all": { "base": "game:block/stone/crackedbrick/slate1" } },
+  "creativeinventory": { "almostmods": ["*"] },
+  "drops": [],
+  "resistance": 2.5
+}

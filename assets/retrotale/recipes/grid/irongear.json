@@ -1,0 +1,10 @@
+{
+  "ingredientPattern": "_I_,IGI,_I_",
+  "width": 3,
+  "height": 3,
+  "ingredients": {
+    "I": { "type": "item", "code": "game:metalplate-iron" },
+    "G": { "type": "item", "code": "game:gear-rusty" }
+  },
+  "output": { "type": "item", "code": "retrotale:irongear" }
+}
