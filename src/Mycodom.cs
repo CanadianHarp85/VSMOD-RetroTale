@@ -11,11 +11,20 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
     private readonly MycodomLayout layout = new(seed);
     private readonly ConcurrentQueue<BlockPos> generatedLights = new();
     private readonly List<BlockPos> dimLights = [];
-    private int stone, earth, water, stem, blue, teal, yellow, lamp;
+    private readonly (int X, int Z, int Radius)[] violetPonds =
+        [Pond(16, 5, 40, seed), Pond(-12, 16, 41, seed), Pond(-13, -13, 42, seed), Pond(11, -18, 43, seed)];
+    private int stone, earth, water, stem, blue, teal, yellow, lamp, roof, twigPlant;
     private int[] caps = [], small = [], deck = [];
     private static readonly string[] Species = ["flyagaric", "blacktrumpet", "devilbolete", "chanterelle"];
     internal bool EmitsLight => lamp != 0;
-    internal bool HasDimLighting => definition.Lighting == "provisional-dim";
+    internal bool HasDimLighting => definition.Lighting is "provisional-dim" or "violet-dim";
+    private bool VioletSky => definition.Lighting == "violet-dim";
+
+    private static (int X, int Z, int Radius) Pond(int x, int z, int salt, int seed)
+    {
+        var random = new Random(unchecked(seed * 397 ^ salt));
+        return (x + random.Next(-2, 3), z + random.Next(-2, 3), random.Next(2, 4));
+    }
 
     public void OnInitialize(IWorldgenInitContext context)
     {
@@ -29,8 +38,10 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
             _ => throw new InvalidOperationException($"Unknown Mycodom palette {definition.FungalPalette}.")
         };
         stone = Block(palette == "blue" ? "game:rock-basalt" : $"retrotale:mycodom-surface-{palette}stone");
+        roof = VioletSky ? Block("retrotale:mycodom-skyceiling") : stone;
         earth = Block($"retrotale:mycodom-surface-{palette}ground");
-        water = Block("game:water-still-7");
+        water = Block(VioletSky ? "retrotale:mycodom-poison" : "game:water-still-7");
+        if (VioletSky) twigPlant = Block("retrotale:violet-twigfan");
         if (definition.GiantMushrooms)
         {
             stem = Block($"retrotale:mycodom-surface-{palette}stem");
@@ -44,6 +55,7 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
             "none" => 0,
             "bioluminescent" => Block("retrotale:mycodom-light-glow"),
             "provisional-dim" => Block("retrotale:mycodom-light-dim"),
+            "violet-dim" => Block("retrotale:mycodom-light-violet"),
             _ => throw new InvalidOperationException($"Unknown Mycodom lighting {definition.Lighting}.")
         };
         small = Species.Select(species => Block($"game:mushroom-{species}-normal")).ToArray();
@@ -61,7 +73,10 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
             GenerateCell(x - Township.X, z - Township.Z, (height, id) =>
             {
                 pos.Y = Township.Floor + height;
-                context.BlockAccessor.SetBlock(id, pos);
+                if (VioletSky && id == water)
+                    context.BlockAccessor.SetBlock(id, pos, BlockLayersAccess.Fluid);
+                else
+                    context.BlockAccessor.SetBlock(id, pos);
                 if (id == lamp && lamp != 0) generatedLights.Enqueue(pos.Copy());
             });
         }
@@ -86,7 +101,7 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
         var columns = new HashSet<(int X, int Z)>();
         foreach (var source in dimLights)
             if (accessor.GetBlock(source).Id == lamp && accessor.GetLightLevel(source, EnumLightLevelType.OnlyBlockLight) == 0)
-                queue.Enqueue((source, 10));
+                queue.Enqueue((source, accessor.GetBlock(source).LightHsv[2]));
         dimLights.Clear();
         while (queue.TryDequeue(out var light))
         {
@@ -115,17 +130,21 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
     {
         int floor = layout.Ground(x, z), ceiling = layout.Ceiling(x, z);
         bool wall = layout.Wall(x, z);
+        bool pond = VioletSky && NearVioletPond(x, z, 0);
+        if (VioletSky)
+            floor = pond ? -2 : Math.Max(floor, 0);
         uint texture = layout.Hash(x, z, 20);
         for (int y = -6; y <= (wall ? ceiling + 3 : floor); y++)
             set(y, wall && definition.GiantRockPillars && y > 0 && (texture + y) % 7 == 0
                 ? ((texture & 1) == 0 ? teal : yellow) : stone);
         if (wall) return;
-        for (int y = ceiling; y <= ceiling + 3; y++) set(y, stone);
+        for (int y = ceiling; y <= ceiling + 3; y++) set(y, roof);
         if (x is 0 or 1 && z is 0 or 1) { set(1, deck[x + z * 2]); return; }
-        bool pooled = layout.Pool(x, z);
+        bool pooled = VioletSky ? pond : layout.Pool(x, z);
         set(floor, definition.GiantRockPillars && texture % 9 == 0 ? teal : earth);
         if (pooled)
             for (int y = floor + 1; y <= 0; y++) set(y, water);
+        if (pond) return;
         if (layout.Arrival(x, z) && (Math.Abs(x), Math.Abs(z)) != (4, 4)) return;
 
         bool occupied = false;
@@ -166,8 +185,20 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
             }
         }
         if (pooled || occupied) return;
-        if (lamp != 0 && (layout.Arrival(x, z) || texture % (definition.GiantRockPillars ? 120 : 31) == 0))
+        if (VioletSky && NearVioletPond(x, z, 2) && texture % 3 == 0)
+            set(floor + 1, twigPlant);
+        else if (lamp != 0 && (layout.Arrival(x, z) || texture % (definition.GiantRockPillars ? 120 : 31) == 0))
             set(floor + 1, lamp);
         else if (texture % 17 == 0) set(floor + 1, small[texture % (uint)small.Length]);
+    }
+
+    private bool NearVioletPond(int x, int z, int margin)
+    {
+        foreach (var (cx, cz, radius) in violetPonds)
+        {
+            int dx = cx - x, dz = cz - z, reach = radius + margin;
+            if (dx * dx + dz * dz <= reach * reach) return true;
+        }
+        return false;
     }
 }

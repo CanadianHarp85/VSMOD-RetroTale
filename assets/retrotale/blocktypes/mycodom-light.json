@@ -5,7 +5,8 @@
       "code": "strength",
       "states": [
         "glow",
-        "dim"
+        "dim",
+        "violet"
       ]
     }
   ],
@@ -43,11 +44,21 @@
       24,
       5,
       10
+    ],
+    "*-violet": [
+      28,
+      6,
+      8
     ]
   },
-  "textures": {
+  "texturesByType": {
+    "*-violet": {
+      "all": { "base": "block/mycodom/violetcap0" }
+    },
+    "*": {
     "all": {
       "base": "block/mycodom/{strength}"
+    }
     }
   }
 }

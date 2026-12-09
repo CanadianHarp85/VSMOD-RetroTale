@@ -1,5 +1,11 @@
 # RetroTale changelog
 
+## 0.6.1
+
+- Active clochefields glow in the dark and cast a tinted light onto nearby blocks.
+- New Violet Mycodoms have a purple sky, dim violet fungi, four small poison ponds, and Violet Twigfans that drop sticks.
+- Verified Violet's pond generation, Twigfan stick drop, and fungal block light on an isolated Vintage Story 1.22.7 server. Sky and cloche rendering still need an in-client check.
+
 ## 0.6.0
 
 - Added seeded Deserted Valley, Silent Archive, Brigand Spire, Chieftain's Hold, and Arctic King's Valley destinations. Each has its own visit timer and loot.

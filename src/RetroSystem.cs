@@ -22,6 +22,8 @@ public sealed class RetroSystem : ModSystem
     private IServerNetworkChannel clockChannel = null!;
     private CountdownHud? hud;
     private ClientAtlasWorkaround? atlasWorkaround;
+    private VioletSkyRenderer? violetSky;
+    private ClocheLights? clocheLights;
     private readonly Dictionary<string, (long Sync, long Trace)> lastClock = new();
     private readonly Dictionary<string, object> loadingReturn = new();
     private readonly Dictionary<string, long> retryReturnAt = new();
@@ -91,7 +93,11 @@ public sealed class RetroSystem : ModSystem
 
     public override void StartClientSide(ICoreClientAPI capi)
     {
-        var channel = capi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>();
+        violetSky = new VioletSkyRenderer(capi, Mod.Logger);
+        clocheLights = new ClocheLights(capi);
+        var channel = capi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>()
+            .RegisterMessageType<ClocheLightPacket>();
+        channel.SetMessageHandler<ClocheLightPacket>(clocheLights.Refresh);
         channel.SetMessageHandler<CountdownPacket>(packet =>
         {
             if (hud == null && packet.DeadlineUnixMs == 0) return;
@@ -123,7 +129,8 @@ public sealed class RetroSystem : ModSystem
     public override void StartServerSide(ICoreServerAPI sapi)
     {
         api = sapi;
-        clockChannel = sapi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>();
+        clockChannel = sapi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>()
+            .RegisterMessageType<ClocheLightPacket>();
         manifold = sapi.GetManifoldServer(this) ?? throw new InvalidOperationException("RetroTale requires Manifold 0.6.1.");
         instanceRegistry = new DestinationInstances(sapi, manifold, Destinations);
         var worldgen = new Township();
@@ -159,6 +166,7 @@ public sealed class RetroSystem : ModSystem
         };
         api.Event.PlayerNowPlaying += player =>
         {
+            UpdateVioletSky(player, player.Entity.Pos.Dimension);
             string uid = player.PlayerUID;
             lastClock.Remove(uid);
             Trace(player, "now-playing", visits.GetValueOrDefault(uid));
@@ -220,6 +228,8 @@ public sealed class RetroSystem : ModSystem
     {
         if (manifold != null) manifold.Transitions.PlayerEntered -= OnEnteredDimension;
         death?.Dispose();
+        violetSky?.Dispose();
+        clocheLights?.Dispose();
         arcticKingHarvest?.Dispose();
         brigandTraders?.Dispose();
         atlasWorkaround?.Dispose();
@@ -240,6 +250,7 @@ public sealed class RetroSystem : ModSystem
     {
         var player = e.Player;
         string uid = player.PlayerUID;
+        UpdateVioletSky(player, e.TargetDimension.InternalId);
         StandUp(player);
         if (IsDestination(e.TargetDimension.InternalId))
         {
@@ -263,6 +274,10 @@ public sealed class RetroSystem : ModSystem
         SaveVisits();
         Trace(player, $"Manifold departure event respawn={e.IsRespawn} target={e.TargetDimension.InternalId}/{e.TargetPosition.X}/{e.TargetPosition.Y}/{e.TargetPosition.Z}; awaiting actual arrival", visits[uid]);
     }
+    private void UpdateVioletSky(IServerPlayer player, int dimension) =>
+        player.Entity.WatchedAttributes.SetInt(VioletSkyRenderer.DimensionKey,
+            DestinationFor(dimension)?.Lighting == "violet-dim" ? dimension : -1);
+
     private void SetClock(IServerPlayer player, long deadline) =>
         clockChannel.SendPacket(new CountdownPacket { DeadlineUnixMs = deadline == long.MaxValue ? 0 : deadline, ServerUnixMs = Now }, player);
 
@@ -366,13 +381,13 @@ public sealed class RetroSystem : ModSystem
                 DynamicPlatform.IsComplete(accessor, pos) && DynamicPlatform.HasClearance(accessor, pos));
             if (clear)
             {
-                DrawCloche(origin, instance.Link.Color);
-                DrawCloche(endpoint, instance.Link.Color);
+                DrawCloche(origin, instance.Link.Color, true);
+                DrawCloche(endpoint, instance.Link.Color, true);
             }
         }
         if ((now / 140 & 1) == 0)
             foreach (var (pos, flash) in interference)
-                DrawCloche(pos, flash.Tint);
+                DrawCloche(pos, flash.Tint, false);
     }
 
     private bool EnsureOriginLoaded(DestinationInstance instance, long now)
@@ -413,12 +428,28 @@ public sealed class RetroSystem : ModSystem
         api.World.AllOnlinePlayers.Any(player => player.Entity.Pos.Dimension == anchor.dimension &&
             Math.Abs(player.Entity.Pos.X - anchor.X) < 40 && Math.Abs(player.Entity.Pos.Z - anchor.Z) < 40);
 
-    private void DrawCloche(BlockPos anchor, string tint)
+    private void DrawCloche(BlockPos anchor, string tint, bool active)
     {
         if (!CanSeeCloche(anchor)) return;
         if (!int.TryParse(tint.TrimStart('#'), System.Globalization.NumberStyles.HexNumber, null, out int rgb))
             rgb = 0xfff5a4;
-        int color = ColorUtil.ToRgba(190, rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255);
+        int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
+        int color = ColorUtil.ToRgba(205, r, g, b);
+        // Lift dark destination colors for the light bloom without changing their hue.
+        int emission = active ? ColorUtil.ToRgba(255, (r * 3 + 255) / 4, (g * 3 + 255) / 4, (b * 3 + 255) / 4) : 0;
+        if (active)
+        {
+            var nearby = api.World.AllOnlinePlayers.OfType<IServerPlayer>()
+                .Where(player => player.Entity.Pos.Dimension == anchor.dimension &&
+                    Math.Abs(player.Entity.Pos.X - anchor.X) < 20 && Math.Abs(player.Entity.Pos.Z - anchor.Z) < 20)
+                .ToArray();
+            if (nearby.Length > 0)
+                clockChannel.SendPacket(new ClocheLightPacket
+                {
+                    X = anchor.X, Y = anchor.Y, Z = anchor.Z, Dimension = anchor.dimension, Tint = rgb
+                }, nearby);
+        }
+        var velocity = new Vec3f();
         for (int i = 0; i < 100; i++)
         {
             double y = api.World.Rand.NextDouble() * 4;
@@ -427,7 +458,11 @@ public sealed class RetroSystem : ModSystem
             double radius = .94 * Math.Sqrt(1 - dome * dome);
             var point = new Vec3d(anchor.X + 1 + Math.Cos(angle) * radius,
                 anchor.InternalY + DynamicPlatform.SurfaceHeight + y, anchor.Z + 1 + Math.Sin(angle) * radius);
-            api.World.SpawnParticles(1, color, point, point, new Vec3f(), new Vec3f(), .4f, 0, .11f);
+            api.World.SpawnParticles(new SimpleParticleProperties(1, 0, color, point, point,
+                velocity, velocity, .4f, 0, .1f, .14f, EnumParticleModel.Quad)
+            {
+                LightEmission = emission
+            });
         }
     }
 

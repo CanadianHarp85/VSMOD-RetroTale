@@ -1,0 +1,10 @@
+{
+  "code": "mycodom-skyceiling",
+  "blockmaterial": "Stone",
+  "drawtype": "Empty",
+  "lightAbsorption": 32,
+  "sideopaque": { "all": false },
+  "sidesolid": { "all": true },
+  "resistance": 1000,
+  "drops": []
+}

@@ -1,0 +1,25 @@
+{
+  "code": "mycodom-poison",
+  "drawtype": "Liquid",
+  "renderpass": "Liquid",
+  "matterstate": "Liquid",
+  "blockmaterial": "Water",
+  "faceCullMode": "Liquid",
+  "liquidCode": "retrotale-poison",
+  "liquidLevel": 7,
+  "snowCoverage": false,
+  "materialdensity": 1000,
+  "replaceable": 9500,
+  "lightAbsorption": 1,
+  "drops": [],
+  "shape": { "base": "game:block/basic/cube" },
+  "textures": {
+    "all": { "base": "block/mycodom/poison" },
+    "specialSecondTexture": { "base": "game:block/liquid/water2" }
+  },
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "collisionbox": null,
+  "selectionbox": null,
+  "sounds": { "inside": "game:walk/water" }
+}

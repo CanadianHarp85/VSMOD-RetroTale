@@ -1,5 +1,10 @@
 # RetroTale development decisions
 
+## 0.6.1
+
+- Keep Violet dark under the purple sky by using an invisible ceiling that blocks sunlight. Apply the ceilings, ponds, and plant placements to newly dialed Violet pockets so generated chunks and player edits are preserved.
+- Apply one poison damage per second of contact in Violet ponds. Violet Twigfans use the vanilla dense purple fan coral model and drop one to three sticks when broken.
+
 ## 0.6.0
 
 - Keep Deserted Valley ruin sites on three separate, slightly jittered plots. Select from compatible surface house schematics by seed. Use sandstone dry-stone for chiseled blocks and omit schematic markers and block entities until full schematic placement is available.

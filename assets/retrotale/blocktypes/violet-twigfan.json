@@ -1,0 +1,17 @@
+{
+  "code": "violet-twigfan",
+  "creativeinventory": { "almostmods": ["*"] },
+  "blockmaterial": "Plant",
+  "shape": { "base": "game:block/aquatic/coral/shrub*" },
+  "lod0shape": { "base": "game:block/aquatic/coral/shrub-lod0" },
+  "textures": { "fan1": { "base": "game:block/creature/aquatic/coral/fan/purple3" } },
+  "renderpass": "OpaqueNoCull",
+  "randomizeRotations": true,
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "lightAbsorption": 0,
+  "collisionBoxes": [],
+  "selectionbox": { "x1": 0.125, "y1": 0, "z1": 0.125, "x2": 0.875, "y2": 0.75, "z2": 0.875 },
+  "sounds": { "place": "game:block/plant", "break": "game:block/plant", "hit": "game:block/plant" },
+  "drops": [{ "type": "item", "code": "game:stick", "quantity": { "avg": 2, "var": 1 } }]
+}

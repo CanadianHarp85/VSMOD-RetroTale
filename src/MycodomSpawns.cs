@@ -8,6 +8,7 @@ namespace RetroTale;
 
 internal sealed class MycodomSpawns(ICoreServerAPI api)
 {
+    private static readonly AssetLocation Poison = new("retrotale:mycodom-poison");
     private SpawnRules rules = null!;
     private SpawnEntry[] entries = [];
 
@@ -27,6 +28,25 @@ internal sealed class MycodomSpawns(ICoreServerAPI api)
         api.Event.RegisterGameTickListener(_ => Tick(dimension => destinationFor(dimension)?.Kind == "fungal"),
             rules.IntervalMilliseconds);
         api.Event.RegisterGameTickListener(_ => ScatterSpores(destinationFor), 1100);
+        api.Event.RegisterGameTickListener(_ => PoisonImmersedEntities(destinationFor), 1000);
+    }
+
+    private void PoisonImmersedEntities(System.Func<int, DestinationDefinition?> destinationFor)
+    {
+        var world = api.World;
+        foreach (var entity in world.LoadedEntities.Values)
+        {
+            if (entity is not EntityAgent { Alive: true, Teleporting: false } ||
+                destinationFor(entity.Pos.Dimension)?.Lighting != "violet-dim") continue;
+            var pos = entity.Pos.AsBlockPos;
+            if (world.BlockAccessor.GetBlock(pos, BlockLayersAccess.Fluid).Code != Poison) continue;
+            entity.ReceiveDamage(new DamageSource
+            {
+                Source = EnumDamageSource.Block,
+                Type = EnumDamageType.Poison,
+                SourcePos = pos.ToVec3d()
+            }, 1);
+        }
     }
 
     private void ScatterSpores(System.Func<int, DestinationDefinition?> destinationFor)
@@ -35,7 +55,7 @@ internal sealed class MycodomSpawns(ICoreServerAPI api)
         foreach (var player in world.AllOnlinePlayers)
         {
             if (player.Entity is not { Alive: true } entity ||
-                destinationFor(entity.Pos.Dimension) is not { Kind: "fungal", Lighting: "none" or "bioluminescent" } home)
+                destinationFor(entity.Pos.Dimension) is not { Kind: "fungal", Lighting: "none" or "violet-dim" or "bioluminescent" } home)
                 continue;
             bool luminous = home.Lighting == "bioluminescent";
             var pos = entity.Pos;
@@ -45,7 +65,8 @@ internal sealed class MycodomSpawns(ICoreServerAPI api)
                 new Vec3f(-.05f, .03f, -.05f), new Vec3f(.05f, .14f, .05f), 2.4f, 0, .028f, .07f,
                 EnumParticleModel.Quad)
             {
-                LightEmission = luminous ? ColorUtil.ToRgba(255, 95, 241, 183) : 0
+                LightEmission = luminous ? ColorUtil.ToRgba(255, 95, 241, 183) :
+                    home.Lighting == "violet-dim" ? ColorUtil.ToRgba(85, 139, 79, 194) : 0
             };
             world.SpawnParticles(spores);
         }

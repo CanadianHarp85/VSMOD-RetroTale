@@ -189,7 +189,7 @@
     "kind": "fungal",
     "bulk": false,
     "minimumEidolons": 0,
-    "lighting": "none",
+    "lighting": "violet-dim",
     "fungalPalette": "violet"
   },
   {
