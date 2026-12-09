@@ -37,7 +37,12 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
             "blue-bluegreen-yellow" => "blue",
             _ => throw new InvalidOperationException($"Unknown Mycodom palette {definition.FungalPalette}.")
         };
-        stone = Block(palette == "blue" ? "game:rock-basalt" : $"retrotale:mycodom-surface-{palette}stone");
+        stone = Block(palette switch
+        {
+            "violet" => "game:rock-shale",
+            "green" => "game:rock-peridotite",
+            _ => "game:rock-andesite"
+        });
         roof = VioletSky ? Block("retrotale:mycodom-skyceiling") : stone;
         earth = Block($"retrotale:mycodom-surface-{palette}ground");
         water = Block(VioletSky ? "retrotale:mycodom-poison" : "game:water-still-7");

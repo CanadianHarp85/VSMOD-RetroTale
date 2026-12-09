@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.6.4
+
+- Newly generated Mycodom terrain uses shale in Violet, andesite in Cerulean, and peridotite in Veridescent.
+
 ## 0.6.3
 
 - Use the exact fan coral model without its separate detail mesh for Twigfans, and give them the same hand-breaking resistance as tall grass.
