@@ -1,0 +1,74 @@
+[
+  {
+    "file": "game:config/traderaccessories-male.json",
+    "path": "/variants/retrotale-bearwrap-brown",
+    "value": {
+      "weight": 1,
+      "base": "game:entity/humanoid/traderaccessories/shoulder/furwrap",
+      "overrideTextures": {
+        "black": "game:entity/humanoid/serapharmor/hide/bear/bear-brown"
+      }
+    },
+    "op": "add"
+  },
+  {
+    "file": "game:config/traderaccessories-male.json",
+    "path": "/variants/retrotale-bearwrap-polar",
+    "value": {
+      "weight": 1,
+      "base": "game:entity/humanoid/traderaccessories/shoulder/furwrap",
+      "overrideTextures": {
+        "black": "game:entity/humanoid/serapharmor/hide/bear/bear-polar"
+      }
+    },
+    "op": "add"
+  },
+  {
+    "file": "game:config/traderaccessories-male.json",
+    "path": "/variants/retrotale-bearwrap-black",
+    "value": {
+      "weight": 1,
+      "base": "game:entity/humanoid/traderaccessories/shoulder/furwrap",
+      "overrideTextures": {
+        "black": "game:entity/humanoid/serapharmor/hide/bear/bear-black"
+      }
+    },
+    "op": "add"
+  },
+  {
+    "file": "game:config/traderaccessories-female.json",
+    "path": "/variants/retrotale-bearwrap-brown",
+    "value": {
+      "weight": 1,
+      "base": "game:entity/humanoid/traderaccessories/shoulder/furwrap",
+      "overrideTextures": {
+        "black": "game:entity/humanoid/serapharmor/hide/bear/bear-brown"
+      }
+    },
+    "op": "add"
+  },
+  {
+    "file": "game:config/traderaccessories-female.json",
+    "path": "/variants/retrotale-bearwrap-polar",
+    "value": {
+      "weight": 1,
+      "base": "game:entity/humanoid/traderaccessories/shoulder/furwrap",
+      "overrideTextures": {
+        "black": "game:entity/humanoid/serapharmor/hide/bear/bear-polar"
+      }
+    },
+    "op": "add"
+  },
+  {
+    "file": "game:config/traderaccessories-female.json",
+    "path": "/variants/retrotale-bearwrap-black",
+    "value": {
+      "weight": 1,
+      "base": "game:entity/humanoid/traderaccessories/shoulder/furwrap",
+      "overrideTextures": {
+        "black": "game:entity/humanoid/serapharmor/hide/bear/bear-black"
+      }
+    },
+    "op": "add"
+  }
+]

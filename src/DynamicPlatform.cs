@@ -109,8 +109,13 @@ public sealed class DynamicPlatform : Block
         return true;
     }
 
-    public override string GetPlacedBlockInfo(IWorldAccessor world, BlockPos pos, IPlayer player) =>
-        base.GetPlacedBlockInfo(world, Anchor(pos), player);
+    public override string GetPlacedBlockInfo(IWorldAccessor world, BlockPos pos, IPlayer player)
+    {
+        var anchor = Anchor(pos);
+        if (Part != "nw" && world.BlockAccessor.GetBlock(anchor) is DynamicPlatform { Part: "nw" } root)
+            return root.GetPlacedBlockInfo(world, anchor, player);
+        return base.GetPlacedBlockInfo(world, anchor, player);
+    }
 
     public override ItemStack OnPickBlock(IWorldAccessor world, BlockPos pos) => new(world.GetBlock(CodeFor("nw")));
 

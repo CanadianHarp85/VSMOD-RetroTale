@@ -5,6 +5,7 @@ using Manifold.Api.Transitions;
 using Manifold.Api.Worldgen;
 using RetroTale.Core;
 using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 
@@ -40,6 +41,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
         IWorldgenStrategy strategy = definition.Kind switch
         {
             _ when definition.Id == "deserted-valley" => new DesertedValley(link.Seed),
+            _ when OverworldPocket.Supports(definition.Id) => new OverworldPocket(link.Seed, definition.Id),
             "fungal" => new Mycodom(link.Seed, definition),
             _ when definition.Id == Directive.TownshipId => new Township(link.Seed),
             _ => throw new InvalidOperationException($"No generator for {definition.Id}.")
@@ -73,6 +75,8 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
     {
         var endpoint = Endpoint(instance) ?? throw new InvalidOperationException("Destination endpoint is unavailable.");
         manifold.GenerateRegion(new AssetLocation(instance.Link.DimensionCode), endpoint);
+        if (Strategy(instance.Link.Id) is OverworldPocket pocket)
+            pocket.SpawnEncounters(endpoint.dimension);
         if (Strategy(instance.Link.Id) is Mycodom cavern)
         {
             cavern.TrackGeneratedLights(api.World.BlockAccessor);
@@ -151,7 +155,16 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             return false;
 
         var caller = new Caller { Type = EnumCallerType.Console, CallerPrivileges = [Privilege.controlserver] };
+        var inhabitants = api.World.LoadedEntities.Values
+            .Where(entity => entity is not EntityPlayer && entity.Pos.Dimension == dimension.InternalId)
+            .ToArray();
         api.ChatCommands.ExecuteUnparsed($"/manifold purge {code}", new TextCommandCallingArgs { Caller = caller });
-        return manifold.Registry.Get(code) == null;
+        if (manifold.Registry.Get(code) != null) return false;
+        // Manifold may immediately recycle the dimension number. Clear any live entities
+        // it left behind before another link can claim that number.
+        foreach (var entity in inhabitants)
+            if (api.World.LoadedEntities.ContainsKey(entity.EntityId))
+                api.World.DespawnEntity(entity, new EntityDespawnData { Reason = EnumDespawnReason.Removed });
+        return true;
     }
 }

@@ -16,7 +16,7 @@
   },
   {
     "id": "brigand-spire",
-    "implemented": false,
+    "implemented": true,
     "name": "Brigand Spire",
     "color": "#cd702f",
     "visitMinutes": 35,
@@ -30,7 +30,7 @@
   },
   {
     "id": "chieftains-hold",
-    "implemented": false,
+    "implemented": true,
     "name": "Chieftain's Hold",
     "color": "#b18a48",
     "visitMinutes": 20,
@@ -45,7 +45,7 @@
   },
   {
     "id": "silent-archive",
-    "implemented": false,
+    "implemented": true,
     "name": "Silent Archive",
     "color": "#e1cba1",
     "visitMinutes": 6,
@@ -150,7 +150,7 @@
   },
   {
     "id": "arctic-kings-valley",
-    "implemented": false,
+    "implemented": true,
     "name": "Arctic King's Valley",
     "color": "#81cde9",
     "visitMinutes": 75,
@@ -267,7 +267,7 @@
   },
   {
     "id": "deserted-valley",
-    "implemented": false,
+    "implemented": true,
     "name": "The Deserted Valley",
     "color": "#d4b477",
     "visitMinutes": 18,

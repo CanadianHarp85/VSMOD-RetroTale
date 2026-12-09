@@ -42,6 +42,8 @@ public sealed class RetroSystem : ModSystem
     private IManifoldServer manifold = null!;
     private int township;
     private TownshipDeath? death;
+    private ArcticKingHarvest? arcticKingHarvest;
+    private BrigandTraders? brigandTraders;
     private bool generated;
     private Dictionary<string, ReturnVisit> visits = new();
     private readonly Dictionary<string, SneakTracker> trackers = new();
@@ -65,6 +67,7 @@ public sealed class RetroSystem : ModSystem
     }
     public override void Start(ICoreAPI core)
     {
+        brigandTraders = new BrigandTraders();
         // The Normal phase (StartClientSide) follows texture atlas startup.
         if (core.Side == EnumAppSide.Client) ConfigureClientAtlas();
         core.RegisterBlockClass("RetroTalePlatform", typeof(Platform));
@@ -128,7 +131,14 @@ public sealed class RetroSystem : ModSystem
         {
             if (column.Dimension.Code == TownshipCode) worldgen.StockChest(column);
             else if (InstanceFor(column.Dimension.InternalId) is { } active)
-                (instanceRegistry.Strategy(active.Link.Id) as Township)?.StockChest(column);
+            {
+                switch (instanceRegistry.Strategy(active.Link.Id))
+                {
+                    case Township town: town.StockChest(column); break;
+                    case OverworldPocket pocket: pocket.Furnish(column); break;
+                    case DesertedValley valley: valley.Furnish(column); break;
+                }
+            }
         };
         township = manifold.Registry.Define(TownshipCode).WithWorldgen(worldgen)
             .WithFixedSpawn(new BlockPos(Township.X, Township.Floor + 1, Township.Z, 0))
@@ -137,6 +147,7 @@ public sealed class RetroSystem : ModSystem
             DestinationFor(dimension) is { } destination &&
             (destination.Kind != "void" || damage?.Source != EnumDamageSource.Void));
         var mycodomSpawns = new MycodomSpawns(api);
+        arcticKingHarvest = new ArcticKingHarvest();
         manifold.Transitions.PlayerEntered += OnEnteredDimension;
         api.Event.PlayerDeath += (player, _) =>
         {
@@ -209,6 +220,8 @@ public sealed class RetroSystem : ModSystem
     {
         if (manifold != null) manifold.Transitions.PlayerEntered -= OnEnteredDimension;
         death?.Dispose();
+        arcticKingHarvest?.Dispose();
+        brigandTraders?.Dispose();
         atlasWorkaround?.Dispose();
         hud?.Dispose();
     }
@@ -737,7 +750,14 @@ public sealed class RetroSystem : ModSystem
         }
         bool moved = false;
         var destinationCode = instance == null ? TownshipCode : new AssetLocation(instance.Link.DimensionCode);
-        try { moved = manifold.Transitions.TryTeleportPlayer(player, destinationCode); }
+        try
+        {
+            // Manifold offsets a block-position override by half a block horizontally.
+            // Start above the deck so gravity settles the player on its collision surface.
+            var deck = instance == null ? null : instanceRegistry.Endpoint(instance);
+            var options = deck == null ? default : new TransitionOptions { OverridePosition = deck.UpCopy() };
+            moved = manifold.Transitions.TryTeleportPlayer(player, destinationCode, options);
+        }
         finally
         {
             if (!moved)

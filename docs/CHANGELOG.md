@@ -1,5 +1,13 @@
 # RetroTale changelog
 
+## 0.6.0
+
+- Added seeded Deserted Valley, Silent Archive, Brigand Spire, Chieftain's Hold, and Arctic King's Valley destinations. Each has its own visit timer and loot.
+- Added an arctic Brigand Spire campsite, bear-hide Trader outfits, and a larger Chieftain equipped with a sword and shield.
+- Centered entry over a destination deck tile so players settle on the pad. All four DT tiles now display the anchor's interaction panel.
+- Despawn loaded creatures left behind by a successful purge before Manifold can reuse the dimension number.
+- All 30 core tests passed. An isolated Vintage Story 1.22.7 server verified all five destinations, both Brigand Spire climates, the generated loot, the Chieftain's equipment, and the Arctic King's health. Client rendering, seated travel, and live timeout extraction need a client running this build.
+
 ## 0.5.0
 
 - Added the untimed Violet, Veridescent, and Cerulean Mycodoms with seeded pools and caverns, destination-specific lighting and terrain, and paired Transplanars.

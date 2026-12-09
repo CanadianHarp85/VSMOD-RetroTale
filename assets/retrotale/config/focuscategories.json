@@ -3,7 +3,7 @@
   "clay": [{ "code": "game:clay-*", "class": "item" }],
   "flax-fiber": [{ "code": "game:flaxfibers", "class": "item" }],
   "iron-arrowhead": [{ "code": "game:arrowhead-iron", "class": "item" }],
-  "leather": [{ "code": "game:leather", "class": "item" }],
+  "leather": [{ "code": "game:leather-*", "class": "item" }],
   "bone": [{ "code": "game:bone", "class": "item" }],
   "bronze-ingot": [{ "code": "game:ingot-*bronze", "class": "item" }],
   "hide": [{ "code": "game:hide-raw-*", "class": "item" }],

@@ -1,0 +1,24 @@
+{
+  "code": "arctickinghead",
+
+  "textures": {
+    "fur": { "base": "game:block/cloth/fur/white" },
+    "dark": { "base": "game:block/stone/rock/basalt" },
+    "wood": { "base": "game:block/wood/planks/oak1" }
+  },
+  "creativeinventory": { "almostmods": ["*"] },
+  "blockmaterial": "Wood",
+  "renderpass": "opaque",
+  "sideopaque": { "all": false },
+  "sidesolid": { "all": false },
+  "collisionbox": null,
+  "selectionbox": { "x1": 0.125, "y1": 0.1875, "z1": 0, "x2": 0.875, "y2": 0.875, "z2": 0.8125 },
+  "behaviors": [{ "name": "HorizontalOrientable" }],
+  "variantgroups": [{ "code": "side", "states": ["north", "east", "south", "west"] }],
+  "shapeByType": {
+    "*-north": { "base": "retrotale:block/arctickinghead" },
+    "*-east": { "base": "retrotale:block/arctickinghead", "rotateY": 270 },
+    "*-south": { "base": "retrotale:block/arctickinghead", "rotateY": 180 },
+    "*-west": { "base": "retrotale:block/arctickinghead", "rotateY": 90 }
+  }
+}

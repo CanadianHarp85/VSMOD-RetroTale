@@ -3,6 +3,9 @@
 ## 0.6.0
 
 - Keep Deserted Valley ruin sites on three separate, slightly jittered plots. Select from compatible surface house schematics by seed. Use sandstone dry-stone for chiseled blocks and omit schematic markers and block entities until full schematic placement is available.
+- Adapt vanilla wolf and brown bear combat to Trader animations and player targets. Apply the changes only to RetroTale's encounters. Use an iron Blackguard sword and a wood-and-metal shield for the Chieftain.
+- Select temperate or arctic Brigand Spire camps by seed. Use a brown bear fur wrap in temperate camps and alternate polar and black bear fur wraps in arctic camps.
+- Use an elevated Manifold block-position override so arrivals settle at the center of a DT tile. Keep the existing safe landing search for forced or manual returns to the overworld.
 
 ## 0.5.0
 

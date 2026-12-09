@@ -1,7 +1,9 @@
 using System.Text.Json;
+using Manifold.Api.Events;
 using Manifold.Api.Worldgen;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
+using Vintagestory.GameContent;
 
 namespace RetroTale;
 
@@ -11,7 +13,8 @@ internal sealed class DesertedValley(int seed) : IWorldgenStrategy
     private readonly Dictionary<(int X, int Z), List<(int Y, int Id)>> ruins = new();
     private readonly Dictionary<(int X, int Z), int> deck = new();
     private readonly List<(int X, int Z, int Width, int Depth)> footprints = [];
-    private int sand, sandstone;
+    private int sand, sandstone, chest;
+    private ItemStack[] loot = [];
 
     public void OnInitialize(IWorldgenInitContext ctx)
     {
@@ -20,6 +23,9 @@ internal sealed class DesertedValley(int seed) : IWorldgenStrategy
 
         sand = Block("game:sand-sandstone");
         sandstone = Block("game:rock-sandstone");
+        chest = Block("game:chest-east");
+        loot = new[] { "game:clearquartz", "game:rope", "game:ingot-copper", "game:charcoal" }
+            .Select(code => new ItemStack(ctx.Api.World.GetItem(new AssetLocation(code)))).ToArray();
         deck[(0, 0)] = Block(DynamicPlatform.CodeFor("nw").ToString());
         deck[(1, 0)] = Block(DynamicPlatform.CodeFor("ne").ToString());
         deck[(0, 1)] = Block(DynamicPlatform.CodeFor("sw").ToString());
@@ -73,6 +79,34 @@ internal sealed class DesertedValley(int seed) : IWorldgenStrategy
             if (deck.TryGetValue(key, out int part)) Set(Floor + 1, part);
             if (ruins.TryGetValue(key, out var blocks))
                 foreach (var (y, id) in blocks) Set(y, id);
+            if (footprints.Any(plot => x == Township.X + plot.X + plot.Width / 2 &&
+                                       z == Township.Z + plot.Z + plot.Depth / 2))
+            {
+                Set(Floor + 1, chest);
+                Set(Floor + 2, 0);
+            }
+        }
+    }
+
+    internal void Furnish(ColumnGeneratedEventArgs column)
+    {
+        foreach (var plot in footprints)
+        {
+            int x = Township.X + plot.X + plot.Width / 2, z = Township.Z + plot.Z + plot.Depth / 2;
+            if (x >> 5 != column.ChunkX || z >> 5 != column.ChunkZ) continue;
+            var pos = new BlockPos(x, Floor + 1, z, column.Dimension.InternalId);
+            var acc = column.BlockAccessor;
+            if (acc.GetBlockEntity(pos) == null) acc.SpawnBlockEntity("GenericTypedContainer", pos);
+            if (acc.GetBlockEntity(pos) is not BlockEntityGenericTypedContainer container) continue;
+            var random = new Random(unchecked(seed ^ x * 73856093 ^ z * 19349663));
+            for (int slot = 0; slot < 3; slot++)
+            {
+                var stack = loot[random.Next(loot.Length)].Clone();
+                stack.StackSize = random.Next(1, 5);
+                container.Inventory[slot].Itemstack = stack;
+                container.Inventory[slot].MarkDirty();
+            }
+            container.MarkDirty();
         }
     }
 
