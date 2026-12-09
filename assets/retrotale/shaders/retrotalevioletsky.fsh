@@ -31,6 +31,11 @@ void main()
         horizon = vec3(0.86, 0.98, 0.96);
         zenith = vec3(0.37, 0.72, 0.75);
     }
+    else if (skyMode == 4)
+    {
+        horizon = mix(vec3(0.74, 0.12, 0.03), vec3(1.0, 0.46, 0.12), haze);
+        zenith = vec3(0.25, 0.01, 0.09);
+    }
     outColor = vec4(mix(horizon, zenith, height), 1.0);
     outGlow = vec4(0.0);
 #if SSAOLEVEL > 0

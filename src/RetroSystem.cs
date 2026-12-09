@@ -53,6 +53,8 @@ public sealed class RetroSystem : ModSystem
     private Dictionary<string, ReturnVisit> visits = new();
     private readonly Dictionary<string, SneakTracker> trackers = new();
     private readonly HashSet<string> mustStand = new();
+    internal const string InstabilityKey = "retrotale-resolute-instability";
+    internal const string GearRestrictedDimension = "retrotale-gear-restricted-dimension";
     internal const string StandUpKey = "retrotale-standup";
     internal DestinationCatalog Destinations { get; private set; } = null!;
     internal static long Now => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -150,6 +152,7 @@ public sealed class RetroSystem : ModSystem
         clockChannel = sapi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>()
             .RegisterMessageType<ClocheLightPacket>();
         manifold = sapi.GetManifoldServer(this) ?? throw new InvalidOperationException("RetroTale requires Manifold 0.6.1.");
+        sapi.Event.DidPlaceBlock += OnInstabilityPlaced;
         var encounters = new VoidEncounters(sapi, DestinationFor);
         voidEncounters = encounters;
         instanceRegistry = new DestinationInstances(sapi, manifold, Destinations, encounters);
@@ -307,6 +310,9 @@ public sealed class RetroSystem : ModSystem
     {
         var destination = DestinationFor(dimension);
         bool isVoid = destination?.Kind == "void";
+        player.Entity.WatchedAttributes.SetInt(GearRestrictedDimension,
+            destination?.Kind is "resolute" or "rustworld" ? dimension : -1);
+        if (destination?.Kind != "resolute") player.Entity.WatchedAttributes.SetBool(InstabilityKey, false);
         int skyMode = destination?.Kind == "resolute"
             ? destination.Id == "evergrowth" ? 2 : 3
             : isVoid ? 1 : 0;
@@ -652,6 +658,13 @@ public sealed class RetroSystem : ModSystem
                     tracker.Reset();
                     continue;
                 }
+                if (visit.InstabilityAt != null && ResoluteDestination(pos.Dimension) != null)
+                {
+                    if (!entity.WatchedAttributes.GetBool(InstabilityKey))
+                        entity.WatchedAttributes.SetBool(InstabilityKey, true);
+                    tracker.Reset();
+                    continue;
+                }
                 // A teleport can be committed before the engine updates Pos or Teleporting.
                 // Do not infer departure or erase a persisted visit from position polling.
                 var (sync, trace) = lastClock.GetValueOrDefault(uid);
@@ -938,6 +951,34 @@ public sealed class RetroSystem : ModSystem
         interference.Remove(origin);
         return true;
     }
+
+    private void OnInstabilityPlaced(IServerPlayer player, int oldBlockId, BlockSelection selection, ItemStack stack)
+    {
+        if (selection?.Position is not { } pos || player.Entity.Pos.Dimension != pos.dimension ||
+            ResoluteDestination(pos.dimension) == null ||
+            stack?.Collectible.Code is not { Domain: "temporalfield" } code ||
+            code.Path is not ("woodidol" or "metalidol" or "metalblock-dormant" or "metalblock-lit"))
+            return;
+
+        long deadline = Now + 3500;
+        var link = InstanceFor(pos.dimension);
+        if (link == null) return;
+        foreach (var occupant in api.World.AllOnlinePlayers.OfType<IServerPlayer>())
+        {
+            if (occupant.Entity is not { Alive: true } entity || entity.Pos.Dimension != pos.dimension) continue;
+            string uid = occupant.PlayerUID;
+            var visit = visits.GetValueOrDefault(uid) ?? new ReturnVisit(link.X, link.Y, link.Z,
+                link.OriginDimension, link.Link.ExpiresAtUnixMs ?? long.MaxValue, LinkId: link.Link.Id);
+            if (visit.PendingReason != null || visit.InstabilityAt != null) continue;
+            visits[uid] = visit with { InstabilityAt = deadline };
+            entity.WatchedAttributes.SetBool(InstabilityKey, true);
+            Tell(occupant, "The Temporal Field tears at this place. You are being forced out.");
+        }
+        SaveVisits();
+    }
+
+    internal bool RestrictsTemporalGears(int dimension) =>
+        DestinationFor(dimension)?.Kind is "resolute" or "rustworld";
 
     private void BeginReturn(IServerPlayer player, ReturnVisit visit, ReturnReason reason)
     {

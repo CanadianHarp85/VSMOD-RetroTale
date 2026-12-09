@@ -9,12 +9,13 @@
     "Built in whole or in part by Claude (Anthropic) and/or ChatGPT (OpenAI)"
   ],
   "description": "Persistent dimensional adventures through the Dynamic Transplanar. Original idea and design by SniperGecko. AI-assisted development.",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "side": "Universal",
   "requiredOnClient": true,
   "requiredOnServer": true,
   "dependencies": {
     "game": "1.22.7",
-    "manifold": "0.6.1"
+    "manifold": "0.6.1",
+    "standresolute": "1.2.7"
   }
 }

@@ -1,6 +1,6 @@
 namespace RetroTale.Core;
 
-public enum ReturnReason { Pad, Expiry, Death }
+public enum ReturnReason { Pad, Expiry, Death, Instability }
 
 public sealed record ReturnLanding(int X, int Y, int Z, int Dimension)
 {
@@ -9,12 +9,14 @@ public sealed record ReturnLanding(int X, int Y, int Z, int Dimension)
 }
 
 public sealed record ReturnVisit(int X, int Y, int Z, int Dimension, long Deadline, int Warnings = 0,
-    bool RespawnPending = false, ReturnReason? PendingReason = null, ReturnLanding? Requested = null, System.Guid? LinkId = null)
+    bool RespawnPending = false, ReturnReason? PendingReason = null, ReturnLanding? Requested = null, System.Guid? LinkId = null, long? InstabilityAt = null)
 {
     public const int LandingRadius = 8;
 
     public ReturnReason? Due(long now) => PendingReason ??
-        (RespawnPending ? ReturnReason.Death : now >= Deadline ? ReturnReason.Expiry : null);
+        (RespawnPending ? ReturnReason.Death : InstabilityAt is long due
+            ? now >= due ? ReturnReason.Instability : null
+            : now >= Deadline ? ReturnReason.Expiry : null);
 
     public ReturnVisit Begin(ReturnReason reason) => this with { PendingReason = PendingReason ?? reason };
 

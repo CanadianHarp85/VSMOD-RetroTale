@@ -68,7 +68,8 @@ internal sealed class VioletSkyRenderer : IDisposable
         {
             shader.UniformMatrix("projectionMatrix", render.CurrentProjectionMatrix);
             shader.UniformMatrix("viewMatrix", render.CurrentModelviewMatrix);
-            shader.Uniform("skyMode", player.WatchedAttributes.GetInt(SkyModeKey));
+            shader.Uniform("skyMode", player.WatchedAttributes.GetBool(RetroSystem.InstabilityKey)
+                ? 4 : player.WatchedAttributes.GetInt(SkyModeKey));
             render.RenderMesh(mesh);
         }
         finally
@@ -94,6 +95,8 @@ internal sealed class VioletSkyRenderer : IDisposable
         int mode = player != null && player.WatchedAttributes.GetInt(DimensionKey, -1) == player.Pos.Dimension
             ? player.WatchedAttributes.GetInt(SkyModeKey)
             : 0;
+        if (mode is 2 or 3 && player!.WatchedAttributes.GetBool(RetroSystem.InstabilityKey))
+            api.World?.AddCameraShake(.85f);
         if (mode is 2 or 3) api.Ambient.CurrentModifiers[AmbientKey] = mode == 2 ? golden : teal;
         else api.Ambient.CurrentModifiers.Remove(AmbientKey);
     }

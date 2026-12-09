@@ -1,5 +1,12 @@
 # RetroTale changelog
 
+## 0.10.2
+
+- Temporal Field idols and field blocks trigger a shaking, color-shifting ejection in Resolute destinations.
+- Block Temporal Gear use in Resolute and Rustworld destinations and provoke their inhabitants.
+- Give Valkoyev a recovery flight after falling more than eight blocks.
+- Declare Stand Resolute as a required dependency for the Transplanar and its recipes.
+
 ## 0.10.1
 
 - Give Evergrowth bright golden daylight and the Cathedral of Eternity bright teal daylight.

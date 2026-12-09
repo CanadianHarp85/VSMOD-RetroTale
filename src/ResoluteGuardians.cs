@@ -37,6 +37,8 @@ public sealed class ResoluteGuardians : ModSystem
     private readonly Harmony patch = new("retrotale.resolute-guardians");
     private static ResoluteGuardians? current;
     private readonly Dictionary<long, Activity> activity = [];
+    private readonly Dictionary<(int Dimension, string Player), long> gearProvocations = [];
+    private readonly ValkoyevRecovery recovery = new();
     private readonly Dictionary<(int Dimension, string Player), long> lastChest = [];
     private HashSet<string> enemies = new(StringComparer.Ordinal);
     private ICoreServerAPI api = null!;
@@ -57,6 +59,10 @@ public sealed class ResoluteGuardians : ModSystem
     {
         api.RegisterEntity("RetroTaleResoluteGuardian", typeof(EntityResoluteGuardian));
         api.RegisterEntity("RetroTaleArchSpear", typeof(EntityArchSpear));
+        patch.Patch(AccessTools.DeclaredMethod(typeof(ItemTemporalGear), nameof(ItemTemporalGear.OnHeldInteractStart)),
+            prefix: new HarmonyMethod(typeof(ResoluteGuardians), nameof(BeforeGearUse)));
+        patch.Patch(AccessTools.DeclaredMethod(typeof(ItemTemporalGear), nameof(ItemTemporalGear.OnHeldInteractStop)),
+            prefix: new HarmonyMethod(typeof(ResoluteGuardians), nameof(BeforeGearBreak)));
     }
 
     public override void StartServerSide(ICoreServerAPI server)
@@ -71,12 +77,63 @@ public sealed class ResoluteGuardians : ModSystem
         };
         api.Event.GameWorldSave += () => api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(enemies));
         api.Event.RegisterGameTickListener(Tick, 120);
+        api.Event.RegisterGameTickListener(_ => recovery.Tick(api.World), 50);
+        api.Event.CanUseBlock += (player, _) =>
+        {
+            if (player.InventoryManager.ActiveHotbarSlot.Itemstack?.Collectible is not ItemTemporalGear ||
+                !retro.RestrictsTemporalGears(player.Entity.Pos.Dimension)) return true;
+            ProvokeWithGear(player);
+            return false;
+        };
         api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, InstallTemporalFieldExemption);
         patch.Patch(AccessTools.DeclaredMethod(typeof(Entity), nameof(Entity.ReceiveDamage)),
             postfix: new HarmonyMethod(typeof(ResoluteGuardians), nameof(AfterDamage)));
         patch.Patch(AccessTools.DeclaredMethod(typeof(InventoryBase), nameof(InventoryBase.Open), [typeof(IPlayer)]),
             prefix: new HarmonyMethod(typeof(ResoluteGuardians), nameof(BeforeOpen)),
             postfix: new HarmonyMethod(typeof(ResoluteGuardians), nameof(AfterOpen)));
+    }
+
+    private static bool BeforeGearUse(EntityAgent __1, ref EnumHandHandling __5)
+    {
+        if (__1 is not EntityPlayer { Player: { } player }) return true;
+        int dimension = __1.Pos.Dimension;
+        bool forbidden = __1.World.Side == EnumAppSide.Server
+            ? current?.retro.RestrictsTemporalGears(dimension) == true
+            : __1.WatchedAttributes.GetInt(RetroSystem.GearRestrictedDimension, -1) == dimension;
+        if (!forbidden) return true;
+        __5 = EnumHandHandling.PreventDefault;
+        if (player is IServerPlayer server && __1.World.Side == EnumAppSide.Server)
+            current?.ProvokeWithGear(server);
+        return false;
+    }
+
+    private static bool BeforeGearBreak(EntityAgent __2)
+    {
+        if (__2.World.Side != EnumAppSide.Server || __2 is not EntityPlayer { Player: IServerPlayer player } ||
+            current is not { } mod || !mod.retro.RestrictsTemporalGears(__2.Pos.Dimension)) return true;
+        mod.ProvokeWithGear(player);
+        return false;
+    }
+
+    private void ProvokeWithGear(IServerPlayer player)
+    {
+        var victim = player.Entity;
+        int dimension = victim.Pos.Dimension;
+        var key = (dimension, player.PlayerUID);
+        long now = RetroSystem.Now;
+        if (gearProvocations.GetValueOrDefault(key) > now) return;
+        gearProvocations[key] = now + 1000;
+        player.SendIngameError("retrotale-temporal-gear", "The Temporal Gear fails. The inhabitants turn on you.");
+        if (retro.ResoluteDestination(dimension) != null) Anger(player);
+
+        var provocation = new DamageSource { Source = EnumDamageSource.Entity, SourceEntity = victim };
+        foreach (var npc in api.World.LoadedEntities.Values.OfType<EntityAgent>())
+        {
+            if (npc is EntityPlayer || !npc.Alive || npc.Pos.Dimension != dimension ||
+                npc.GetBehavior<EntityBehaviorTaskAI>()?.TaskManager is not { } tasks) continue;
+            tasks.OnEntityHurt(provocation, 1);
+            tasks.Notify("seekEntity", victim);
+        }
     }
 
     private static void AfterDamage(Entity __instance, DamageSource __0, float __1, bool __result)
@@ -181,6 +238,9 @@ public sealed class ResoluteGuardians : ModSystem
 
     private void Tick(float dt)
     {
+        long now = RetroSystem.Now;
+        foreach (var key in gearProvocations.Keys.Where(key => gearProvocations[key] + 60000 < now).ToArray())
+            gearProvocations.Remove(key);
         var online = api.World.AllOnlinePlayers.Where(p => p.Entity is { Alive: true, Teleporting: false }).ToLookup(p => p.Entity.Pos.Dimension);
         var touched = new HashSet<long>();
         foreach (var party in online)
@@ -191,12 +251,19 @@ public sealed class ResoluteGuardians : ModSystem
             {
                 touched.Add(guard.EntityId);
                 var state = State(guard);
+                if (recovery.IsRecovering(guard))
+                {
+                    if (state.Walker.Active) state.Walker.Stop();
+                    guard.AnimManager.StopAnimation("walk");
+                    continue;
+                }
                 state.PathCooldown -= dt;
                 state.AttackCooldown -= dt;
                 state.GreetingCooldown -= dt;
                 string role = guard.WatchedAttributes.GetString(RoleKey);
                 var target = party.Where(player => enemies.Contains(player.PlayerUID) &&
-                        player.Entity.Pos.XYZ.SquareDistanceTo(guard.Pos.XYZ) < 625)
+                        (gearProvocations.ContainsKey((party.Key, player.PlayerUID)) ||
+                            player.Entity.Pos.XYZ.SquareDistanceTo(guard.Pos.XYZ) < 625))
                     .MinBy(player => player.Entity.Pos.XYZ.SquareDistanceTo(guard.Pos.XYZ));
                 bool hostile = target != null;
                 if (state.FollowUntil > RetroSystem.Now && target == null)

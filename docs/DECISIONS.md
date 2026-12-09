@@ -1,11 +1,23 @@
 # RetroTale development decisions
 
+## 0.10.2
+
+- A Temporal Field placement starts a 3.5-second warning for everyone in the Resolute pocket. The forced return uses each visitor's linked origin and carries no timer-expiry wear.
+- Valkoyev look for a clear ascent and dry landing within ten horizontal blocks. If the terrain blocks the recovery route, normal physics still applies.
+- Use Stand Resolute 1.2.7 as the dependency floor because it supplies the Bottled Sanzu Rift and Enlightened Glass. Lost Relics stays optional.
+
 ## 0.10.0
 
 - Supply Archvalkoyev, Tungster, and Resolute Quince from RetroTale. Prefer Stand Resolute's Valkoyev and accept its future Quince item in the focus recipe. Use non-igniting particles for Archvalkoyev lightning and exempt Archvalkoyev from the installed Temporal Field target filter.
 - Harvest two fruit from each ripe Quince leaf block and roll one seed with one-third probability. Saplings mature in four in-game days when the canopy has room.
 - Store guard hostility by player UID. The first witnessed chest opening makes nearby witnesses follow for up to ten minutes. A second witnessed opening in that window, damage to one of the guards, or successful Quince planting makes the player hostile to the Resolute guards.
 - Use Survival- and explosion-resistant cathedral blocks that remain editable in Creative.
+
+## 0.10.2
+
+- A Temporal Field placement starts a 3.5-second warning for everyone in the Resolute pocket. The forced return uses each visitor's linked origin and carries no timer-expiry wear.
+- Valkoyev look for a clear ascent and dry landing within ten horizontal blocks. If the terrain blocks the recovery route, normal physics still applies.
+- Use Stand Resolute 1.2.7 as the dependency floor because it supplies the Bottled Sanzu Rift and Enlightened Glass. Lost Relics stays optional.
 
 ## 0.10.0-preview.1
 

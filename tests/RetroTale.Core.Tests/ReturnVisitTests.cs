@@ -23,6 +23,19 @@ public class ReturnVisitTests
         Assert.True(pending.ConfirmsArrival(0, 512016.5, 4, 512062.5, false));
     }
 
+    [Fact] public void InstabilityWarningPersistsAndEjectsWithoutExpiryWear()
+    {
+        var link = Guid.NewGuid();
+        var visit = new ReturnVisit(512015, 3, 512062, 0, 1000, LinkId: link, InstabilityAt: 1200);
+        var restored = JsonSerializer.Deserialize<ReturnVisit>(JsonSerializer.Serialize(visit))!;
+        Assert.Null(restored.Due(1199));
+        Assert.Equal(ReturnReason.Instability, restored.Due(1200));
+        Assert.False(restored.RequiresWear(link, 1200));
+        var landing = BesideDt with { X = 512017 };
+        Assert.True((restored.Begin(ReturnReason.Instability) with { Requested = landing })
+            .ConfirmsArrival(0, landing.CenterX, landing.Y, landing.CenterZ, false));
+    }
+
     [Fact] public void RestartRestoresOutstandingRequestUntilActualArrival()
     {
         var visit = JsonSerializer.Deserialize<ReturnVisit>(OldSave)!;
