@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.7.1
+
+- Give all Apportation Directives a rolled parchment model with a ribbon and wax seal.
+
 ## 0.7.0
 
 - First Void terrain release. Added untimed paired-DT destinations for Void Tangle, Voidspires, and Void Monarchium, with empty Hovels in the first two.
