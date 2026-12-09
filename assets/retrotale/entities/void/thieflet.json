@@ -1,0 +1,150 @@
+{
+  "code": "thieflet",
+  "class": "EntityAgent",
+  "hitboxSize": {
+    "x": 0.37,
+    "y": 0.42
+  },
+  "deadHitboxSize": {
+    "x": 0.37,
+    "y": 0.2
+  },
+  "eyeHeight": 0.336,
+  "weight": 15,
+  "drops": [
+    {
+      "type": "item",
+      "code": "game:nugget-nativegold",
+      "quantity": {
+        "avg": 0.06,
+        "var": 0
+      }
+    },
+    {
+      "type": "item",
+      "code": "game:nugget-nativesilver",
+      "quantity": {
+        "avg": 0.06,
+        "var": 0
+      }
+    }
+  ],
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "game:entity/lore/shiver/surface"
+    },
+    "texture": {
+      "base": "game:entity/lore/shiver/surface1"
+    },
+    "size": 0.25,
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "Walk"
+      },
+      {
+        "code": "run",
+        "animation": "Run"
+      },
+      {
+        "code": "die",
+        "animation": "death",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "attack",
+        "animation": "bite"
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "health",
+        "currenthealth": 2,
+        "maxhealth": 2
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 12
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "priority": 3,
+            "entityCodes": [
+              "player",
+              "tamper"
+            ],
+            "damage": 1.5,
+            "damageTier": 0,
+            "mincooldown": 800,
+            "maxcooldown": 1300,
+            "attackDurationMs": 750,
+            "damagePlayerAtMs": 400,
+            "animation": "attack",
+            "sound": "game:creature/shiver/thump1"
+          },
+          {
+            "code": "seekentity",
+            "priority": 2,
+            "entityCodes": [
+              "player",
+              "tamper"
+            ],
+            "seekingRange": 10,
+            "movespeed": 0.032,
+            "animation": "run"
+          },
+          {
+            "code": "wander",
+            "priority": 1,
+            "movespeed": 0.012,
+            "animation": "walk"
+          },
+          {
+            "code": "idle",
+            "priority": 0.9,
+            "minduration": 2000,
+            "maxduration": 5000,
+            "animation": "idle"
+          }
+        ]
+      }
+    ]
+  }
+}

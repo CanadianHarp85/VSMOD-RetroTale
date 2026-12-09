@@ -79,6 +79,7 @@ public sealed class RetroSystem : ModSystem
         core.RegisterItemClass("RetroTaleDirective", typeof(Directive));
         core.RegisterBlockEntityClass("RetroTaleFocus", typeof(FocusEntity));
         core.RegisterBlockEntityClass("RetroTaleTangleMycelium", typeof(TangleMycelium));
+        core.RegisterEntity("RetroTaleWitness", typeof(EntityWitness));
     }
 
     private void ConfigureClientAtlas()
@@ -135,7 +136,8 @@ public sealed class RetroSystem : ModSystem
         clockChannel = sapi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>()
             .RegisterMessageType<ClocheLightPacket>();
         manifold = sapi.GetManifoldServer(this) ?? throw new InvalidOperationException("RetroTale requires Manifold 0.6.1.");
-        instanceRegistry = new DestinationInstances(sapi, manifold, Destinations);
+        var voidEncounters = new VoidEncounters(sapi, DestinationFor);
+        instanceRegistry = new DestinationInstances(sapi, manifold, Destinations, voidEncounters);
         var worldgen = new Township();
         manifold.Registry.ColumnGenerated += (_, column) =>
         {
@@ -190,6 +192,7 @@ public sealed class RetroSystem : ModSystem
         {
             mycodomSpawns.Load();
             mycodomSpawns.Start(DestinationFor);
+            voidEncounters.Start();
             foreach (var instance in instances.Values) instanceRegistry.Register(instance);
             foreach (var (code, id) in instanceRegistry.OwnedDimensions().ToArray())
                 if (!instances.ContainsKey(id) && !visits.Values.Any(visit => visit.LinkId == id))

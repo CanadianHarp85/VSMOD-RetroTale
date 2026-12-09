@@ -7,6 +7,19 @@ internal sealed class VoidLayout(int seed, string destination)
     private static readonly (int X, int Z)[] Arms = [(31, 7), (-28, -15), (-9, 29), (8, -31)];
     private static readonly (int X, int Z)[] Rooms = [(0, 0), (0, 20), (22, 20), (23, -13), (-23, 8), (-25, -21)];
 
+    internal IEnumerable<(int X, int Z)> CreatureSites()
+    {
+        if (destination == "void-monarchium")
+        {
+            foreach (var room in Rooms.Skip(1)) yield return room;
+            yield break;
+        }
+        foreach (var (x, z) in Arms)
+            yield return destination == "voidspires" ? (x / 2, z / 2) : (TangleArmX(x, z), z);
+    }
+
+    private int TangleArmX(int x, int z) => x + (int)(Hash(x, 0, z) % 7) - 3;
+
     internal int Stone(int x, int y, int z)
     {
         if (destination == "voidspires")
@@ -39,7 +52,7 @@ internal sealed class VoidLayout(int seed, string destination)
         for (int i = 0; i < Arms.Length; i++)
         {
             var (cx, cz) = Arms[i];
-            cx += (int)(Hash(cx, 0, cz) % 7) - 3;
+            cx = TangleArmX(cx, cz);
             int bx = cx / 2 - cz / 5, bz = cz / 2 + cx / 5;
             if (y > 0)
             {

@@ -1,4 +1,7 @@
 {
+  "entity-witness": "Witness",
+  "entity-tamper": "Tamper",
+  "entity-thieflet": "Thieflet",
   "block-tanglewood": "Tanglewood",
   "block-tanglemycelium-*": "Tanglewood Mycelium",
   "item-devoidfuzz": "Devoid Fuzz",

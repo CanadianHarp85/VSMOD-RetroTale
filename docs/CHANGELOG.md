@@ -1,5 +1,11 @@
 # RetroTale changelog
 
+## 0.7.3
+
+- Add Witnesses with a tractor pull, a damaging screech, and Devoid Fuzz drops.
+- Add fearful Tampers to Void Tangle and Voidspires. Seed Thieflet packs in Hovels and Monarchium rooms.
+- Apply zero local stability in Void destinations. Low stability can trigger phantom sounds and occasional damage.
+
 ## 0.7.2
 
 - Give the Void pockets a dark sky and half-strength gravity.

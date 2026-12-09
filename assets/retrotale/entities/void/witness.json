@@ -1,0 +1,67 @@
+{
+  "code": "witness",
+  "class": "RetroTaleWitness",
+  "hitboxSize": {
+    "x": 1.15,
+    "y": 1.2
+  },
+  "deadHitboxSize": {
+    "x": 1.15,
+    "y": 0.2
+  },
+  "eyeHeight": 0.96,
+  "weight": 15,
+  "drops": [
+    {
+      "type": "item",
+      "code": "retrotale:devoidfuzz",
+      "quantity": {
+        "avg": 1,
+        "var": 0
+      }
+    }
+  ],
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "retrotale:entity/void/witness"
+    },
+    "texture": {
+      "base": "retrotale:entity/void/witness"
+    },
+    "size": 1,
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": []
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "health",
+        "currenthealth": 14,
+        "maxhealth": 14
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 12
+      }
+    ]
+  }
+}

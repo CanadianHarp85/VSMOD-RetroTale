@@ -97,4 +97,8 @@ internal sealed class VoidPocket(int seed, DestinationDefinition definition) : I
 
     private bool HasTanglewood(int x, int z) =>
         (x & 1) == 0 && layout.Hash(x, 17, z) % 29 == 0;
+
+    internal IEnumerable<(int X, int Z, int Count)> ThiefletPacks() =>
+        layout.CreatureSites().Select(site => (site.X, site.Z,
+            5 + (int)(layout.Hash(site.X, 39, site.Z) % 16)));
 }

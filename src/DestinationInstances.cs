@@ -26,7 +26,8 @@ internal sealed record DestinationInstance(LinkState Link, int X, int Y, int Z, 
     }
 }
 
-internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer manifold, DestinationCatalog catalog)
+internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer manifold, DestinationCatalog catalog,
+    VoidEncounters voidEncounters)
 {
     private const string InstanceMarker = "retrotale-link";
     private readonly Dictionary<Guid, IWorldgenStrategy> strategies = new();
@@ -79,6 +80,8 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
         manifold.GenerateRegion(new AssetLocation(instance.Link.DimensionCode), endpoint);
         if (Strategy(instance.Link.Id) is OverworldPocket pocket)
             pocket.SpawnEncounters(endpoint.dimension);
+        if (Strategy(instance.Link.Id) is VoidPocket voidPocket)
+            voidEncounters.StockHovels(voidPocket, endpoint.dimension);
         if (Strategy(instance.Link.Id) is Mycodom cavern)
         {
             cavern.TrackGeneratedLights(api.World.BlockAccessor);

@@ -1,5 +1,9 @@
 # RetroTale development decisions
 
+## 0.7.3
+
+- Cap loaded Witnesses at three and Tampers at six per pocket. Use 14 HP and 2 screech damage for Witnesses. Roll seeded Thieflet packs once at first generation, and give each Thieflet a small chance to drop gold or silver.
+
 ## 0.7.2
 
 - Use Manifold's dark-sky cap and a dedicated dark palette for all three Void destinations. Scale controlled and passive entity gravity in those destinations without changing fall-death handling.

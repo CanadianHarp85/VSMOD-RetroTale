@@ -1,0 +1,129 @@
+{
+  "code": "tamper",
+  "class": "EntityAgent",
+  "hitboxSize": {
+    "x": 0.48,
+    "y": 0.48
+  },
+  "deadHitboxSize": {
+    "x": 0.48,
+    "y": 0.2
+  },
+  "eyeHeight": 0.384,
+  "weight": 15,
+  "drops": [
+    {
+      "type": "item",
+      "code": "game:fat",
+      "quantity": {
+        "avg": 0.18,
+        "var": 0
+      }
+    }
+  ],
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "game:entity/animal/mammal/hyena/spotted-male"
+    },
+    "texture": {
+      "base": "game:entity/animal/mammal/hyena/spotted-male1"
+    },
+    "size": 0.5,
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "Walk"
+      },
+      {
+        "code": "run",
+        "animation": "Run"
+      },
+      {
+        "code": "die",
+        "animation": "Die",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "health",
+        "currenthealth": 4,
+        "maxhealth": 4
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 12
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "fleeentity",
+            "priority": 3,
+            "seekingRange": 13,
+            "entityCodes": [
+              "player",
+              "heist",
+              "witness",
+              "thieflet"
+            ],
+            "movespeed": 0.045,
+            "animation": "run"
+          },
+          {
+            "code": "wander",
+            "priority": 1,
+            "movespeed": 0.012,
+            "animation": "walk"
+          },
+          {
+            "code": "idle",
+            "priority": 0.9,
+            "minduration": 2000,
+            "maxduration": 5000,
+            "animation": "idle"
+          }
+        ]
+      }
+    ]
+  },
+  "sounds": {
+    "hurt": "game:creature/hare-hurt",
+    "death": "game:creature/hare-hurt",
+    "idle": "game:creature/hare-idle"
+  }
+}

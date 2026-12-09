@@ -4,6 +4,7 @@ using HarmonyLib;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
+using Vintagestory.GameContent;
 
 namespace RetroTale;
 
@@ -28,17 +29,41 @@ internal sealed class VoidGravity : IDisposable
             transpiler: new HarmonyMethod(typeof(VoidGravity), nameof(ScaleAcceleration)));
         patch.Patch(AccessTools.DeclaredMethod(typeof(EntityBehaviorPassivePhysics), "MotionAndCollision"),
             transpiler: new HarmonyMethod(typeof(VoidGravity), nameof(ScaleAcceleration)));
+        patch.Patch(AccessTools.DeclaredMethod(typeof(EntityBehaviorTemporalStabilityAffected), "OnGameTick"),
+            transpiler: new HarmonyMethod(typeof(VoidGravity), nameof(SetLocalStability)));
     }
 
-    private static double Scale(double gravity, Entity entity)
+    private static bool InVoid(Entity entity)
     {
         int dimension = entity.Pos.Dimension;
-        bool inVoid = entity.World.Side == EnumAppSide.Server
+        return entity.World.Side == EnumAppSide.Server
             ? serverDimension?.Invoke(dimension) == true
             : client?.World?.Player?.Entity is { } player &&
                 player.WatchedAttributes.GetInt(VioletSkyRenderer.DimensionKey, -1) == dimension &&
                 player.WatchedAttributes.GetBool(VioletSkyRenderer.VoidSkyKey);
-        return inVoid ? gravity * .5 : gravity;
+    }
+
+    private static double Scale(double gravity, Entity entity) => InVoid(entity) ? gravity * .5 : gravity;
+
+    private static float Stability(float vanilla, Entity entity) => InVoid(entity) ? 0 : vanilla;
+
+    private static IEnumerable<CodeInstruction> SetLocalStability(IEnumerable<CodeInstruction> instructions)
+    {
+        var sample = AccessTools.Method(typeof(SystemTemporalStability), "GetTemporalStability",
+            [typeof(double), typeof(double), typeof(double)]);
+        var entity = AccessTools.Field(typeof(EntityBehaviorTemporalStabilityAffected), "entity");
+        int replacements = 0;
+        foreach (var instruction in instructions)
+        {
+            yield return instruction;
+            if (!instruction.Calls(sample)) continue;
+            replacements++;
+            yield return new CodeInstruction(OpCodes.Ldarg_0);
+            yield return new CodeInstruction(OpCodes.Ldfld, entity);
+            yield return new CodeInstruction(OpCodes.Call, AccessTools.DeclaredMethod(typeof(VoidGravity), nameof(Stability)));
+        }
+        if (replacements != 1)
+            throw new InvalidOperationException("Unable to identify the player stability sample.");
     }
 
     private static IEnumerable<CodeInstruction> ScaleAcceleration(IEnumerable<CodeInstruction> instructions,
