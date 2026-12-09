@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.7.4
+
+- Add Heists outside Hovels. They pursue players and Tampers, haul captured prey inside, then release it for the Thieflets.
+- Add Crumbs to Void Monarchium. Crumbs fling gloops with lingering damage and latch on at close range.
+
 ## 0.7.3
 
 - Add Witnesses with a tractor pull, a damaging screech, and Devoid Fuzz drops.

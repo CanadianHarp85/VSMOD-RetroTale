@@ -1,0 +1,50 @@
+{
+  "code": "crumb",
+  "class": "RetroTaleCrumb",
+  "hitboxSize": {
+    "x": 1.7,
+    "y": 0.82
+  },
+  "deadHitboxSize": {
+    "x": 1.7,
+    "y": 0.2
+  },
+  "weight": 35,
+  "eyeHeight": 0.49199999999999994,
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "retrotale:entity/void/crumb"
+    },
+    "texture": {
+      "base": "retrotale:entity/void/crumb"
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "health",
+        "currenthealth": 70,
+        "maxhealth": 70
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 12
+      }
+    ]
+  }
+}

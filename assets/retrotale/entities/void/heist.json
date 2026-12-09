@@ -1,0 +1,89 @@
+{
+  "code": "heist",
+  "class": "RetroTaleHeist",
+  "hitboxSize": {
+    "x": 0.8,
+    "y": 1.65
+  },
+  "deadHitboxSize": {
+    "x": 0.8,
+    "y": 0.2
+  },
+  "weight": 35,
+  "eyeHeight": 0.9899999999999999,
+  "drops": [
+    {
+      "type": "item",
+      "code": "game:nugget-nativegold",
+      "quantity": {
+        "avg": 1,
+        "var": 0
+      }
+    },
+    {
+      "type": "block",
+      "code": "game:ore-poor-quartz_nativegold-chert",
+      "quantity": {
+        "avg": 0.14,
+        "var": 0
+      }
+    }
+  ],
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "game:entity/lore/shiver/surface"
+    },
+    "texture": {
+      "base": "retrotale:entity/void/heist"
+    },
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "run",
+        "animation": "run"
+      },
+      {
+        "code": "death",
+        "animation": "death",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ],
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "health",
+        "currenthealth": 24,
+        "maxhealth": 24
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 12
+      }
+    ]
+  }
+}

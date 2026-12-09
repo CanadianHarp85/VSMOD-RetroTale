@@ -1,0 +1,25 @@
+{
+  "code": "crumb-gloop",
+  "class": "RetroTaleCrumbGloop",
+  "drops": [],
+  "server": { "behaviors": [] },
+  "hitboxSize": {
+    "x": 0.25,
+    "y": 0.25
+  },
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "retrotale:entity/void/crumb"
+    },
+    "texture": {
+      "base": "retrotale:entity/void/crumb"
+    },
+    "size": 0.23,
+    "behaviors": [
+      {
+        "code": "interpolateposition"
+      }
+    ]
+  }
+}

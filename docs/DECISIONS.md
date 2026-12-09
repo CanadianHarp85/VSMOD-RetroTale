@@ -1,5 +1,9 @@
 # RetroTale development decisions
 
+## 0.7.4
+
+- Use 24 HP for Heists and auto-release prey if the route fails, the prey or Heist leaves the dimension, or the 25-second carry limit expires. A Crumb's gloop deals 3 damage and can deal 1 more every two seconds for six seconds. Contact attachment deals 1 damage every two seconds.
+
 ## 0.7.3
 
 - Cap loaded Witnesses at three and Tampers at six per pocket. Use 14 HP and 2 screech damage for Witnesses. Roll seeded Thieflet packs once at first generation, and give each Thieflet a small chance to drop gold or silver.

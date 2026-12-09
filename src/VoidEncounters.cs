@@ -63,7 +63,7 @@ internal sealed class VoidEncounters(ICoreServerAPI api, System.Func<int, Destin
 
     internal void Start()
     {
-        foreach (string name in new[] { "witness", "tamper", "thieflet" })
+        foreach (string name in new[] { "witness", "tamper", "thieflet", "heist", "crumb", "crumb-gloop" })
             species[name] = api.World.GetEntityType(new AssetLocation("retrotale", name))
                 ?? throw new InvalidOperationException($"Missing Void creature {name}.");
         api.Event.RegisterGameTickListener(Tick, 12000);
@@ -103,11 +103,28 @@ internal sealed class VoidEncounters(ICoreServerAPI api, System.Func<int, Destin
     internal void StockHovels(VoidPocket pocket, int dimension)
     {
         foreach (var (x, z, count) in pocket.ThiefletPacks())
-        for (int i = 0; i < count; i++)
         {
-            var pos = new BlockPos(Township.X + x - 2 + i % 5, Township.Floor + 1,
-                Township.Z + z - 2 + i / 5, dimension);
-            if (Clear(pos, 0)) Spawn("thieflet", pos);
+            for (int i = 0; i < count; i++)
+            {
+                var pos = new BlockPos(Township.X + x - 2 + i % 5, Township.Floor + 1,
+                    Township.Z + z - 2 + i / 5, dimension);
+                if (Clear(pos, 0)) Spawn("thieflet", pos);
+            }
+            var center = new BlockPos(Township.X + x, Township.Floor + 1, Township.Z + z, dimension);
+            if (pocket.IsMonarchium)
+            {
+                var corner = center.AddCopy(4, 0, 4);
+                if (Clear(corner, 1)) Spawn("crumb", corner);
+                continue;
+            }
+            for (int i = 6; i <= 13; i++)
+            {
+                double radius = Math.Sqrt(x * x + z * z);
+                var outside = center.AddCopy(-(int)Math.Round(i * x / radius), 0, -(int)Math.Round(i * z / radius));
+                if (!Clear(outside, 1)) continue;
+                if (Spawn("heist", outside) is EntityHeist heist) heist.SetHovel(center);
+                break;
+            }
         }
     }
 
@@ -147,12 +164,13 @@ internal sealed class VoidEncounters(ICoreServerAPI api, System.Func<int, Destin
         return true;
     }
 
-    private void Spawn(string name, BlockPos pos)
+    private Entity Spawn(string name, BlockPos pos)
     {
         var entity = api.World.ClassRegistry.CreateEntity(species[name]);
         entity.Pos.SetPos(pos.X + .5, pos.Y + .02, pos.Z + .5);
         entity.Pos.Dimension = pos.dimension;
         entity.Pos.Yaw = (float)(api.World.Rand.NextDouble() * Math.Tau);
         api.World.SpawnEntity(entity);
+        return entity;
     }
 }

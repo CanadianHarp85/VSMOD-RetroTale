@@ -1,4 +1,7 @@
 {
+  "entity-heist": "Heist",
+  "entity-crumb": "Crumb",
+  "entity-crumb-gloop": "Crumb Gloop",
   "entity-witness": "Witness",
   "entity-tamper": "Tamper",
   "entity-thieflet": "Thieflet",
