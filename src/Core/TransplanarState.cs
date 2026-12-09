@@ -46,7 +46,7 @@ public sealed class TransplanarState
     // The game adapter consumes the validated bottled rift only if installation succeeds.
     public bool TryInstallSanzu()
     {
-        if (!Repaired || !FullMatera || HasSanzu || Link != null) return false;
+        if (HasSanzu || Link != null) return false;
         HasSanzu = true;
         return true;
     }
@@ -58,12 +58,12 @@ public sealed class TransplanarState
     }
     public int ContributeMatera(string category, int offered)
     {
-        if (!Repaired || Link != null || !MateraCategories.Contains(category)) return 0;
+        if (Link != null || !MateraCategories.Contains(category)) return 0;
         return Contribute(Matera, category, MateraTarget, offered);
     }
     public bool ReplenishMatera()
     {
-        if (!Repaired || Link != null) return false;
+        if (Link != null) return false;
         foreach (string category in MateraCategories) Matera[category] = MateraTarget;
         return true;
     }
@@ -77,7 +77,7 @@ public sealed class TransplanarState
     }
     public bool TryAddFocus(FocusItem item)
     {
-        if (!Ready || Link != null || Focus.Count >= ChannelCount ||
+        if (Link != null || Focus.Count >= ChannelCount ||
             string.IsNullOrWhiteSpace(item.AssetCode) || string.IsNullOrWhiteSpace(item.Category)) return false;
         Focus.Add(item);
         return true;
@@ -89,7 +89,12 @@ public sealed class TransplanarState
     }
     public DestinationDefinition? Match(IEnumerable<DestinationDefinition> definitions)
     {
-        if (!Ready || Link != null || Focus.Count == 0 || Focus.Count > ChannelCount) return null;
+        if (!Ready || Link != null) return null;
+        return MatchRecipe(definitions);
+    }
+    public DestinationDefinition? MatchRecipe(IEnumerable<DestinationDefinition> definitions)
+    {
+        if (Focus.Count == 0 || Focus.Count > ChannelCount) return null;
         var counts = Focus.GroupBy(x => x.Category, StringComparer.Ordinal)
             .ToDictionary(g => g.Key, g => g.Count(), StringComparer.Ordinal);
         var matches = definitions.Where(d => d.Focus.Count == counts.Count &&

@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.10.1
+
+- Give Evergrowth bright golden daylight and the Cathedral of Eternity bright teal daylight.
+- Accept repairs, Matera, focus and the Bottled Sanzu Rift in any order, and show three readiness checkboxes on every Dynamic Transplanar quarter.
+
 ## 0.10.0
 
 - Add timed Evergrowth with a jungle ziggurat, exposed coliseum, glowworm cavern, Resolute Quince, and guarded loot.

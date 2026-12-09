@@ -69,16 +69,19 @@ internal sealed class DestinationCatalog(ICoreAPI api)
 
     internal bool CanFocus(ItemStack stack) => rules.Values.Any(group => group.Any(rule => rule.Matches(stack.Collectible)));
 
-    internal DestinationDefinition? Match(TransplanarState state, IReadOnlyList<ItemStack> stacks)
+    internal DestinationDefinition? Match(TransplanarState state, IReadOnlyList<ItemStack> stacks) =>
+        state.Ready ? MatchRecipe(stacks) : null;
+
+    internal DestinationDefinition? MatchRecipe(IReadOnlyList<ItemStack> stacks)
     {
         if (stacks.Count != TransplanarState.ChannelCount || stacks.Any(stack => stack.StackSize != 1))
             return null;
-        var candidate = new TransplanarState { Repairs = state.Repairs, Matera = state.Matera, HasSanzu = state.HasSanzu };
+        var candidate = new TransplanarState();
         DestinationDefinition? matched = null;
         foreach (var definition in definitions.Values)
         {
             candidate.Focus = Describe(stacks, definition);
-            if (candidate.Match([definition]) == null) continue;
+            if (candidate.MatchRecipe([definition]) == null) continue;
             if (matched != null) return null;
             matched = definition;
         }

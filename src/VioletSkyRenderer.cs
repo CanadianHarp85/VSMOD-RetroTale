@@ -1,17 +1,23 @@
 using HarmonyLib;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.MathTools;
 
 namespace RetroTale;
 
-// Replace the engine's background pass only in Violet, reusing its camera-centered sky mesh.
+// Reuse the engine sky mesh for dimension-specific skies.
 internal sealed class VioletSkyRenderer : IDisposable
 {
     internal const string DimensionKey = "retrotaleVioletSkyDimension";
     internal const string VoidSkyKey = "retrotaleVoidSky";
+    internal const string SkyModeKey = "retrotaleSkyMode";
     private readonly Harmony patch = new("retrotale.violet-sky");
     private readonly ICoreClientAPI api;
     private readonly ILogger logger;
+    private const string AmbientKey = "retrotale-resolute";
+    private readonly long ambientTick;
+    private readonly AmbientModifier golden = Daylight([1f, .95f, .85f]);
+    private readonly AmbientModifier teal = Daylight([.86f, .98f, 1f]);
     private IShaderProgram? shader;
     private bool failed;
     private static VioletSkyRenderer? active;
@@ -20,6 +26,7 @@ internal sealed class VioletSkyRenderer : IDisposable
     {
         this.api = api;
         this.logger = logger;
+        ambientTick = api.Event.RegisterGameTickListener(_ => UpdateAmbient(), 100);
         var sky = AccessTools.TypeByName("Vintagestory.Client.NoObf.SystemRenderSkyColor");
         if (sky == null || AccessTools.Field(sky, "skyIcosahedron") == null ||
             AccessTools.DeclaredMethod(sky, "OnRenderFrame3D", [typeof(float)]) is not { } render)
@@ -61,7 +68,7 @@ internal sealed class VioletSkyRenderer : IDisposable
         {
             shader.UniformMatrix("projectionMatrix", render.CurrentProjectionMatrix);
             shader.UniformMatrix("viewMatrix", render.CurrentModelviewMatrix);
-            shader.Uniform("voidSky", player.WatchedAttributes.GetBool(VoidSkyKey) ? 1 : 0);
+            shader.Uniform("skyMode", player.WatchedAttributes.GetInt(SkyModeKey));
             render.RenderMesh(mesh);
         }
         finally
@@ -72,10 +79,31 @@ internal sealed class VioletSkyRenderer : IDisposable
         return true;
     }
 
+    private static AmbientModifier Daylight(float[] tint)
+    {
+        var modifier = new AmbientModifier().EnsurePopulated();
+        modifier.AmbientColor = new WeightedFloatArray(tint, 1);
+        modifier.SceneBrightness = new WeightedFloat(1, 1);
+        modifier.FogBrightness = new WeightedFloat(1, 1);
+        return modifier;
+    }
+
+    private void UpdateAmbient()
+    {
+        var player = api.World?.Player?.Entity;
+        int mode = player != null && player.WatchedAttributes.GetInt(DimensionKey, -1) == player.Pos.Dimension
+            ? player.WatchedAttributes.GetInt(SkyModeKey)
+            : 0;
+        if (mode is 2 or 3) api.Ambient.CurrentModifiers[AmbientKey] = mode == 2 ? golden : teal;
+        else api.Ambient.CurrentModifiers.Remove(AmbientKey);
+    }
+
     public void Dispose()
     {
         if (active == this) active = null;
         patch.UnpatchAll(patch.Id);
         shader?.Dispose();
+        api.Event.UnregisterGameTickListener(ambientTick);
+        api.Ambient.CurrentModifiers.Remove(AmbientKey);
     }
 }

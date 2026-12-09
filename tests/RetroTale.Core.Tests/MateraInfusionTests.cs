@@ -31,10 +31,11 @@ public sealed class MateraInfusionTests
     }
 
     [Fact]
-    public void ReusableRechargeRespectsRepairsSanzuAndOpenLinks()
+    public void ReusableRechargeBeforeRepairsKeepsSanzuAndOpenLinkRequirements()
     {
         var dt = new TransplanarState();
-        Assert.False(dt.ReplenishMatera());
+        Assert.True(dt.ReplenishMatera());
+        Assert.False(dt.Ready);
         foreach (var repair in TransplanarState.RepairTargets) dt.ContributeRepair(repair.Key, repair.Value);
         Assert.True(dt.ReplenishMatera());
         Assert.Equal(1750, dt.MateraTotal);

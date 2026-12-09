@@ -64,6 +64,7 @@ public sealed class FocusEntity : BlockEntity
         if (!Api.World.Claims.TryAccess(player, Pos, EnumBlockAccessFlags.Use)) return;
         if (IsDynamic && !DynamicPlatform.IsComplete(Api.World.BlockAccessor, Pos)) { Tell(player, "The Dynamic Transplanar is incomplete: all four 2x2 pieces are needed."); return; }
         var slot = player.InventoryManager.ActiveHotbarSlot;
+        bool wasMatched = Matched;
         bool creative = player.WorldData.CurrentGameMode == EnumGameMode.Creative;
         if (IsDynamic && !slot.Empty)
         {
@@ -73,10 +74,9 @@ public sealed class FocusEntity : BlockEntity
                 // Creative testing shortcut: the container also completes the repairs.
                 if (creative && !state.Repaired)
                     foreach (var r in TransplanarState.RepairTargets) state.ContributeRepair(r.Key, r.Value);
-                if (!state.Repaired) { Tell(player, "Repair the Transplanar first (temporal gears, metal parts, metal scraps)."); return; }
                 if (state.MateraTotal >= TransplanarState.MateraTarget * TransplanarState.MateraCategories.Count)
                     { Tell(player, "All Matera reserves are already full."); return; }
-                if (state.ReplenishMatera()) { Refresh(); Tell(player, "Matera reserves replenished.", false); }
+                if (state.ReplenishMatera()) { UpdateDial(); Tell(player, "Matera reserves replenished.", false); }
                 return;
             }
             if (stack.Collectible.Code.ToString() == "game:paper-parchment")
@@ -91,45 +91,41 @@ public sealed class FocusEntity : BlockEntity
             }
             if (stack.Item is Directive)
             {
-                if (TryRedeem(slot)) PlayDialedSound();
-                return;
-            }
-            if (!state.Repaired && MateraInputs.Repair(stack) is { } repair)
-            {
-                int used = state.ContributeRepair(repair, stack.StackSize);
-                if (used <= 0) Tell(player, "That repair is already complete.");
-                Take(slot, used);
+                if (TryRedeem(slot) && !wasMatched && Matched) PlayDialedSound();
                 return;
             }
             if (stack.Collectible.Code.ToString() == MateraInputs.Sanzu)
             {
                 if (state.HasSanzu) { Tell(player, "A Sanzu Rift is already installed."); return; }
-                if (!state.Repaired) { Tell(player, "Repair the Transplanar before installing the Sanzu Rift."); return; }
-                if (!state.FullMatera) { Tell(player, "Fill the Matera reserves before installing the Sanzu Rift (use Jonas' Matera Container)."); return; }
                 if (state.TryInstallSanzu())
                 {
-                    if (creative) { Refresh(); Tell(player, "Sanzu Rift installed. Now place the 16 focus items.", false); }
-                    else { Take(slot, 1); Tell(player, "Sanzu Rift installed. Now place the 16 focus items.", false); }
+                    if (!creative) Take(slot, 1);
+                    UpdateDial();
+                    Tell(player, "Sanzu Rift installed.", false);
                 }
                 return;
             }
-            if (!state.Ready || player.Entity.Controls.Sneak)
+            bool canFocus = Catalog.CanFocus(stack);
+            if (!canFocus || player.Entity.Controls.Sneak)
             {
-                if (!state.Repaired) { Tell(player, "Repair the Transplanar first (temporal gears, metal parts, metal scraps)."); return; }
-                if (MateraInputs.Solid(stack) is { } category)
+                if (MateraInputs.Repair(stack) is { } repair)
+                {
+                    int used = state.ContributeRepair(repair, stack.StackSize);
+                    if (used == 0) Tell(player, "That repair is already complete.");
+                    Take(slot, used);
+                }
+                else if (MateraInputs.Solid(stack) is { } category)
                     Take(slot, state.ContributeMatera(category, stack.StackSize));
                 else if (MateraInputs.TryWater(stack, TransplanarState.MateraTarget - state.Matera.GetValueOrDefault("water"),
                     out var drained, out int litres) && state.ContributeMatera("water", litres) == litres)
                 {
                     slot.Itemstack = drained;
                     slot.MarkDirty();
-                    Refresh();
                 }
+                UpdateDial();
                 return;
             }
-            if (!Catalog.CanFocus(stack)) return;
         }
-        bool wasMatched = Matched;
         if (!slot.Empty && items.Count < 16)
         {
             items.Add(slot.TakeOut(1));
@@ -142,8 +138,13 @@ public sealed class FocusEntity : BlockEntity
             items.RemoveAt(items.Count - 1);
         }
         else return;
-        Refresh();
-        if (!wasMatched && Matched) PlayDialedSound();
+        UpdateDial();
+
+        void UpdateDial()
+        {
+            Refresh();
+            if (!wasMatched && Matched) PlayDialedSound();
+        }
     }
 
     private void PlayDialedSound() =>
@@ -165,9 +166,9 @@ public sealed class FocusEntity : BlockEntity
 
     internal bool TryRedeem(ItemSlot scroll)
     {
-        if (Api.Side != EnumAppSide.Server || !IsDynamic || Deadline != 0 || !state.Ready ||
+        if (Api.Side != EnumAppSide.Server || !IsDynamic || Deadline != 0 ||
             items.Count != 0 || scroll.Empty || Directive.Read(Api.World, scroll.Itemstack, Catalog, out var id) is not { } restored ||
-            Catalog.Match(state, restored) is not { Implemented: true } target || target.Id != id) return false;
+            Catalog.MatchRecipe(restored) is not { Implemented: true } target || target.Id != id) return false;
 
         scroll.TakeOut(1);
         items = restored;
@@ -183,12 +184,11 @@ public sealed class FocusEntity : BlockEntity
         else sp.SendMessage(Vintagestory.API.Config.GlobalConstants.GeneralChatGroup, message, EnumChatType.Notification);
     }
 
-    private void Take(ItemSlot slot, int count)
+    private static void Take(ItemSlot slot, int count)
     {
         if (count <= 0) return;
         slot.TakeOut(count);
         slot.MarkDirty();
-        Refresh();
     }
 
     private void Refresh()
@@ -272,9 +272,15 @@ public sealed class FocusEntity : BlockEntity
             text.AppendLine("Sit down (G) on the platform for 3 seconds to return.");
             return;
         }
-        text.AppendLine($"Focus: {items.Count}/16");
+        if (!IsDynamic) text.AppendLine($"Focus: {items.Count}/16");
         if (IsDynamic)
         {
+            static string Check(bool complete) => complete ? "✓" : "☐";
+            var recipe = Catalog.MatchRecipe(items);
+            bool linked = Deadline > RetroSystem.Now;
+            text.AppendLine($"{Check(state.Repaired && state.FullMatera)} Supplies (repairs and Matera)");
+            text.AppendLine($"{Check(linked || recipe != null)} Focus ({(linked ? "in use" : recipe?.Name ?? $"{items.Count}/16")})");
+            text.AppendLine($"{Check(state.HasSanzu)} Bottled Sanzu Rift");
             text.AppendLine("Channels N/E/S/W (1–16):");
             for (int i = 0; i < 4; i++)
                 text.AppendLine(string.Join(" | ", Enumerable.Range(i * 4, 4)
@@ -284,10 +290,9 @@ public sealed class FocusEntity : BlockEntity
             text.AppendLine($"Matera: {state.MateraTotal}/1250 minimum ({state.NonemptyMateraCategories}/5 categories)");
             text.AppendLine(string.Join(", ", TransplanarState.MateraCategories.Select(k =>
                 $"{k} {state.Matera.GetValueOrDefault(k)}/250")));
-            text.AppendLine(state.HasSanzu ? "Sanzu installed. Sneak + right-click to add Matera." :
-                Api.World.GetItem(new AssetLocation(MateraInputs.Sanzu)) == null
-                    ? "Bottled Sanzu Rift unavailable: load a Sanzu-capable Stand Resolute build."
-                    : "Bottled Sanzu Rift required after repairs and Matera.");
+            if (!state.HasSanzu && Api.World.GetItem(new AssetLocation(MateraInputs.Sanzu)) == null)
+                text.AppendLine("Bottled Sanzu Rift unavailable. Load Stand Resolute to obtain it.");
+            text.AppendLine("Right-click for focus. Sneak + right-click for repairs or Matera.");
         }
         if (Matched || Deadline > RetroSystem.Now)
         {

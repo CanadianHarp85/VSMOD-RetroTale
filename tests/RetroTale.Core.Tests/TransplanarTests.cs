@@ -20,18 +20,19 @@ public class TransplanarTests
         Assert.True(s.TryAddFocus(new("game:a", "a")));
         Assert.True(s.TryAddFocus(new("game:b", "b")));
     }
-    [Fact] public void SanzuRequiresThresholdAndRepairs()
+    [Fact] public void SetupAcceptsFocusSanzuAndMateraBeforeRepairs()
     {
         var s = new TransplanarState();
-        Assert.False(s.TryInstallSanzu());
-        foreach (var p in TransplanarState.RepairTargets) s.ContributeRepair(p.Key, p.Value);
-        foreach (var k in TransplanarState.MateraCategories.Take(5)) s.ContributeMatera(k, 249);
-        Assert.Equal(1245, s.MateraTotal);
-        Assert.False(s.TryInstallSanzu());
-        s.ContributeMatera("nature", 5);
-        Assert.Equal(1250, s.MateraTotal);
+        var d = Destination();
+        Insert(s);
+        Assert.Equal(d, s.MatchRecipe([d]));
+        Assert.Null(s.Match([d]));
         Assert.True(s.TryInstallSanzu());
         Assert.False(s.TryInstallSanzu());
+        foreach (var k in TransplanarState.MateraCategories.Take(5)) s.ContributeMatera(k, 250);
+        Assert.Null(s.Match([d]));
+        foreach (var p in TransplanarState.RepairTargets) s.ContributeRepair(p.Key, p.Value);
+        Assert.Equal(d, s.Match([d]));
     }
     [Fact] public void AnyFiveFullReservesSufficeAndOthersCanBuffer()
     {
@@ -39,7 +40,7 @@ public class TransplanarTests
         foreach (var p in TransplanarState.RepairTargets) s.ContributeRepair(p.Key, p.Value);
         foreach (var k in TransplanarState.MateraCategories.Take(4)) s.ContributeMatera(k, 250);
         Assert.False(s.FullMatera);
-        Assert.False(s.TryInstallSanzu());
+        Assert.False(s.Ready);
         Assert.Equal(250, s.ContributeMatera("nature", 300));
         Assert.True(s.TryInstallSanzu());
         Assert.Equal(150, s.ContributeMatera("gravel-sand", 150));
@@ -49,10 +50,10 @@ public class TransplanarTests
         Assert.Equal(1500, s.MateraTotal);
         Assert.Equal(7, TransplanarState.MateraCategories.Count);
     }
-    [Fact] public void RepairsBeforeMateraAndNoOverconsumption()
+    [Fact] public void SuppliesInAnyOrderWithoutOverconsumption()
     {
         var s = new TransplanarState();
-        Assert.Equal(0, s.ContributeMatera("soil", 250));
+        Assert.Equal(250, s.ContributeMatera("soil", 250));
         Assert.Equal(2, s.ContributeRepair("temporal-gear", 100));
         Assert.Equal(0, s.ContributeRepair("temporal-gear", 1));
         Assert.False(s.Ready);
@@ -84,10 +85,9 @@ public class TransplanarTests
         Assert.True(s.CloseLink(id)); Assert.False(s.Ready);
         Assert.True(s.Repaired);
         Assert.False(s.HasSanzu);
-        Assert.False(s.TryInstallSanzu());
-        foreach (var k in TransplanarState.MateraCategories) s.ContributeMatera(k, 250);
-        Assert.False(s.Ready);
         Assert.True(s.TryInstallSanzu());
+        Assert.False(s.Ready);
+        foreach (var k in TransplanarState.MateraCategories) s.ContributeMatera(k, 250);
         Assert.True(s.Ready);
     }
     [Fact] public void BufferedSanzuSurvivesAtThreshold()

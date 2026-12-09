@@ -307,11 +307,15 @@ public sealed class RetroSystem : ModSystem
     {
         var destination = DestinationFor(dimension);
         bool isVoid = destination?.Kind == "void";
+        int skyMode = destination?.Kind == "resolute"
+            ? destination.Id == "evergrowth" ? 2 : 3
+            : isVoid ? 1 : 0;
+        player.Entity.WatchedAttributes.SetBool(VioletSkyRenderer.VoidSkyKey, isVoid);
+        player.Entity.WatchedAttributes.SetInt(VioletSkyRenderer.SkyModeKey, skyMode);
         player.Entity.WatchedAttributes.SetInt(VoidGravity.ZeroStabilityDimension,
             isVoid || destination?.Kind == "rustworld" ? dimension : -1);
-        player.Entity.WatchedAttributes.SetBool(VioletSkyRenderer.VoidSkyKey, isVoid);
         player.Entity.WatchedAttributes.SetInt(VioletSkyRenderer.DimensionKey,
-            isVoid || destination?.Lighting == "violet-dim" ? dimension : -1);
+            skyMode != 0 || destination?.Lighting == "violet-dim" ? dimension : -1);
     }
 
     private void SetClock(IServerPlayer player, long deadline) =>
