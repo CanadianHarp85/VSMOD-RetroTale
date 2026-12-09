@@ -24,6 +24,7 @@ public sealed class RetroSystem : ModSystem
     private ClientAtlasWorkaround? atlasWorkaround;
     private VioletSkyRenderer? violetSky;
     private ResoluteGlow? resoluteGlow;
+    private AvaloyReturn? avaloyReturn;
     private VoidGravity? voidGravity;
     private VoidEncounters? voidEncounters;
     private VoidVisuals? voidVisuals;
@@ -151,6 +152,7 @@ public sealed class RetroSystem : ModSystem
     public override void StartServerSide(ICoreServerAPI sapi)
     {
         api = sapi;
+        avaloyReturn = new AvaloyReturn(sapi);
         clockChannel = sapi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>()
             .RegisterMessageType<ClocheLightPacket>();
         manifold = sapi.GetManifoldServer(this) ?? throw new InvalidOperationException("RetroTale requires Manifold 0.6.1.");
@@ -262,6 +264,7 @@ public sealed class RetroSystem : ModSystem
     {
         if (manifold != null) manifold.Transitions.PlayerEntered -= OnEnteredDimension;
         death?.Dispose();
+        avaloyReturn?.Dispose();
         violetSky?.Dispose();
         resoluteGlow?.Dispose();
         voidGravity?.Dispose();
@@ -364,7 +367,7 @@ public sealed class RetroSystem : ModSystem
         return instances.GetValueOrDefault(id);
     }
 
-    private bool IsDestination(int dimension) => dimension == township || InstanceFor(dimension) != null;
+    internal bool IsDestination(int dimension) => dimension == township || InstanceFor(dimension) != null;
 
     internal bool TryCloseLink(IServerPlayer player, Guid id)
     {
@@ -987,14 +990,23 @@ public sealed class RetroSystem : ModSystem
         SaveVisits();
     }
 
-    internal bool TryReturnThroughSanzu(IServerPlayer player)
+    internal bool TryAvaloyReturn(IServerPlayer player) => TryReturnThroughLink(player, ReturnReason.Avaloy);
+
+    internal bool TryReturnThroughSanzu(IServerPlayer player) =>
+        RestrictsTemporalGears(player.Entity.Pos.Dimension) && TryReturnThroughLink(player, ReturnReason.Sanzu);
+
+    private bool TryReturnThroughLink(IServerPlayer player, ReturnReason reason)
     {
         int dimension = player.Entity.Pos.Dimension;
-        if (!RestrictsTemporalGears(dimension) || InstanceFor(dimension) is not { } link) return false;
-        var visit = visits.GetValueOrDefault(player.PlayerUID) ?? new ReturnVisit(link.X, link.Y, link.Z,
-            link.OriginDimension, link.Link.ExpiresAtUnixMs ?? long.MaxValue, LinkId: link.Link.Id);
+        if (player.Entity is not { Alive: true, Teleporting: false } || !IsDestination(dimension)) return false;
+        var link = InstanceFor(dimension);
+        var visit = visits.GetValueOrDefault(player.PlayerUID);
+        if (visit == null && link != null)
+            visit = new ReturnVisit(link.X, link.Y, link.Z, link.OriginDimension,
+                link.Link.ExpiresAtUnixMs ?? long.MaxValue, LinkId: link.Link.Id);
+        if (visit == null) return false;
         if (visit.PendingReason != null || visit.InstabilityAt != null || visit.Due(Now) != null) return false;
-        BeginReturn(player, visit, ReturnReason.Sanzu);
+        BeginReturn(player, visit, reason);
         return true;
     }
 

@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.10.5
+
+- Route Lost Relics Avaloy casts in RetroTale destinations back to the original Transplanar through the safe return path.
+
 ## 0.10.4
 
 - Give Seraphs the standard respawn glow while they visit Resolute destinations and for ten real-time minutes after they leave.
