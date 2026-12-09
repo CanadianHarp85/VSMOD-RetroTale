@@ -178,8 +178,8 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
                 }
                 if (d2 <= radius * radius)
                 {
-                    int offset = feature.Kind is 1 or 3 && d2 > radius ? 1 : 0;
-                    set(top + offset, lamp != 0 && texture % 6 == 0 ? lamp : caps[feature.Kind]);
+                    int offset = !VioletSky && feature.Kind is 1 or 3 && d2 > radius ? 1 : 0;
+                    set(top + offset, !VioletSky && lamp != 0 && texture % 6 == 0 ? lamp : caps[feature.Kind]);
                     if (feature.Kind is 0 or 2 && d2 <= (radius - 1) * (radius - 1)) set(top + 1, caps[feature.Kind]);
                 }
             }

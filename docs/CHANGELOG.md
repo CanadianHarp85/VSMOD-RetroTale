@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.6.3
+
+- Use the exact fan coral model without its separate detail mesh for Twigfans, and give them the same hand-breaking resistance as tall grass.
+- Keep dim Violet glow fungi on the ground in newly generated pockets. Giant mushroom caps stay solid and connected.
+
 ## 0.6.2
 
 - Position cloche point lights in dimension-aware coordinates so they can illuminate the destination deck.
