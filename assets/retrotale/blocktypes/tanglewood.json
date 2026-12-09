@@ -1,0 +1,18 @@
+{
+  "code": "tanglewood",
+  "creativeinventory": { "almostmods": ["*"] },
+  "blockmaterial": "Wood",
+  "shape": { "base": "game:block/aquatic/coral/branched1", "scale": 1.35 },
+  "textures": { "sponge1": { "base": "game:block/creature/aquatic/coral/branched/brown1" } },
+  "renderpass": "OpaqueNoCull",
+  "randomizeRotations": true,
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "lightAbsorption": 0,
+  "resistance": 2,
+  "sounds": { "place": "game:block/wood", "break": "game:block/wood", "hit": "game:block/wood" },
+  "drops": [
+    { "type": "item", "code": "game:firewood", "quantity": { "avg": 2, "var": 0 } },
+    { "type": "item", "code": "game:stick", "quantity": { "avg": 3, "var": 1 } }
+  ]
+}

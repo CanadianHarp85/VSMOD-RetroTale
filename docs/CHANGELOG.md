@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.7.2
+
+- Give the Void pockets a dark sky and half-strength gravity.
+- Grow Tanglewood in Void Tangle with harvestable sticks and firewood. Adjacent devil's bolete and black trumpet regrow ten times faster than ordinary mycelium.
+
 ## 0.7.1
 
 - Give all Apportation Directives a rolled parchment model with a ribbon and wax seal.

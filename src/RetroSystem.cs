@@ -23,6 +23,7 @@ public sealed class RetroSystem : ModSystem
     private CountdownHud? hud;
     private ClientAtlasWorkaround? atlasWorkaround;
     private VioletSkyRenderer? violetSky;
+    private VoidGravity? voidGravity;
     private ClocheLights? clocheLights;
     private readonly Dictionary<string, (long Sync, long Trace)> lastClock = new();
     private readonly Dictionary<string, object> loadingReturn = new();
@@ -69,6 +70,7 @@ public sealed class RetroSystem : ModSystem
     }
     public override void Start(ICoreAPI core)
     {
+        voidGravity = new VoidGravity(core, dimension => instanceRegistry != null && DestinationFor(dimension)?.Kind == "void");
         brigandTraders = new BrigandTraders();
         // The Normal phase (StartClientSide) follows texture atlas startup.
         if (core.Side == EnumAppSide.Client) ConfigureClientAtlas();
@@ -76,6 +78,7 @@ public sealed class RetroSystem : ModSystem
         core.RegisterBlockClass("RetroTaleDynamicPlatform", typeof(DynamicPlatform));
         core.RegisterItemClass("RetroTaleDirective", typeof(Directive));
         core.RegisterBlockEntityClass("RetroTaleFocus", typeof(FocusEntity));
+        core.RegisterBlockEntityClass("RetroTaleTangleMycelium", typeof(TangleMycelium));
     }
 
     private void ConfigureClientAtlas()
@@ -144,6 +147,7 @@ public sealed class RetroSystem : ModSystem
                     case Township town: town.StockChest(column); break;
                     case OverworldPocket pocket: pocket.Furnish(column); break;
                     case DesertedValley valley: valley.Furnish(column); break;
+                    case VoidPocket pocket: pocket.Furnish(column); break;
                 }
             }
         };
@@ -229,6 +233,7 @@ public sealed class RetroSystem : ModSystem
         if (manifold != null) manifold.Transitions.PlayerEntered -= OnEnteredDimension;
         death?.Dispose();
         violetSky?.Dispose();
+        voidGravity?.Dispose();
         clocheLights?.Dispose();
         arcticKingHarvest?.Dispose();
         brigandTraders?.Dispose();
@@ -274,9 +279,14 @@ public sealed class RetroSystem : ModSystem
         SaveVisits();
         Trace(player, $"Manifold departure event respawn={e.IsRespawn} target={e.TargetDimension.InternalId}/{e.TargetPosition.X}/{e.TargetPosition.Y}/{e.TargetPosition.Z}; awaiting actual arrival", visits[uid]);
     }
-    private void UpdateVioletSky(IServerPlayer player, int dimension) =>
+    private void UpdateVioletSky(IServerPlayer player, int dimension)
+    {
+        var destination = DestinationFor(dimension);
+        bool isVoid = destination?.Kind == "void";
+        player.Entity.WatchedAttributes.SetBool(VioletSkyRenderer.VoidSkyKey, isVoid);
         player.Entity.WatchedAttributes.SetInt(VioletSkyRenderer.DimensionKey,
-            DestinationFor(dimension)?.Lighting == "violet-dim" ? dimension : -1);
+            isVoid || destination?.Lighting == "violet-dim" ? dimension : -1);
+    }
 
     private void SetClock(IServerPlayer player, long deadline) =>
         clockChannel.SendPacket(new CountdownPacket { DeadlineUnixMs = deadline == long.MaxValue ? 0 : deadline, ServerUnixMs = Now }, player);

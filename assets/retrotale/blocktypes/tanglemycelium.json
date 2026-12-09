@@ -1,0 +1,9 @@
+{
+  "code": "tanglemycelium",
+  "entityClass": "RetroTaleTangleMycelium",
+  "blockmaterial": "Stone",
+  "variantgroups": [{ "code": "fungus", "states": ["devilbolete", "blacktrumpet"] }],
+  "textures": { "all": { "base": "game:block/stone/rock/slate1" } },
+  "resistance": 3,
+  "drops": [{ "type": "block", "code": "game:rock-slate" }]
+}

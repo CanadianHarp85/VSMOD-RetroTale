@@ -1,5 +1,10 @@
 # RetroTale development decisions
 
+## 0.7.2
+
+- Use Manifold's dark-sky cap and a dedicated dark palette for all three Void destinations. Scale controlled and passive entity gravity in those destinations without changing fall-death handling.
+- Grow Tanglewood on clear Void Tangle surfaces beyond the arrival area. Fruiting sites use the vanilla mycelium growth interval of 10–20 in-game days divided by ten, with each timer stored on its substrate.
+
 ## 0.7.0
 
 - Split the Void milestone. Start with all three layouts, travel, and ore placement. Use creative Devoid Fuzz to test Monarchium pending Witness drops.

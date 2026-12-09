@@ -1,4 +1,6 @@
 {
+  "block-tanglewood": "Tanglewood",
+  "block-tanglemycelium-*": "Tanglewood Mycelium",
   "item-devoidfuzz": "Devoid Fuzz",
   "entity-royal-razorback-male": "Royal Razorback",
   "directive-named": "Apportation Directive for {0}",

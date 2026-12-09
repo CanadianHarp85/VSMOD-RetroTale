@@ -50,12 +50,13 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
         strategies[link.Id] = strategy;
         try
         {
-            manifold.Registry.Define(code).Persistent()
+            var builder = manifold.Registry.Define(code).Persistent()
                 .WithMetadata(InstanceMarker, link.Id.ToString("N"))
                 .WithWorldgen(strategy)
                 .WithFixedSpawn(new BlockPos(Township.X, Township.Floor + 1, Township.Z, 0))
-                .WithGenerationRadius(1).WithRespawnBehavior(RespawnBehavior.Overworld)
-                .Create();
+                .WithGenerationRadius(1).WithRespawnBehavior(RespawnBehavior.Overworld);
+            if (definition.Kind == "void") builder.WithDarkSky(104);
+            builder.Create();
         }
         catch
         {

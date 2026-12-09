@@ -1,3 +1,4 @@
+using Manifold.Api.Events;
 using Manifold.Api.Worldgen;
 using RetroTale.Core;
 using Vintagestory.API.Common;
@@ -10,6 +11,8 @@ internal sealed class VoidPocket(int seed, DestinationDefinition definition) : I
     private readonly VoidLayout layout = new(seed, definition.Id);
     private readonly int[,] deposits = new int[2, 3];
     private int mantle;
+    private int tanglewood;
+    private int[] mycelium = [], mushrooms = [];
     private int[] deck = [];
 
     public void OnInitialize(IWorldgenInitContext ctx)
@@ -17,6 +20,10 @@ internal sealed class VoidPocket(int seed, DestinationDefinition definition) : I
         int Block(string code) => ctx.Api.World.GetBlock(new AssetLocation(code))?.Id
             ?? throw new InvalidOperationException($"Missing Void block {code}.");
         mantle = Block("game:mantle");
+        tanglewood = Block("retrotale:tanglewood");
+        string[] species = ["devilbolete", "blacktrumpet"];
+        mycelium = species.Select(name => Block($"retrotale:tanglemycelium-{name}")).ToArray();
+        mushrooms = species.Select(name => Block($"game:mushroom-{name}-normal")).ToArray();
         int index = 0;
         foreach (string rock in new[] { "chert", "slate" })
         {
@@ -51,6 +58,43 @@ internal sealed class VoidPocket(int seed, DestinationDefinition definition) : I
                 pos.Y = Township.Floor + 1;
                 ctx.BlockAccessor.SetBlock(deck[dx + dz * 2], pos);
             }
+            if (definition.Id == "void-tangle" && CanGrow(dx, dz))
+            {
+                if (HasTanglewood(dx, dz))
+                {
+                    pos.Y = Township.Floor + 1;
+                    ctx.BlockAccessor.SetBlock(tanglewood, pos);
+                }
+                else if (CanGrow(dx - 1, dz) && HasTanglewood(dx - 1, dz))
+                {
+                    int fungus = (int)(layout.Hash(dx, 1, dz) & 1);
+                    pos.Y = Township.Floor;
+                    ctx.BlockAccessor.SetBlock(mycelium[fungus], pos);
+                    pos.Y++;
+                    ctx.BlockAccessor.SetBlock(mushrooms[fungus], pos);
+                }
+            }
         }
     }
+
+    internal void Furnish(ColumnGeneratedEventArgs column)
+    {
+        if (definition.Id != "void-tangle") return;
+        var acc = column.BlockAccessor;
+        var pos = new BlockPos(0, Township.Floor, 0, column.Dimension.InternalId);
+        for (int x = column.ChunkX * 32; x < (column.ChunkX + 1) * 32; x++)
+        for (int z = column.ChunkZ * 32; z < (column.ChunkZ + 1) * 32; z++)
+        {
+            pos.X = x;
+            pos.Z = z;
+            if (mycelium.Contains(acc.GetBlock(pos).Id) && acc.GetBlockEntity(pos) == null)
+                acc.SpawnBlockEntity("RetroTaleTangleMycelium", pos);
+        }
+    }
+
+    private bool CanGrow(int x, int z) => Math.Max(Math.Abs(x), Math.Abs(z)) > 7 &&
+        layout.Stone(x, 0, z) != 0 && layout.Stone(x, 1, z) == 0;
+
+    private bool HasTanglewood(int x, int z) =>
+        (x & 1) == 0 && layout.Hash(x, 17, z) % 29 == 0;
 }

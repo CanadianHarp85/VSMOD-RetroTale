@@ -8,6 +8,7 @@ namespace RetroTale;
 internal sealed class VioletSkyRenderer : IDisposable
 {
     internal const string DimensionKey = "retrotaleVioletSkyDimension";
+    internal const string VoidSkyKey = "retrotaleVoidSky";
     private readonly Harmony patch = new("retrotale.violet-sky");
     private readonly ICoreClientAPI api;
     private readonly ILogger logger;
@@ -60,6 +61,7 @@ internal sealed class VioletSkyRenderer : IDisposable
         {
             shader.UniformMatrix("projectionMatrix", render.CurrentProjectionMatrix);
             shader.UniformMatrix("viewMatrix", render.CurrentModelviewMatrix);
+            shader.Uniform("voidSky", player.WatchedAttributes.GetBool(VoidSkyKey) ? 1 : 0);
             render.RenderMesh(mesh);
         }
         finally
