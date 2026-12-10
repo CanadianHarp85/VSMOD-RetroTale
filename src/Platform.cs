@@ -32,10 +32,7 @@ public sealed class FocusEntity : BlockEntity
     internal Guid Session { get; private set; } = Guid.NewGuid();
     internal DestinationDefinition? Destination => IsDynamic
         ? Catalog.Match(state, items)
-        : items.Count == TransplanarState.ChannelCount &&
-          Catalog.Township.Focus.All(rule => Catalog.Describe(items, Catalog.Township)
-              .Count(item => item.Category == rule.Key) == rule.Value)
-            ? Catalog.Township : null;
+        : Catalog.Describe(items, Catalog.Township) != null ? Catalog.Township : null;
     internal bool Matched => Destination != null;
     public override void Initialize(ICoreAPI api)
     {
@@ -95,7 +92,8 @@ public sealed class FocusEntity : BlockEntity
             }
             if (stack.Item is Directive)
             {
-                if (TryRedeem(slot) && !wasMatched && Matched) PlayDialedSound();
+                if (!TryRedeem(slot)) Tell(player, Vintagestory.API.Config.Lang.Get("retrotale:notice-directive-invalid"));
+                else if (!wasMatched && Matched) PlayDialedSound();
                 return;
             }
             if (stack.Collectible.Code.ToString() == MateraInputs.Sanzu)
@@ -220,7 +218,8 @@ public sealed class FocusEntity : BlockEntity
         if (IsDynamic)
         {
             if (Destination is not { Implemented: true } destination) return null;
-            state.Focus = Catalog.Describe(items, destination);
+            if (Catalog.Describe(items, destination) is not { } classified) return null;
+            state.Focus = classified;
             if (!state.CommitLink(destination, link.Id, link.DimensionCode, link.OpenedAtUnixMs, link.Seed)) return null;
         }
         else state.Link = link;

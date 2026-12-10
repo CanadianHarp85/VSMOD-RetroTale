@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.10.10
+
+- Resolve overlapping focus categories without depending on recipe or insertion order. An item can fill only one slot, and ambiguous destinations are still rejected.
+- Show an error when a directive cannot be applied.
+
 ## 0.10.9
 
 - Accept parchment as a focus ingredient for Silent Archive until a complete recipe is ready to inscribe.
