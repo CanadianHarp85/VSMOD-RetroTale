@@ -30,7 +30,7 @@ public sealed class RetroSystem : ModSystem
     private VoidVisuals? voidVisuals;
     private ClocheLights? clocheLights;
     private readonly Dictionary<string, (long Sync, long Trace)> lastClock = new();
-    private readonly Dictionary<string, object> loadingReturn = new();
+    private readonly Dictionary<string, (object Ticket, long Timeout)> loadingReturn = new();
     private readonly Dictionary<string, long> retryReturnAt = new();
     private const string SaveKey = "retrotale-visits-v1";
     private const string WearKey = "retrotale-wear-v2";
@@ -235,6 +235,8 @@ public sealed class RetroSystem : ModSystem
             lastClock.Remove(uid);
             loadingReturn.Remove(uid);
             retryReturnAt.Remove(uid);
+            closePrompts.Remove(uid);
+            mustStand.Remove(uid);
             if (visits.TryGetValue(uid, out var disconnected)) Trace(player, "disconnect; record retained", disconnected);
         };
         api.Event.RegisterGameTickListener(Tick, 50);
@@ -428,6 +430,7 @@ public sealed class RetroSystem : ModSystem
             instances.Remove(link.Id);
             originLoadRequests.Remove(link.Id);
             endpointLoadRequests.Remove(link.Id);
+            if (extractionWear.GetValueOrDefault(link.Id)) extractionWear.Remove(link.Id);
             SaveVisits();
         }
     }
@@ -563,7 +566,8 @@ public sealed class RetroSystem : ModSystem
         }
 
         long now = api.World.ElapsedMilliseconds;
-        if (entity.Teleporting || loadingReturn.ContainsKey(uid) || retryReturnAt.GetValueOrDefault(uid) > now) return;
+        if (entity.Teleporting || retryReturnAt.GetValueOrDefault(uid) > now ||
+            loadingReturn.GetValueOrDefault(uid).Timeout > now) return;
         retryReturnAt[uid] = now + 5000;
         if (visit.Requested is { } requested)
             Trace(player, $"requested [{At(requested.Dimension, requested.CenterX, requested.Y, requested.CenterZ)}], actual [{At(pos.Dimension, pos.X, pos.Y, pos.Z)}]; retrying saved anchor", visit);
@@ -579,7 +583,7 @@ public sealed class RetroSystem : ModSystem
 
         const int radius = ReturnVisit.LandingRadius;
         var ticket = new object();
-        loadingReturn[uid] = ticket;
+        loadingReturn[uid] = (ticket, now + 30_000);
         api.WorldManager.LoadChunkColumnPriority(
             Math.Max(0, anchor.X - radius) >> 5, Math.Max(0, anchor.Z - radius) >> 5,
             Math.Min(acc.MapSizeX - 1, anchor.X + radius) >> 5, Math.Min(acc.MapSizeZ - 1, anchor.Z + radius) >> 5,
@@ -587,7 +591,7 @@ public sealed class RetroSystem : ModSystem
             {
                 OnLoaded = () => api.Event.EnqueueMainThreadTask(() =>
                 {
-                    if (loadingReturn.GetValueOrDefault(uid) != ticket) return;
+                    if (loadingReturn.GetValueOrDefault(uid).Ticket != ticket) return;
                     loadingReturn.Remove(uid);
                     if (player.ConnectionState != EnumClientState.Playing || api.World.PlayerByUid(uid) != player ||
                         player.Entity is not { Alive: true, Teleporting: false } live ||
@@ -732,7 +736,15 @@ public sealed class RetroSystem : ModSystem
                     if (!EnsureOriginLoaded(linked, now)) { tracker.Reset(); continue; }
                     if (linked.Link.VisitDeadline <= now || !tracker.Update(linked.Link.Id, linked.Link.DimensionCode, true, elapsed))
                         continue;
-                    if (!CheckClearance(player, linked.Origin, linked.Link.Color, endpoint)) continue;
+                    // A destroyed overworld deck cannot interfere with evacuation.
+                    // Still enforce clearance at the endpoint and at intact origins.
+                    if (DynamicPlatform.IsComplete(api.World.BlockAccessor, linked.Origin)
+                        ? !CheckClearance(player, linked.Origin, linked.Link.Color, endpoint)
+                        : !DynamicPlatform.HasClearance(api.World.BlockAccessor, endpoint))
+                    {
+                        tracker.Reset();
+                        continue;
+                    }
                     visit ??= new ReturnVisit(linked.X, linked.Y, linked.Z, linked.OriginDimension,
                         linked.Link.VisitDeadline, LinkId: linked.Link.Id);
                     BeginReturn(player, visit, ReturnReason.Pad);
@@ -824,6 +836,11 @@ public sealed class RetroSystem : ModSystem
         else if (focus.LinkId is Guid existing)
             instance = instances.GetValueOrDefault(existing);
         if (!opening && instance != null && !instance.Link.IsOpen(now)) return;
+        if (!opening && instance == null && focus.ActiveLink is { DimensionCode: not "retrotale:township" })
+        {
+            Tell(player, Lang.Get("retrotale:notice-link-failed"));
+            return;
+        }
         if (instance != null && focus.IsDynamic &&
             (gear == null ? !CheckClearance(player, focus.Pos, instance.Link.Color, instanceRegistry.Endpoint(instance)) :
                 !ClearInterference(player, gear, focus.Pos, instanceRegistry.Endpoint(instance))))

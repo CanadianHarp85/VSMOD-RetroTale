@@ -24,7 +24,7 @@ public sealed class FocusEntity : BlockEntity
     internal bool IsDynamic => Block?.Code.Path.StartsWith(DynamicPlatform.Family, StringComparison.Ordinal) == true;
     internal Guid? LinkId => state.Link?.Id;
     internal LinkState? ActiveLink => state.Link;
-    internal string? LinkedDestinationName => state.Link is { } link && link.IsOpen(RetroSystem.Now)
+    internal string? LinkedDestinationName => state.Link is { } link && link.VisitDeadline > RetroSystem.Now
         ? Catalog.Get(link.DestinationId)?.Name
         : null;
     private List<ItemStack> items = new(TransplanarState.ChannelCount);
@@ -56,6 +56,7 @@ public sealed class FocusEntity : BlockEntity
 
     internal void Interact(IPlayer player)
     {
+        if (!Api.World.Claims.TryAccess(player, Pos, EnumBlockAccessFlags.Use)) return;
         Expire(RetroSystem.Now);
         if (Deadline != 0)
         {
@@ -64,7 +65,6 @@ public sealed class FocusEntity : BlockEntity
             Tell(player, "The link is open. Wait for it to close before changing the Transplanar.");
             return;
         }
-        if (!Api.World.Claims.TryAccess(player, Pos, EnumBlockAccessFlags.Use)) return;
         if (IsDynamic && !DynamicPlatform.IsComplete(Api.World.BlockAccessor, Pos)) { Tell(player, "The Dynamic Transplanar is incomplete: all four 2x2 pieces are needed."); return; }
         var slot = player.InventoryManager.ActiveHotbarSlot;
         bool wasMatched = Matched;
@@ -78,11 +78,12 @@ public sealed class FocusEntity : BlockEntity
                 if (creative && !state.Repaired)
                     foreach (var r in TransplanarState.RepairTargets) state.ContributeRepair(r.Key, r.Value);
                 if (state.MateraTotal >= TransplanarState.MateraTarget * TransplanarState.MateraCategories.Count)
-                    { Tell(player, "All Matera reserves are already full."); return; }
+                    { UpdateDial(); Tell(player, "All Matera reserves are already full."); return; }
                 if (state.ReplenishMatera()) { UpdateDial(); Tell(player, "Matera reserves replenished.", false); }
                 return;
             }
-            if (stack.Collectible.Code.ToString() == "game:paper-parchment")
+            if (stack.Collectible.Code.ToString() == "game:paper-parchment" &&
+                Destination is { Implemented: true })
             {
                 if (TryInscribe(slot) is { } directive)
                 {
@@ -129,7 +130,7 @@ public sealed class FocusEntity : BlockEntity
                 return;
             }
         }
-        if (!slot.Empty && items.Count < 16)
+        if (!slot.Empty && items.Count < TransplanarState.ChannelCount)
         {
             items.Add(slot.TakeOut(1));
             slot.MarkDirty();
@@ -137,7 +138,8 @@ public sealed class FocusEntity : BlockEntity
         else if (slot.Empty && player.Entity.Controls.Sneak && items.Count > 0)
         {
             var stack = items[^1];
-            if (!player.InventoryManager.TryGiveItemstack(stack, true)) return;
+            player.InventoryManager.TryGiveItemstack(stack, true);
+            if (stack.StackSize > 0) return;
             items.RemoveAt(items.Count - 1);
         }
         else return;
@@ -359,7 +361,7 @@ public sealed class FocusEntity : BlockEntity
             state.Link = JsonSerializer.Deserialize<LinkState>(encoded);
         items.Clear();
         if (tree.GetTreeAttribute("focus") is not { } focus) return;
-        for (var i = 0; i < 16; i++)
+        for (var i = 0; i < TransplanarState.ChannelCount; i++)
             if (focus.GetItemstack(i.ToString()) is { } stack && stack.ResolveBlockOrItem(world)) items.Add(stack);
     }
 

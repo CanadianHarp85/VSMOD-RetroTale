@@ -58,4 +58,3 @@ internal sealed class ArcticKingHarvest : IDisposable
 
     public void Dispose() => patch.UnpatchAll(patch.Id);
 }
-

@@ -1,5 +1,14 @@
 # RetroTale changelog
 
+## 0.10.9
+
+- Accept parchment as a focus ingredient for Silent Archive until a complete recipe is ready to inscribe.
+- Check claim access before processing legacy platform interactions. Save creative repairs even when the Matera reservoirs were already full.
+- Keep the destination name during the return-only window. Do not route a missing dynamic instance to the legacy Township as a fallback.
+- Let visitors use the return pad after the origin deck is destroyed, and retry if a return chunk load does not call back.
+- Keep lootbag contents until the game confirms their dropped entities spawned, and preserve dimension coordinates for chest spills.
+- Make remaining-time math safe at the numeric limits and select the most urgent crossed warning independently of the schedule's order.
+
 ## 0.10.8
 
 - Add Nihlium, a nine-minute destination with a seeded, irregular impact field, an exposed meteoritic iron meteor, and occasional temporal rifts.
