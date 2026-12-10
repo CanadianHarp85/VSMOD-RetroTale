@@ -366,5 +366,18 @@
       "wild-moose"
     ],
     "centerpiece": "resolute-quince"
+  },
+  {
+    "id": "nihlium",
+    "implemented": true,
+    "name": "Nihlium",
+    "color": "#687789",
+    "visitMinutes": 9,
+    "focus": {
+      "meteoric-iron-ingot": 6,
+      "basalt": 6,
+      "rusty-gear": 4
+    },
+    "kind": "meteor"
   }
 ]

@@ -1,5 +1,11 @@
 # RetroTale development decisions
 
+## 0.10.8
+
+- Fill the ten unspecified Nihlium channels with six full basalt blocks and four rusty gears. Use a blue-gray link.
+- Use the existing temporal rift system for Nihlium's occasional rusted rifts and search for a safe surface location at the sampled column.
+- Introduce the adult Kuleyda as a creative spawn while Losting remains in development. Use ground-level fire and lava avoidance for both variants.
+
 ## 0.10.7
 
 - Apply the 5% bonus to remaining destination visit time after doubling, compounding on each accepted gear. Entry closes at the earlier cutoff and the destination pad remains available for return until the visit timer ends.

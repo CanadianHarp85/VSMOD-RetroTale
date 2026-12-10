@@ -49,7 +49,7 @@ internal sealed class VoidRifts(ICoreServerAPI api, System.Func<int, Destination
             rift.Position.SquareDistanceTo(position) <= 100);
     }
 
-    internal void Tick(EntityPos anchor)
+    internal void Tick(EntityPos anchor, bool unevenTerrain = false)
     {
         if (engine == null || nextRiftId == null || publish == null ||
             api.World.Config.GetString("temporalRifts", "visible") == "off") return;
@@ -59,6 +59,13 @@ internal sealed class VoidRifts(ICoreServerAPI api, System.Func<int, Destination
         {
             if (world.Rand.Next(18) != 0) return;
             var pos = Site(anchor, 12, 22);
+            if (unevenTerrain)
+            {
+                var surface = Enumerable.Range(-10, 20).Reverse()
+                    .Select(offset => pos.AddCopy(0, offset, 0)).FirstOrDefault(Safe);
+                if (surface == null) return;
+                pos = surface;
+            }
             if (!Safe(pos)) return;
             double now = world.Calendar.TotalHours;
             var rift = new Rift

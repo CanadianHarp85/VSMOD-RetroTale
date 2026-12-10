@@ -77,11 +77,13 @@ internal sealed class VoidEncounters(ICoreServerAPI api, System.Func<int, Destin
         foreach (var party in world.AllOnlinePlayers.Where(p => p.Entity is { Alive: true })
             .GroupBy(p => p.Entity.Pos.Dimension))
         {
-            if (destinationFor(party.Key) is not { Kind: "void" } home) continue;
+            var home = destinationFor(party.Key);
+            var anchor = party.First().Entity.Pos;
+            if (home?.Id == "nihlium") rifts.Tick(anchor, unevenTerrain: true);
+            if (home?.Kind != "void") continue;
             foreach (var player in party) PhantomActivity(player.Entity);
             var loaded = world.LoadedEntities.Values.Where(e => e.Alive && e.Pos.Dimension == party.Key &&
                 e.Code.Domain == "retrotale").ToLookup(e => e.Code.Path);
-            var anchor = party.First().Entity.Pos;
             if (home.Id == "voidspires") rifts.Tick(anchor);
             if (loaded["witness"].Count() < 3) SpawnNear("witness", anchor, 1, party);
             if (home.Id != "void-monarchium" && loaded["tamper"].Count() < 6)

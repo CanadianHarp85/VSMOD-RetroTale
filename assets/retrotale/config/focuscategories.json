@@ -31,5 +31,7 @@
   "silver-ingot": [{ "code": "game:ingot-silver", "class": "item" }],
   "devoid-fuzz": [{ "code": "retrotale:devoidfuzz", "class": "item" }],
   "sand": [{ "code": "game:sand-*", "class": "block" }],
-  "copper-ingot": [{ "code": "game:ingot-copper", "class": "item" }]
+  "copper-ingot": [{ "code": "game:ingot-copper", "class": "item" }],
+  "meteoric-iron-ingot": [{ "code": "game:ingot-meteoriciron", "class": "item" }],
+  "basalt": [{ "code": "game:rock-basalt", "class": "block" }]
 }

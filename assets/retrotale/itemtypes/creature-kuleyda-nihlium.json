@@ -1,0 +1,13 @@
+{
+  "code": "creature-kuleyda-nihlium",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "texture": {
+    "base": "retrotale:entity/kuleyda-blue"
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  }
+}

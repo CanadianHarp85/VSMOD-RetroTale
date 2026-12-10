@@ -1,0 +1,179 @@
+{
+  "code": "kuleyda-nihlium",
+  "class": "RetroTaleKuleyda",
+  "tags": [
+    "habitat-land"
+  ],
+  "weight": 60,
+  "hitboxSize": {
+    "x": 0.75,
+    "y": 2
+  },
+  "deadHitboxSize": {
+    "x": 0.75,
+    "y": 0.45
+  },
+  "eyeHeight": 1.65,
+  "client": {
+    "renderer": "Shape",
+    "size": 0.5,
+    "shape": {
+      "base": "retrotale:entity/kuleyda"
+    },
+    "textures": {
+      "fur": {
+        "base": "retrotale:entity/kuleyda-blue"
+      },
+      "chitin": {
+        "base": "game:block/cloth/wool/gray3"
+      },
+      "eye": {
+        "base": "game:block/cloth/wool/red3"
+      }
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "Average",
+        "weight": 1,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "blendMode": "Average",
+        "weight": 1
+      },
+      {
+        "code": "run",
+        "animation": "run",
+        "blendMode": "Average",
+        "weight": 1
+      },
+      {
+        "code": "attack",
+        "animation": "attack",
+        "blendMode": "Average",
+        "weight": 8
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "blendMode": "Average",
+        "weight": 8,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "health",
+        "currenthealth": 24,
+        "maxhealth": 24
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 36
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 15,
+            "chance": 0.8,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "fleeentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 2.5,
+            "movespeed": 0.04,
+            "seekingRange": 12,
+            "animation": "run",
+            "whenInEmotionState": "fleeondamage"
+          },
+          {
+            "code": "meleeattack",
+            "priority": 2,
+            "slot": 1,
+            "entityCodes": [
+              "player"
+            ],
+            "damage": 6,
+            "damageTier": 0,
+            "damageType": "SlashingAttack",
+            "minDist": 1.3,
+            "minVerDist": 1,
+            "mincooldown": 1500,
+            "maxcooldown": 1500,
+            "attackDurationMs": 800,
+            "damagePlayerAtMs": 500,
+            "animation": "attack"
+          },
+          {
+            "code": "seekentity",
+            "priority": 1.5,
+            "entityCodes": [
+              "player"
+            ],
+            "movespeed": 0.04,
+            "seekingRange": 10,
+            "animation": "run",
+            "animationSpeed": 2
+          },
+          {
+            "code": "wander",
+            "priority": 0.5,
+            "movespeed": 0.012,
+            "animation": "walk"
+          },
+          {
+            "code": "idle",
+            "priority": 0.4
+          }
+        ]
+      }
+    ]
+  }
+}

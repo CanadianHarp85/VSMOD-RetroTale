@@ -43,6 +43,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
         {
             _ when definition.Id == "deserted-valley" => new DesertedValley(link.Seed),
             _ when definition.Id == "skytedel" => new Skytedel(link.Seed),
+            _ when definition.Id == "nihlium" => new Nihlium(link.Seed),
             _ when OverworldPocket.Supports(definition.Id) => new OverworldPocket(link.Seed, definition.Id),
             "fungal" => new Mycodom(link.Seed, definition),
             "void" => new VoidPocket(link.Seed, definition),
@@ -60,6 +61,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
                 .WithWorldgen(strategy)
                 .WithFixedSpawn(new BlockPos(Township.X, Township.Floor + 1, Township.Z, 0))
                 .WithGenerationRadius(definition.Id switch { "discus" => 4,
+                    "nihlium" => 3,
                     "skytedel" or "evergrowth" or "cathedral-of-eternity" => 2, _ => 1 })
                 .WithRespawnBehavior(RespawnBehavior.Overworld);
             if (definition.Kind == "void") builder.WithDarkSky(104);
@@ -94,6 +96,8 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             rust.SpawnEncounters(endpoint.dimension);
         if (Strategy(instance.Link.Id) is Skytedel city)
             city.SpawnEncounters(endpoint.dimension);
+        if (Strategy(instance.Link.Id) is Nihlium impactField)
+            impactField.SpawnEncounters(endpoint.dimension);
         if (Strategy(instance.Link.Id) is ResolutePocket resolute)
             resolute.SpawnEncounters(endpoint.dimension, api.ModLoader.GetModSystem<ResoluteGuardians>());
         if (Strategy(instance.Link.Id) is Mycodom cavern)

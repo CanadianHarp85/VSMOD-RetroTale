@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.10.8
+
+- Add Nihlium, a nine-minute destination with a seeded, irregular impact field, an exposed meteoritic iron meteor, and occasional temporal rifts.
+- Add the six-eyed Kuleyda and the half-sized Nihlium variant. Both have creative spawners. The smaller Kuleyda inhabits Nihlium.
+
 ## 0.10.7
 
 - Right-click a linked DT with at least four Rusty Gears to shut both ends and send visitors back through the safe return path. Keep the entire stack.

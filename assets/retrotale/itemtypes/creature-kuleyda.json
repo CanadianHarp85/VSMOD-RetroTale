@@ -1,0 +1,13 @@
+{
+  "code": "creature-kuleyda",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "texture": {
+    "base": "retrotale:entity/kuleyda-brown"
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  }
+}
