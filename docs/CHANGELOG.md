@@ -1,5 +1,12 @@
 # RetroTale changelog
 
+## 0.10.15
+
+- Integrate the v0.10.14 Windows source snapshot with the focus and recovery fixes already on main.
+- Cap each new Wish group at the remaining nearby spawn budget and require baby Lankbugs to fit at their chosen site.
+- Resolve available Void Hole creatures without issuing missing-type lookups for optional mods.
+- Prevent faraway chunks from wrapping Haunted Disc distance calculations.
+
 ## 0.10.10
 
 - Resolve overlapping focus categories without depending on recipe or insertion order. An item can fill only one slot, and ambiguous destinations are still rejected.

@@ -21,7 +21,6 @@ public sealed class FungalConfig
     public int MaxMobsNearHole { get; set; } = 4;
     public float MobReleaseSeconds { get; set; } = 45f;
     public float PlayerActivationRange { get; set; } = 48f;
-    public float SodWeight { get; set; } = 0.4f;
     public float GlirtWeight { get; set; } = 0.4f;
     public float TiollicWeight { get; set; } = 0.2f;
 }
@@ -112,22 +111,27 @@ public sealed class EntityFungalHole : Entity
     {
         int nearby = World.GetEntitiesAround(Pos.XYZ, 24, 12, e => e.Alive && IsFungal(e)).Length;
         if (nearby >= Config.MaxMobsNearHole) return;
-        string code = PickMob();
+        string? code = PickMob();
+        if (code == null) return;
         var pos = Pos.AsBlockPos.Up();
-        if (code == "tiollic" && !HasHeadroom(pos, 4)) code = "glirt";
-        if (!HasHeadroom(pos, code == "sod" ? 1 : 2)) return;
+        if (code == "tiollic" && !HasHeadroom(pos, 4))
+        {
+            if (Config.GlirtWeight <= 0) return;
+            code = "glirt";
+        }
+        if (!HasHeadroom(pos, 2)) return;
         SpawnMob(code, Pos.X + (World.Rand.NextDouble() - 0.5), Pos.Y + 0.1, Pos.Z + (World.Rand.NextDouble() - 0.5));
     }
 
     internal static bool IsFungal(Entity e) => e.Properties.Attributes?["retrotaleFungal"].AsBool() == true;
 
-    private string PickMob()
+    private string? PickMob()
     {
-        float total = Config.SodWeight + Config.GlirtWeight + Config.TiollicWeight;
-        float roll = (float)World.Rand.NextDouble() * Math.Max(total, 0.0001f);
-        if ((roll -= Config.SodWeight) < 0) return "sod";
-        if ((roll -= Config.GlirtWeight) < 0) return "glirt";
-        return "tiollic";
+        float glirt = float.IsFinite(Config.GlirtWeight) ? Math.Max(0, Config.GlirtWeight) : 0;
+        float tiollic = float.IsFinite(Config.TiollicWeight) ? Math.Max(0, Config.TiollicWeight) : 0;
+        double total = (double)glirt + tiollic;
+        if (total == 0) return null;
+        return World.Rand.NextDouble() * total < glirt ? "glirt" : "tiollic";
     }
 
     private bool HasHeadroom(BlockPos pos, int height)
@@ -172,7 +176,11 @@ public sealed class FungalSystem : ModSystem
     private static readonly AssetLocation HoleCode = new("retrotale", "fungalhole");
     private ICoreServerAPI api = null!;
 
-    public override void Start(ICoreAPI core) => core.RegisterEntity("RetroTaleFungalHole", typeof(EntityFungalHole));
+    public override void Start(ICoreAPI core)
+    {
+        core.RegisterEntity("RetroTaleFungalHole", typeof(EntityFungalHole));
+        core.RegisterEntity("RetroTaleVoidHole", typeof(EntityVoidHole));
+    }
 
     public override void StartServerSide(ICoreServerAPI sapi)
     {
@@ -190,6 +198,22 @@ public sealed class FungalSystem : ModSystem
 
         int ms = (int)(Math.Max(5f, EntityFungalHole.Config.CheckIntervalSeconds) * 1000);
         sapi.Event.RegisterGameTickListener(_ => Check(), ms, ms);
+
+        sapi.ChatCommands.Create("voidhole")
+            .WithDescription("Open a Void Hole at your feet")
+            .RequiresPrivilege(Privilege.controlserver).RequiresPlayer()
+            .HandleWith(args =>
+            {
+                var pos = args.Caller.Entity.Pos;
+                var type = sapi.World.GetEntityType(new AssetLocation("retrotale", "voidhole"));
+                if (type == null) return TextCommandResult.Error("Could not open a Void Hole.");
+                var hole = sapi.World.ClassRegistry.CreateEntity(type);
+                hole.Pos.SetPos(pos.X, pos.Y, pos.Z);
+                hole.Pos.Dimension = pos.Dimension;
+                hole.Pos.Yaw = pos.Yaw;
+                sapi.World.SpawnEntity(hole);
+                return TextCommandResult.Success("A Void Hole opens.");
+            });
 
         sapi.ChatCommands.Create("fungalhole")
             .WithDescription("Open a fungal hole at your feet, or close holes near you")

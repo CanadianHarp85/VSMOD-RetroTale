@@ -1,0 +1,18 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": { "dot": "game:block/cloth/basic/white" },
+  "elements": [{
+    "name": "Dot",
+    "from": [6.5, 0, 6.5],
+    "to": [9.5, 3, 9.5],
+    "faces": {
+      "north": { "texture": "#dot", "uv": [0, 0, 3, 3] },
+      "east": { "texture": "#dot", "uv": [0, 0, 3, 3] },
+      "south": { "texture": "#dot", "uv": [0, 0, 3, 3] },
+      "west": { "texture": "#dot", "uv": [0, 0, 3, 3] },
+      "up": { "texture": "#dot", "uv": [0, 0, 3, 3] },
+      "down": { "texture": "#dot", "uv": [0, 0, 3, 3] }
+    }
+  }]
+}

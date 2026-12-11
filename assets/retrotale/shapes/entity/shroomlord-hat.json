@@ -1,0 +1,8 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {"cap":"game:block/plant/mushroom/flyagariccap","pores":"game:block/plant/mushroom/flyagaricpores"},
+  "elements": [
+    {"name":"Mushroom Hat","from":[-2.6,4.65,-2.3],"to":[8,5.45,7.2],"stepParentName":"Head","children":[{"name":"Rim","from":[-0.3,0.8,-0.3],"to":[10.9,2.3,9.8],"faces":{"north":{"texture":"#cap","uv":[0,0,8,8]},"south":{"texture":"#cap","uv":[0,0,8,8]},"east":{"texture":"#cap","uv":[0,0,8,8]},"west":{"texture":"#cap","uv":[0,0,8,8]},"up":{"texture":"#cap","uv":[0,0,8,8]},"down":{"texture":"#cap","uv":[0,0,8,8]}}},{"name":"Slope","from":[1,2.3,0.8],"to":[9.6,3.8,8.7],"faces":{"north":{"texture":"#cap","uv":[0,0,8,8]},"south":{"texture":"#cap","uv":[0,0,8,8]},"east":{"texture":"#cap","uv":[0,0,8,8]},"west":{"texture":"#cap","uv":[0,0,8,8]},"up":{"texture":"#cap","uv":[0,0,8,8]},"down":{"texture":"#cap","uv":[0,0,8,8]}}},{"name":"Crown","from":[2.3,3.8,1.9],"to":[8.3,4.55,7.4],"faces":{"north":{"texture":"#cap","uv":[0,0,8,8]},"south":{"texture":"#cap","uv":[0,0,8,8]},"east":{"texture":"#cap","uv":[0,0,8,8]},"west":{"texture":"#cap","uv":[0,0,8,8]},"up":{"texture":"#cap","uv":[0,0,8,8]},"down":{"texture":"#cap","uv":[0,0,8,8]}}}],"faces":{"north":{"texture":"#pores","uv":[0,0,8,8]},"south":{"texture":"#pores","uv":[0,0,8,8]},"east":{"texture":"#pores","uv":[0,0,8,8]},"west":{"texture":"#pores","uv":[0,0,8,8]},"up":{"texture":"#pores","uv":[0,0,8,8]},"down":{"texture":"#pores","uv":[0,0,8,8]}}}
+  ]
+}

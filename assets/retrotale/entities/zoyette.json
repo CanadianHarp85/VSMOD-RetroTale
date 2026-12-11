@@ -1,0 +1,74 @@
+{
+  "code": "zoyette",
+  "class": "RetroTaleZoyette",
+  "tags": [
+    "animal",
+    "habitat-land"
+  ],
+  "weight": 225,
+  "hitboxSize": {
+    "x": 1.4,
+    "y": 1.9
+  },
+  "deadHitboxSize": {
+    "x": 1.4,
+    "y": 0.55
+  },
+  "eyeHeight": 1.7,
+  "client": {
+    "renderer": "Shape",
+    "size": 1,
+    "shape": {
+      "base": "retrotale:entity/zoyette"
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.08
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "run",
+        "animation": "run",
+        "weight": 4
+      },
+      {
+        "code": "bite",
+        "animation": "bite",
+        "weight": 10
+      },
+      {
+        "code": "eat",
+        "animation": "eat",
+        "weight": 12
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.08
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 12,
+        "currenthealth": 12
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 16
+      }
+    ]
+  }
+}

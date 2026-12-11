@@ -1,0 +1,117 @@
+{
+  "code": "lankbug",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "habitat-land"
+  ],
+  "weight": 18,
+  "hitboxSize": {
+    "x": 1.5,
+    "y": 1
+  },
+  "deadHitboxSize": {
+    "x": 1.5,
+    "y": 0.4
+  },
+  "eyeHeight": 0.85,
+  "client": {
+    "renderer": "Shape",
+    "size": 1,
+    "shape": {
+      "base": "retrotale:entity/lankbug"
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.03
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.03
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "currenthealth": 9,
+        "maxhealth": 9
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 14
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "aggressiveondamage",
+            "duration": 14,
+            "chance": 1,
+            "slot": 0,
+            "priority": 2,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "priority": 2,
+            "slot": 1,
+            "entityCodes": [
+              "player",
+              "retrotale:felmite",
+              "retrotale:kuleyda",
+              "retrotale:kuleyda-nihlium"
+            ],
+            "damage": 3,
+            "damageTier": 0,
+            "damageType": "PiercingAttack",
+            "minDist": 1.3,
+            "minVerDist": 1.15,
+            "mincooldown": 950,
+            "maxcooldown": 1400,
+            "damagePlayerAtMs": 200,
+            "attackDurationMs": 520,
+            "whenInEmotionState": "aggressiveondamage"
+          },
+          {
+            "code": "seekentity",
+            "priority": 1.6,
+            "entityCodes": [
+              "player",
+              "retrotale:felmite",
+              "retrotale:kuleyda",
+              "retrotale:kuleyda-nihlium"
+            ],
+            "movespeed": 0.033,
+            "seekingRange": 15,
+            "mincooldown": 250,
+            "maxcooldown": 500,
+            "whenInEmotionState": "aggressiveondamage"
+          },
+          {
+            "code": "wander",
+            "priority": 0.4,
+            "movespeed": 0.014
+          }
+        ]
+      }
+    ]
+  }
+}

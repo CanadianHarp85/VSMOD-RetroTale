@@ -9,6 +9,7 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
+using Vintagestory.GameContent;
 
 namespace RetroTale;
 
@@ -19,6 +20,8 @@ public sealed class RetroSystem : ModSystem
     private static readonly AssetLocation PadCode = new("retrotale", "returnpad");
     private static readonly AssetLocation Overworld = new("manifold", "overworld");
     private const string Channel = "retrotale-countdown";
+    private SystemTemporalStability? temporalStability;
+    private Func<bool>? resoluteStormActive;
     private IServerNetworkChannel clockChannel = null!;
     private CountdownHud? hud;
     private ClientAtlasWorkaround? atlasWorkaround;
@@ -98,6 +101,8 @@ public sealed class RetroSystem : ModSystem
         core.RegisterEntity("RetroTaleCrumb", typeof(EntityCrumb));
         core.RegisterEntity("RetroTaleCrumbGloop", typeof(EntityCrumbGloop));
         core.RegisterEntity("RetroTaleBulk", typeof(EntityBulk));
+        core.RegisterEntity("RetroTaleJuxtiel", typeof(EntityJuxtiel));
+        core.RegisterEntity("RetroTaleRitualFist", typeof(EntityRitualFist));
         core.RegisterEntity("RetroTaleKuleyda", typeof(EntityKuleyda));
     }
 
@@ -153,6 +158,16 @@ public sealed class RetroSystem : ModSystem
     public override void StartServerSide(ICoreServerAPI sapi)
     {
         api = sapi;
+        sapi.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () =>
+        {
+            temporalStability = sapi.ModLoader.GetModSystem<SystemTemporalStability>();
+            var resolute = sapi.ModLoader.Systems.FirstOrDefault(system =>
+                system.GetType().Name == "ResoluteStormSystem" && system.Mod.Info.ModID == "standresolute");
+            if (resolute?.GetType().GetProperty("StormActive",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
+                System.Reflection.BindingFlags.NonPublic)?.GetMethod is { ReturnType: var type } getter && type == typeof(bool))
+                resoluteStormActive = getter.CreateDelegate<Func<bool>>(resolute);
+        });
         avaloyReturn = new AvaloyReturn(sapi);
         clockChannel = sapi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>()
             .RegisterMessageType<ClocheLightPacket>();
@@ -412,6 +427,8 @@ public sealed class RetroSystem : ModSystem
 
     private DestinationDefinition? DestinationFor(int dimension) => dimension == township ? Destinations.Township :
         InstanceFor(dimension) is { } instance ? Destinations.Get(instance.Link.DestinationId) : null;
+
+    internal bool IsHauntedDimension(int dimension) => instanceRegistry != null && DestinationFor(dimension)?.Kind == "haunted";
 
     internal bool IsVoidDimension(int dimension) => instanceRegistry != null && DestinationFor(dimension)?.Kind == "void";
 
@@ -779,6 +796,12 @@ public sealed class RetroSystem : ModSystem
             key = $"{focus.Pos.dimension}/{focus.Pos.X}/{focus.Pos.Y}/{focus.Pos.Z}";
             focus.Expire(now);
             if (focus.Deadline == 0 && !focus.Matched) { tracker.Reset(); continue; }
+            if (focus.IsDynamic && StormBlocksTransplanar())
+            {
+                tracker.Reset();
+                if (mustStand.Add(uid)) Tell(player, Lang.Get("retrotale:notice-storm-lockout"));
+                continue;
+            }
             if (focus.LinkId is Guid link && instances.GetValueOrDefault(link) is { } active &&
                 instanceRegistry.Endpoint(active) is { } deck && !EnsureEndpointLoaded(active, deck, now))
             {
@@ -810,6 +833,12 @@ public sealed class RetroSystem : ModSystem
 
     private void Enter(IServerPlayer player, BlockPos pos, FocusEntity focus, ItemSlot? gear = null)
     {
+        if (focus.IsDynamic && StormBlocksTransplanar())
+        {
+            Tell(player, Lang.Get("retrotale:notice-storm-lockout"));
+            return;
+        }
+
         bool opening = focus.Deadline == 0;
         long now = Now;
         DestinationInstance? instance = null;
@@ -940,6 +969,11 @@ public sealed class RetroSystem : ModSystem
             local.LinkId is Guid id)
             instance = instances.GetValueOrDefault(id);
         if (instance == null || instance.Link.VisitDeadline <= now) return false;
+        if (gear == "game:gear-temporal" && StormBlocksTransplanar())
+        {
+            Tell(player, Lang.Get("retrotale:notice-storm-lockout"));
+            return true;
+        }
 
         var link = instance.Link;
         LinkState updated;
@@ -1004,6 +1038,11 @@ public sealed class RetroSystem : ModSystem
         if (instance != null && instanceRegistry.Endpoint(instance)?.Equals(anchor) != true) return false;
         var origin = instance?.Origin ?? anchor;
         if (interference.GetValueOrDefault(origin).Until <= Now) return false;
+        if (StormBlocksTransplanar())
+        {
+            Tell(player, Lang.Get("retrotale:notice-storm-lockout"));
+            return true;
+        }
         if (instance != null)
         {
             if (instance.Link.IsOpen(Now) && EnsureOriginLoaded(instance, Now)) ClearInterference(player, slot, origin, anchor);
@@ -1016,6 +1055,9 @@ public sealed class RetroSystem : ModSystem
         else if (focus.Deadline == 0) Enter(player, origin, focus, slot);
         return true;
     }
+
+    internal bool StormBlocksTransplanar() =>
+        temporalStability?.StormData?.nowStormActive == true || resoluteStormActive?.Invoke() == true;
 
     private bool ClearInterference(IServerPlayer player, ItemSlot slot, BlockPos origin, BlockPos? endpoint)
     {

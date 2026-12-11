@@ -1,0 +1,50 @@
+{
+  "code": "red-scarab",
+  "class": "RetroTaleRedScarab",
+  "tags": [
+    "animal",
+    "habitat-air"
+  ],
+  "weight": 5,
+  "hitboxSize": {
+    "x": 0.65,
+    "y": 0.36
+  },
+  "deadHitboxSize": {
+    "x": 0.65,
+    "y": 0.22
+  },
+  "eyeHeight": 0.22,
+  "client": {
+    "renderer": "Shape",
+    "size": 0.72,
+    "shape": {
+      "base": "retrotale:entity/red-scarab"
+    },
+    "behaviors": [
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "fly",
+        "animation": "fly",
+        "weight": 10
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "health",
+        "currenthealth": 6,
+        "maxhealth": 6
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 12
+      }
+    ]
+  }
+}
