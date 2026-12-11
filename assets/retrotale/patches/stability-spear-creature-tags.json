@@ -1,0 +1,16 @@
+[
+  {
+    "op": "addmerge",
+    "file": "standresolute:entities/valkoyev.json",
+    "path": "/tags",
+    "value": ["resolute-creature"],
+    "dependsOn": [{ "modid": "standresolute" }]
+  },
+  {
+    "op": "addmerge",
+    "file": "lostrelics:entities/thunderlordecho.json",
+    "path": "/tags",
+    "value": ["rust-creature"],
+    "dependsOn": [{ "modid": "lostrelics" }]
+  }
+]

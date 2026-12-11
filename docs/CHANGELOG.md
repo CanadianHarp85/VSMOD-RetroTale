@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.10.17
+
+- Tag RetroTale’s Archvalkoyev and Valkoyev, plus Stand Resolute’s Valkoyev, as resolute creatures.
+- Tag the Lost Relics Thunderlord Echo as a rust creature when that mod is loaded. Its health behavior is unchanged.
+
 ## 0.10.16
 
 - Align Bulk, both Kuleyda variants, both Lankbug variants, Felmite, Red Scarab, Zoyette, Evergrowth Seraph, and Tungster with the game's west-facing model convention. Rotate their complete rigs around the block center without changing AI, collision boxes, or animation keyframes.

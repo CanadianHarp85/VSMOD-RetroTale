@@ -3,7 +3,8 @@
   "class": "RetroTaleResoluteGuardian",
   "tags": [
     "humanoid",
-    "habitat-land"
+    "habitat-land",
+    "resolute-creature"
   ],
   "weight": 75,
   "hitboxSize": {
