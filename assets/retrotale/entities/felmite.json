@@ -1,0 +1,91 @@
+{
+  "code": "felmite",
+  "class": "RetroTaleFelmite",
+  "tags": [
+    "animal",
+    "habitat-land"
+  ],
+  "weight": 4,
+  "hitboxSize": {
+    "x": 0.44,
+    "y": 0.25
+  },
+  "deadHitboxSize": {
+    "x": 0.44,
+    "y": 0.1
+  },
+  "eyeHeight": 0.2125,
+  "client": {
+    "renderer": "Shape",
+    "size": 0.55,
+    "shape": {
+      "base": "retrotale:entity/felmite"
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.03
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.03
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "currenthealth": 1,
+        "maxhealth": 1
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 14
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "priority": 2,
+            "slot": 1,
+            "entityCodes": [
+              "player"
+            ],
+            "damage": 2,
+            "damageTier": 0,
+            "damageType": "PiercingAttack",
+            "minDist": 1.3,
+            "minVerDist": 1.15,
+            "mincooldown": 950,
+            "maxcooldown": 1400,
+            "damagePlayerAtMs": 200,
+            "attackDurationMs": 520
+          },
+          {
+            "code": "seekentity",
+            "priority": 1.6,
+            "entityCodes": [
+              "player"
+            ],
+            "movespeed": 0.033,
+            "seekingRange": 15,
+            "mincooldown": 250,
+            "maxcooldown": 500
+          }
+        ]
+      }
+    ]
+  }
+}

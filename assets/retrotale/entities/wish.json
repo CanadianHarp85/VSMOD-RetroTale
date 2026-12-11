@@ -1,0 +1,20 @@
+{
+  "code": "wish",
+  "class": "RetroTaleWish",
+  "tags": ["habitat-air"],
+  "weight": 1,
+  "hitboxSize": { "x": 0.25, "y": 0.25 },
+  "deadHitboxSize": { "x": 0.2, "y": 0.1 },
+  "eyeHeight": 0.2,
+  "client": {
+    "renderer": "Shape",
+    "shape": { "base": "retrotale:entity/wish" },
+    "behaviors": [{ "code": "interpolateposition" }]
+  },
+  "server": {
+    "behaviors": [
+      { "code": "health", "currenthealth": 1, "maxhealth": 1 },
+      { "code": "deaddecay", "hoursToDecay": 0.04 }
+    ]
+  }
+}

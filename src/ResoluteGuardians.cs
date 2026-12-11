@@ -11,6 +11,7 @@ namespace RetroTale;
 
 public sealed class EntityResoluteGuardian : EntityAgent
 {
+    private bool healthChecked;
     private string Role => Properties?.Attributes?["retrotaleGuardianRole"].AsString() ?? "";
     public override bool ApplyGravity => Role != "arch" || !Alive;
 
@@ -24,6 +25,23 @@ public sealed class EntityResoluteGuardian : EntityAgent
     public override void OnGameTick(float dt)
     {
         base.OnGameTick(dt);
+        if (World.Side == EnumAppSide.Server && Alive && Role == "arch")
+        {
+            GroundHover.Update(this);
+            if (!healthChecked && GetBehavior<EntityBehaviorHealth>() is { } health)
+            {
+                healthChecked = true;
+                int minimum = Properties.Attributes?["retrotaleArchMinHealth"].AsInt(0) ?? 0;
+                float extra = minimum - health.BaseMaxHealth;
+                if (extra > 0)
+                {
+                    float fraction = health.MaxHealth > 0 ? GameMath.Clamp(health.Health / health.MaxHealth, 0, 1) : 1;
+                    health.BaseMaxHealth += extra;
+                    health.MaxHealth += extra;
+                    health.Health = health.MaxHealth * fraction;
+                }
+            }
+        }
         if (World.Side == EnumAppSide.Client && WatchedAttributes.GetBool("retrotale-gold-apparition"))
             RenderColor = ColorUtil.ToRgba(255, 255, 203, 81);
     }
@@ -282,7 +300,6 @@ public sealed class ResoluteGuardians : ModSystem
                 }
                 var victim = target.Entity;
                 double distance = victim.Pos.XYZ.SquareDistanceTo(guard.Pos.XYZ);
-                if (role == "arch") Hover(guard);
                 if (distance > (hostile ? 5 : 16) && state.PathCooldown <= 0)
                 {
                     state.PathCooldown = .9f;
@@ -344,15 +361,7 @@ public sealed class ResoluteGuardians : ModSystem
         { LightEmission = ColorUtil.ToRgba(255, 255, 208, 117) });
     }
 
-    private static void Hover(EntityAgent guard)
-    {
-        var acc = guard.World.BlockAccessor;
-        var below = guard.Pos.AsBlockPos.DownCopy();
-        bool close = acc.GetBlock(below).CollisionBoxes is { Length: > 0 };
-        guard.Pos.Motion.Y = close ? .035 : -.029;
-    }
-
-    private static bool ClearLine(Entity guard, Entity victim)
+    internal static bool ClearLine(Entity guard, Entity victim)
     {
         var start = guard.Pos.XYZ.AddCopy(0, 1, 0);
         var end = victim.Pos.XYZ.AddCopy(0, 1, 0);

@@ -32,10 +32,12 @@
     "renderer": "Shape",
     "size": 1,
     "shape": {
-      "base": "retrotale:entity/resolute-valkoyev"
-    },
-    "texture": {
-      "base": "retrotale:entity/resolute-valkoyev"
+      "base": "game:entity/humanoid/seraph-hairless",
+      "overlays": [
+        {
+          "base": "standresolute:entity/valkoyev-wings"
+        }
+      ]
     },
     "behaviors": [
       {
@@ -52,7 +54,7 @@
     "animations": [
       {
         "code": "idle",
-        "animation": "idle",
+        "animation": "idle1",
         "weight": 1,
         "triggeredBy": {
           "defaultAnim": true
@@ -65,7 +67,7 @@
       },
       {
         "code": "attack",
-        "animation": "attack",
+        "animation": "spearhit",
         "weight": 8
       },
       {
@@ -78,7 +80,21 @@
           ]
         }
       }
-    ]
+    ],
+    "textures": {
+      "seraph": {
+        "base": "game:entity/humanoid/seraph-naked-hairless",
+        "blendedOverlays": [
+          {
+            "base": "game:entity/humanoid/seraphskinparts/underwear/hide-twopiece",
+            "blendMode": "Normal"
+          }
+        ]
+      },
+      "wing": {
+        "base": "standresolute:entity/valkoyev-wing"
+      }
+    }
   },
   "server": {
     "behaviors": [

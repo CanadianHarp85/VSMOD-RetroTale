@@ -1,0 +1,149 @@
+{
+  "code": "shroomlord",
+  "class": "RetroTaleShroomlord",
+  "tags": [
+    "humanoid",
+    "boss",
+    "habitat-land"
+  ],
+  "weight": 100,
+  "hitboxSize": {
+    "x": 0.8,
+    "y": 2.15
+  },
+  "deadHitboxSize": {
+    "x": 0.8,
+    "y": 0.5
+  },
+  "eyeHeight": 1.78,
+  "attributes": {
+    "retrotaleFungal": true
+  },
+  "client": {
+    "renderer": "Shape",
+    "size": 1.1,
+    "shape": {
+      "base": "game:entity/humanoid/seraph-hairless",
+      "overlays": [
+        {
+          "base": "retrotale:entity/shroomlord-hat"
+        }
+      ]
+    },
+    "textures": {
+      "seraph": {
+        "base": "game:entity/humanoid/seraph-naked-hairless",
+        "blendedOverlays": [
+          {
+            "base": "game:entity/humanoid/seraphskinparts/underwear/rags-twopiece",
+            "blendMode": "Normal"
+          }
+        ]
+      },
+      "cap": {
+        "base": "game:block/plant/mushroom/flyagariccap"
+      },
+      "pores": {
+        "base": "game:block/plant/mushroom/flyagaricpores"
+      }
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle1",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk"
+      },
+      {
+        "code": "attack",
+        "animation": "spearhit",
+        "weight": 8
+      },
+      {
+        "code": "eat",
+        "animation": "eat",
+        "weight": 12,
+        "animationSpeed": 2
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "weight": 20,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "currenthealth": 220,
+        "maxhealth": 220
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 36
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 2,
+            "damage": 9,
+            "damageTier": 2,
+            "damageType": "BluntAttack",
+            "mincooldown": 1000,
+            "maxcooldown": 1900,
+            "damagePlayerAtMs": 400,
+            "attackDurationMs": 900,
+            "animation": "attack"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 1.5,
+            "mincooldown": 400,
+            "maxcooldown": 800,
+            "movespeed": 0.026,
+            "seekingRange": 24,
+            "animation": "walk"
+          }
+        ]
+      }
+    ]
+  }
+}

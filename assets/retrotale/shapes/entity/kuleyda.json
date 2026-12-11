@@ -621,7 +621,9 @@
           "frame": 0,
           "elements": {
             "head": {
-              "rotationX": 1
+              "rotationX": 1,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         },
@@ -629,7 +631,9 @@
           "frame": 24,
           "elements": {
             "head": {
-              "rotationX": -4
+              "rotationX": -4,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         }
@@ -646,22 +650,34 @@
           "frame": 0,
           "elements": {
             "leg0L": {
-              "rotationX": 14
+              "rotationX": 14,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg0R": {
-              "rotationX": -14
+              "rotationX": -14,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg1L": {
-              "rotationX": -14
+              "rotationX": -14,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg1R": {
-              "rotationX": 14
+              "rotationX": 14,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg2L": {
-              "rotationX": 14
+              "rotationX": 14,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg2R": {
-              "rotationX": -14
+              "rotationX": -14,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         },
@@ -669,22 +685,34 @@
           "frame": 16,
           "elements": {
             "leg0L": {
-              "rotationX": -14
+              "rotationX": -14,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg0R": {
-              "rotationX": 14
+              "rotationX": 14,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg1L": {
-              "rotationX": 14
+              "rotationX": 14,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg1R": {
-              "rotationX": -14
+              "rotationX": -14,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg2L": {
-              "rotationX": -14
+              "rotationX": -14,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg2R": {
-              "rotationX": 14
+              "rotationX": 14,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         }
@@ -701,22 +729,34 @@
           "frame": 0,
           "elements": {
             "leg0L": {
-              "rotationX": 25
+              "rotationX": 25,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg0R": {
-              "rotationX": -25
+              "rotationX": -25,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg1L": {
-              "rotationX": -25
+              "rotationX": -25,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg1R": {
-              "rotationX": 25
+              "rotationX": 25,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg2L": {
-              "rotationX": 25
+              "rotationX": 25,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg2R": {
-              "rotationX": -25
+              "rotationX": -25,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         },
@@ -724,22 +764,34 @@
           "frame": 10,
           "elements": {
             "leg0L": {
-              "rotationX": -25
+              "rotationX": -25,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg0R": {
-              "rotationX": 25
+              "rotationX": 25,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg1L": {
-              "rotationX": 25
+              "rotationX": 25,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg1R": {
-              "rotationX": -25
+              "rotationX": -25,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg2L": {
-              "rotationX": -25
+              "rotationX": -25,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "leg2R": {
-              "rotationX": 25
+              "rotationX": 25,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         }
@@ -756,7 +808,9 @@
           "frame": 0,
           "elements": {
             "head": {
-              "rotationX": -12
+              "rotationX": -12,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         },
@@ -765,13 +819,21 @@
           "elements": {
             "head": {
               "rotationX": 38,
-              "offsetZ": -5
+              "offsetZ": -5,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0
             },
             "mandibleL": {
-              "rotationZ": 30
+              "rotationZ": 30,
+              "rotationX": 0,
+              "rotationY": 0
             },
             "mandibleR": {
-              "rotationZ": -30
+              "rotationZ": -30,
+              "rotationX": 0,
+              "rotationY": 0
             }
           }
         },
@@ -779,7 +841,9 @@
           "frame": 19,
           "elements": {
             "head": {
-              "rotationX": 0
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         }
@@ -796,7 +860,9 @@
           "frame": 0,
           "elements": {
             "thorax": {
-              "rotationZ": 0
+              "rotationZ": 0,
+              "rotationX": 0,
+              "rotationY": 0
             }
           }
         },
@@ -805,25 +871,41 @@
           "elements": {
             "thorax": {
               "rotationZ": 85,
-              "offsetY": -20
+              "offsetY": -20,
+              "rotationX": 0,
+              "rotationY": 0,
+              "offsetX": 0,
+              "offsetZ": 0
             },
             "leg0L": {
-              "rotationZ": -45
+              "rotationZ": -45,
+              "rotationX": 0,
+              "rotationY": 0
             },
             "leg0R": {
-              "rotationZ": 45
+              "rotationZ": 45,
+              "rotationX": 0,
+              "rotationY": 0
             },
             "leg1L": {
-              "rotationZ": -45
+              "rotationZ": -45,
+              "rotationX": 0,
+              "rotationY": 0
             },
             "leg1R": {
-              "rotationZ": 45
+              "rotationZ": 45,
+              "rotationX": 0,
+              "rotationY": 0
             },
             "leg2L": {
-              "rotationZ": -45
+              "rotationZ": -45,
+              "rotationX": 0,
+              "rotationY": 0
             },
             "leg2R": {
-              "rotationZ": 45
+              "rotationZ": 45,
+              "rotationX": 0,
+              "rotationY": 0
             }
           }
         }

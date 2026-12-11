@@ -63,6 +63,11 @@ internal sealed class RustPocket(int seed, DestinationDefinition definition) : I
         {
             treasure = (5, 1, -12);
             encounters.Add((EntityBulk.CodeForSpawn.ToString(), 0, 1, -9));
+            if (world.GetEntityType(new AssetLocation("rustremover:archrursia")) != null)
+            {
+                const int x = 28, z = 24;
+                encounters.Add(("rustremover:archrursia", x, layout.FloorAt(x, z) + Corruption(x, z) + 1, z));
+            }
             for (int x = -120; x <= 120; x += 16)
             for (int z = -120; z <= 120; z += 16)
             {

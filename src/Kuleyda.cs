@@ -10,19 +10,24 @@ public sealed class EntityKuleyda : EntityAgent
 {
     private WaypointsTraverser? escape;
     private float reconsider;
+    private LankbugHunt? hunt;
+    private bool canHunt = true;
 
     public override void OnGameTick(float dt)
     {
         base.OnGameTick(dt);
         if (World.Side != EnumAppSide.Server || !Alive) return;
         escape?.OnGameTick(dt);
+        (hunt ??= new LankbugHunt(this, 12, .055f)).Update(dt, canHunt && escape == null);
         reconsider -= dt;
         if (reconsider > 0) return;
         reconsider = .35f;
 
         var feet = Pos.AsBlockPos;
         var fire = FindFire(feet);
+        canHunt = fire == null;
         if (fire == null || escape != null) return;
+        hunt.Stop();
         double away = Math.Atan2(feet.Z - fire.Z, feet.X - fire.X);
         foreach (double offset in new[] { 0d, .8, -.8, 1.6, -1.6 })
         {
@@ -71,6 +76,7 @@ public sealed class EntityKuleyda : EntityAgent
     public override void OnEntityDespawn(EntityDespawnData despawn)
     {
         if (escape != null) StopEscape();
+        hunt?.Stop();
         base.OnEntityDespawn(despawn);
     }
 }

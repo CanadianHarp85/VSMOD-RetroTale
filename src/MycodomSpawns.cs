@@ -19,7 +19,7 @@ internal sealed class MycodomSpawns(ICoreServerAPI api)
         rules = JsonSerializer.Deserialize<SpawnRules>(asset.ToText(), new JsonSerializerOptions
             { PropertyNameCaseInsensitive = true }) ?? throw new InvalidOperationException("Missing Mycodom spawn rules.");
         entries = rules.Entries.Where(entry => entry.Code != null && entry.Weight > 0).ToArray();
-        if (entries.Length == 0 || rules.IntervalMilliseconds < 1000 || rules.Cap < 1 ||
+        if (api.World.GetEntityType(FactionCreatures.Shroomlord) == null || entries.Length == 0 || rules.IntervalMilliseconds < 1000 || rules.Cap < 1 ||
             entries.Any(entry => entry.Cap < 1 || api.World.GetEntityType(new AssetLocation(entry.Code!)) == null) ||
             api.World.GetEntityType(Razorback) == null)
             throw new InvalidOperationException("Invalid Mycodom spawn rules or unknown creature code.");
@@ -85,7 +85,10 @@ internal sealed class MycodomSpawns(ICoreServerAPI api)
             bool royal = destinationFor(group.Key)?.Id == "violet-mycodom" &&
                 !population.ContainsKey(Razorback.ToString()) && world.Rand.Next(120) == 0;
             AssetLocation code;
-            if (royal) code = Razorback;
+            bool shroomlord = !population.ContainsKey(FactionCreatures.Shroomlord.ToString()) &&
+                population.GetValueOrDefault(FactionCreatures.Sod.ToString()) >= 3 && world.Rand.Next(45) == 0;
+            if (shroomlord) code = FactionCreatures.Shroomlord;
+            else if (royal) code = Razorback;
             else
             {
                 if (entries.Sum(entry => population.GetValueOrDefault(entry.Code!)) >= rules.Cap) continue;

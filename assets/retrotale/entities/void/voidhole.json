@@ -1,0 +1,19 @@
+{
+  "code": "voidhole",
+  "class": "RetroTaleVoidHole",
+  "hitboxSize": {
+    "x": 1.5,
+    "y": 3.2
+  },
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "standresolute:entity/resoluterift",
+      "rotateZ": 24
+    },
+    "behaviors": []
+  },
+  "server": {
+    "behaviors": []
+  }
+}
