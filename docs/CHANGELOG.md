@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.10.18
+
+- Add the unbreakable Divine Altar in the Cathedral of Eternity and Rotten Shrine in the Hollow of Rust. Offer one Temporal Gear or Rusty Gear, respectively, to unlock the corresponding permanent combat gift.
+- Each shrine has a shared 20-minute real-time cooldown. The gift adds a 2× multiplier against the opposite creature faction or 3× with the matching spear. Other damage bonuses still stack.
+
 ## 0.10.17
 
 - Tag RetroTale’s Archvalkoyev and Valkoyev, plus Stand Resolute’s Valkoyev, as resolute creatures.

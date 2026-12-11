@@ -14,6 +14,7 @@ internal sealed class ResolutePocket(int seed, DestinationDefinition definition)
     private readonly List<(EntityProperties Type, string Role, int X, int Y, int Z)> residents = [];
     private IWorldAccessor world = null!;
     private int rock, paving, pale, metal, golden, grass, soil, wood, treeLeaves, quince, glowworm, chest, water, fern;
+    private int altar;
     private int[] deck = [];
     private Item[] loot = [];
     private bool Evergrowth => definition.Id == "evergrowth";
@@ -31,6 +32,7 @@ internal sealed class ResolutePocket(int seed, DestinationDefinition definition)
         paving = Block("game:stonebricks-limestone");
         pale = Block("game:rockpolished-whitemarble");
         metal = Block("retrotale:eternity-meteoric");
+        if (!Evergrowth) altar = Block("retrotale:divinealtar");
         golden = Block("retrotale:evergrowth-gilt");
         grass = Block("game:soil-medium-normal");
         soil = Block("game:soil-medium-none");
@@ -125,6 +127,7 @@ internal sealed class ResolutePocket(int seed, DestinationDefinition definition)
             foreach (var (tx, tz) in Evergrowth ? Grove : Grove.Where((_, i) => i % 3 == 0))
                 Tree(dx, dz, tx, tz, Ground(tx, tz), false, Set);
             if (dx is 0 or 1 && dz is 0 or 1) Set(1, deck[dx + dz * 2]);
+            else if (!Evergrowth && dx == 0 && dz == -28) Set(1, altar);
             else if (chestSites.Contains((dx, dz))) Set((Evergrowth && dz < -29 ? 2 : 1), chest);
         }
     }
@@ -225,6 +228,13 @@ internal sealed class ResolutePocket(int seed, DestinationDefinition definition)
 
     internal void Furnish(ColumnGeneratedEventArgs column)
     {
+        if (!Evergrowth)
+        {
+            var shrine = new BlockPos(Township.X, Township.Floor + 1, Township.Z - 28, column.Dimension.InternalId);
+            if (shrine.X >> 5 == column.ChunkX && shrine.Z >> 5 == column.ChunkZ &&
+                column.BlockAccessor.GetBlock(shrine).Id == altar && column.BlockAccessor.GetBlockEntity(shrine) == null)
+                column.BlockAccessor.SpawnBlockEntity(CombatShrineEntity.ClassName, shrine);
+        }
         foreach (var (x, z) in chestSites)
         {
             var pos = new BlockPos(Township.X + x, Township.Floor + (Evergrowth && z < -29 ? 2 : 1),

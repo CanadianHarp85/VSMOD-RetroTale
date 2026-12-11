@@ -15,6 +15,9 @@ internal sealed class RustPocket(int seed, DestinationDefinition definition) : I
     private readonly Dictionary<string, EntityProperties> creatures = new(StringComparer.Ordinal);
     private IWorldAccessor world = null!;
     private int basalt, dark, cracked, gravel, chest;
+    private int shrine;
+    private const int ShrineX = 23;
+    private int ShrineZ => layout.HollowRoute(ShrineX) + 4;
     private int[] deck = [];
     private int[] degradedSoils = [];
     private Item[] loot = [];
@@ -30,6 +33,7 @@ internal sealed class RustPocket(int seed, DestinationDefinition definition) : I
         world = context.Api.World;
         int Block(string code) => world.GetBlock(new AssetLocation(code))?.Id ??
             throw new InvalidOperationException($"Missing Rustworld block {code}.");
+        if (Hollow) shrine = Block("retrotale:rottenshrine");
         basalt = Block("game:rock-basalt");
         dark = Block("game:stonebricks-basalt");
         cracked = Block("game:crackedstonebricks-basalt");
@@ -119,6 +123,7 @@ internal sealed class RustPocket(int seed, DestinationDefinition definition) : I
                 for (int height = 1; height <= Corruption(dx, dz); height++) Set(y + height, cracked);
 
             if (dx is 0 or 1 && dz is 0 or 1) Set(1, deck[dx + dz * 2]);
+            else if (Hollow && dx == ShrineX && dz == ShrineZ) Set(1, shrine);
             else if (dx == treasure.X && dz == treasure.Z) Set(treasure.Y, chest);
         }
     }
@@ -169,6 +174,14 @@ internal sealed class RustPocket(int seed, DestinationDefinition definition) : I
 
     internal void Furnish(ColumnGeneratedEventArgs column)
     {
+        if (Hollow)
+        {
+            var shrinePos = new BlockPos(Township.X + ShrineX, Township.Floor + 1, Township.Z + ShrineZ,
+                column.Dimension.InternalId);
+            if (shrinePos.X >> 5 == column.ChunkX && shrinePos.Z >> 5 == column.ChunkZ &&
+                column.BlockAccessor.GetBlock(shrinePos).Id == shrine && column.BlockAccessor.GetBlockEntity(shrinePos) == null)
+                column.BlockAccessor.SpawnBlockEntity(CombatShrineEntity.ClassName, shrinePos);
+        }
         var pos = new BlockPos(Township.X + treasure.X, Township.Floor + treasure.Y, Township.Z + treasure.Z,
             column.Dimension.InternalId);
         if (pos.X >> 5 != column.ChunkX || pos.Z >> 5 != column.ChunkZ) return;

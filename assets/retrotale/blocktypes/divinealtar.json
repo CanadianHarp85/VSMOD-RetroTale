@@ -1,0 +1,28 @@
+{
+  "code": "divinealtar",
+  "class": "RetroTaleCombatShrine",
+  "entityClass": "RetroTaleCombatShrine",
+  "shape": {
+    "base": "retrotale:block/divinealtar"
+  },
+  "blockmaterial": "Stone",
+  "resistance": 1000000,
+  "drops": [],
+  "sideopaque": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "textures": {
+    "base": {
+      "base": "game:block/stone/polishedrock/whitemarble"
+    },
+    "trim": {
+      "base": "game:block/metal/plate/meteoriciron"
+    },
+    "center": {
+      "base": "game:block/metal/ingot/gold"
+    }
+  }
+}
