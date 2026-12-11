@@ -8,6 +8,14 @@
   },
   "elements": [
     {
+      "name": "Movement orientation",
+      "from": [0, 0, 0],
+      "to": [0, 0, 0],
+      "rotationOrigin": [8, 0, 8],
+      "rotationY": 90,
+      "faces": {},
+      "children": [
+    {
       "name": "thorax",
       "from": [3, 23, 0],
       "to": [13, 45, 11],
@@ -606,6 +614,8 @@
             "down": { "texture": "#chitin", "uv": [0, 0, 8, 8] }
           }
         }
+      ]
+    }
       ]
     }
   ],

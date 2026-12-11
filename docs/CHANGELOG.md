@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.10.16
+
+- Align Bulk, both Kuleyda variants, both Lankbug variants, Felmite, Red Scarab, Zoyette, Evergrowth Seraph, and Tungster with the game's west-facing model convention. Rotate their complete rigs around the block center without changing AI, collision boxes, or animation keyframes.
+
 ## 0.10.15
 
 - Integrate the v0.10.14 Windows source snapshot with the focus and recovery fixes already on main.

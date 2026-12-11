@@ -6,6 +6,14 @@
   },
   "elements": [
     {
+      "name": "Movement orientation",
+      "from": [0, 0, 0],
+      "to": [0, 0, 0],
+      "rotationOrigin": [8, 0, 8],
+      "rotationY": 90,
+      "faces": {},
+      "children": [
+    {
       "name": "Torso",
       "from": [4, 8, 5],
       "to": [12, 19, 11],
@@ -127,6 +135,8 @@
         "up": { "texture": "#skin", "uv": [8, 0, 16, 8] },
         "down": { "texture": "#skin", "uv": [8, 0, 16, 8] }
       }
+    }
+      ]
     }
   ],
   "animations": [
