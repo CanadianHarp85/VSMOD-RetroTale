@@ -17,11 +17,23 @@ internal sealed class SanzuRifts(ICoreServerAPI api, RetroSystem retro)
     internal void OnSpikePlacement(IServerPlayer player, int oldBlockId, BlockSelection selection, ItemStack stack)
     {
         if (stack?.Collectible.Code is not { Domain: "stabilityspikes" } code ||
-            selection?.Position is not { } pos || player.Entity.Pos.Dimension != pos.dimension ||
-            api.World.BlockAccessor.GetBlock(pos, BlockLayersAccess.Solid).Code != code) return;
+            selection?.Position is not { } pos || player.Entity.Pos.Dimension != pos.dimension) return;
+        var blocks = api.World.BlockAccessor;
+        var placed = blocks.GetBlock(pos, BlockLayersAccess.Solid);
+        if (DevicePath(placed) != code.Path) return;
 
         bool unstableSpike = code.Path is "instabilityspike-basic" or "instabilityspike-empowered";
-        if (unstableSpike) DamageSoil(player, pos, code.Path == "instabilityspike-empowered" ? 6 : 4);
+        if (unstableSpike)
+        {
+            var origin = pos.Copy();
+            int radius = code.Path == "instabilityspike-empowered" ? 6 : 4;
+            api.Event.RegisterCallback(_ =>
+            {
+                if (blocks.GetChunkAtBlockPos(origin) != null &&
+                    blocks.GetBlock(origin, BlockLayersAccess.Solid).Id == placed.Id)
+                    DamageSoil(player, origin, radius);
+            }, 30_000);
+        }
         if (unstableSpike || code.Path is "stabilityspike-basic" or "stabilityspike-empowered"
             or "stablebeacon" or "unstablebeacon" or "stabilitylantern" or "instabilitylantern")
         {
@@ -31,6 +43,10 @@ internal sealed class SanzuRifts(ICoreServerAPI api, RetroSystem retro)
                 TryOpen(pos, 3, 6, temporary: false);
         }
     }
+
+    private static string? DevicePath(Block block) => block.Code?.Domain == "stabilityspikes"
+        ? block.Attributes?["uprightCode"].AsString(block.Code.Path) ?? block.Code.Path
+        : null;
 
     internal void Tick()
     {
@@ -62,6 +78,7 @@ internal sealed class SanzuRifts(ICoreServerAPI api, RetroSystem retro)
                 }
                 continue;
             }
+            nextRoll.Remove(party.Key);
             foreach (var player in party)
             {
                 var pos = player.Entity.Pos;
@@ -84,7 +101,9 @@ internal sealed class SanzuRifts(ICoreServerAPI api, RetroSystem retro)
             for (int y = 1; y >= -3; y--)
             {
                 var pos = origin.AddCopy(x, y, z);
-                if (!blocks.IsValidPos(pos) || blocks.GetChunkAtBlockPos(pos) == null) continue;
+                if (pos.Y < 0 || pos.Y >= blocks.MapSizeY - 1 ||
+                    !blocks.IsValidPos(pos) || blocks.GetChunkAtBlockPos(pos) == null ||
+                    blocks.GetChunkAtBlockPos(pos.UpCopy()) == null) continue;
                 var block = blocks.GetBlock(pos, BlockLayersAccess.Solid);
                 if (block.Code?.Domain != "game" || !block.Code.Path.StartsWith("soil-", StringComparison.Ordinal)) continue;
                 var above = pos.UpCopy();
@@ -128,10 +147,7 @@ internal sealed class SanzuRifts(ICoreServerAPI api, RetroSystem retro)
             {
                 var feet = site.AddCopy(0, y, 0);
                 var floor = feet.DownCopy();
-                if (!blocks.IsValidPos(floor) || !blocks.IsValidPos(feet.UpCopy(3)) ||
-                    blocks.GetChunkAtBlockPos(feet) == null ||
-                    !blocks.GetBlock(floor, BlockLayersAccess.Solid).SideSolid[BlockFacing.UP.Index] ||
-                    blocks.GetBlock(feet, BlockLayersAccess.Fluid).IsLiquid()) continue;
+                if (!HasDryClearance(blocks, feet)) continue;
                 var position = new Vec3d(feet.X + .5, feet.InternalY + .1, feet.Z + .5);
                 if (collision.IsColliding(blocks, new Cuboidf(-1.1f, 0, -1.1f, 1.1f, 3.2f, 1.1f), position, false))
                     continue;
@@ -144,6 +160,24 @@ internal sealed class SanzuRifts(ICoreServerAPI api, RetroSystem retro)
                 return;
             }
         }
+    }
+
+    private static bool HasDryClearance(IBlockAccessor blocks, BlockPos feet)
+    {
+        var floor = feet.DownCopy();
+        if (floor.Y < 0 || feet.Y + 3 >= blocks.MapSizeY ||
+            !blocks.IsValidPos(floor) || blocks.GetChunkAtBlockPos(floor) == null ||
+            !blocks.GetBlock(floor, BlockLayersAccess.Solid).SideSolid[BlockFacing.UP.Index] ||
+            blocks.GetBlock(floor, BlockLayersAccess.Fluid).Id != 0) return false;
+        for (int x = -1; x <= 1; x++)
+        for (int z = -1; z <= 1; z++)
+        for (int y = 0; y <= 3; y++)
+        {
+            var cell = feet.AddCopy(x, y, z);
+            if (!blocks.IsValidPos(cell) || blocks.GetChunkAtBlockPos(cell) == null ||
+                blocks.GetBlock(cell, BlockLayersAccess.Fluid).Id != 0) return false;
+        }
+        return true;
     }
 
     private void Lightning(Vec3d center)
