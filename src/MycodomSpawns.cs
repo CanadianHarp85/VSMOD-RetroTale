@@ -1,6 +1,7 @@
 using System.Text.Json;
 using RetroTale.Core;
 using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 
@@ -82,13 +83,12 @@ internal sealed class MycodomSpawns(ICoreServerAPI api)
         {
             var population = world.LoadedEntities.Values.Where(entity => entity.Alive && entity.Pos.Dimension == group.Key)
                 .GroupBy(entity => entity.Code.ToString()).ToDictionary(species => species.Key, species => species.Count());
-            bool royal = destinationFor(group.Key)?.Id == "violet-mycodom" &&
-                !population.ContainsKey(Razorback.ToString()) && world.Rand.Next(120) == 0;
             AssetLocation code;
             bool shroomlord = !population.ContainsKey(FactionCreatures.Shroomlord.ToString()) &&
                 population.GetValueOrDefault(FactionCreatures.Sod.ToString()) >= 3 && world.Rand.Next(45) == 0;
             if (shroomlord) code = FactionCreatures.Shroomlord;
-            else if (royal) code = Razorback;
+            else if (destinationFor(group.Key)?.Id == "violet-mycodom" &&
+                !population.ContainsKey(Razorback.ToString()) && world.Rand.Next(120) == 0) code = Razorback;
             else
             {
                 if (entries.Sum(entry => population.GetValueOrDefault(entry.Code!)) >= rules.Cap) continue;
@@ -106,20 +106,35 @@ internal sealed class MycodomSpawns(ICoreServerAPI api)
                 var pos = new BlockPos((int)Math.Floor(anchor.X + Math.Cos(angle) * radius),
                     Township.Floor + 4, (int)Math.Floor(anchor.Z + Math.Sin(angle) * radius), group.Key);
                 if (world.BlockAccessor.GetChunkAtBlockPos(pos) == null ||
-                    players.Any(player => player.Entity.Pos.XYZ.SquareDistanceTo(pos.X + .5, Township.Floor, pos.Z + .5) < 64))
+                    players.Any(player => IsNearSpawn(player.Entity.Pos, pos)))
                     continue;
-                if (TrySpawn(code, pos, royal ? 2 : 0)) break;
+                if (TrySpawn(code, pos)) break;
             }
         }
     }
 
-    private bool TrySpawn(AssetLocation code, BlockPos pos, int clearance)
+    private static bool IsNearSpawn(EntityPos player, BlockPos site)
+    {
+        double x = player.X - (site.X + .5);
+        double z = player.Z - (site.Z + .5);
+        return x * x + z * z < 64;
+    }
+
+    private bool TrySpawn(AssetLocation code, BlockPos pos)
     {
         var world = api.World;
         var accessor = world.BlockAccessor;
-        while (pos.Y > Township.Floor - 4 &&
-            accessor.GetBlock(pos.DownCopy(), BlockLayersAccess.Solid).CollisionBoxes is not { Length: > 0 }) pos.Y--;
-        if (pos.Y <= Township.Floor - 4) return false;
+        var floor = pos.DownCopy();
+        while (pos.Y > Township.Floor - 4)
+        {
+            if (accessor.GetChunkAtBlockPos(floor) == null) return false;
+            if (accessor.GetBlock(floor, BlockLayersAccess.Solid).CollisionBoxes is { Length: > 0 }) break;
+            pos.Y--;
+            floor.Y--;
+        }
+        if (pos.Y <= Township.Floor - 4 || accessor.GetBlock(floor, BlockLayersAccess.Fluid).Id != 0)
+            return false;
+        int clearance = code == Razorback ? 2 : 0;
         for (int x = -clearance; x <= clearance; x++)
         for (int z = -clearance; z <= clearance; z++)
         for (int y = 0; y < 4; y++)
