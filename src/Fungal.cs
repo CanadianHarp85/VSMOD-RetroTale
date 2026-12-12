@@ -205,14 +205,9 @@ public sealed class FungalSystem : ModSystem
             .HandleWith(args =>
             {
                 var pos = args.Caller.Entity.Pos;
-                var type = sapi.World.GetEntityType(new AssetLocation("retrotale", "voidhole"));
-                if (type == null) return TextCommandResult.Error("Could not open a Void Hole.");
-                var hole = sapi.World.ClassRegistry.CreateEntity(type);
-                hole.Pos.SetPos(pos.X, pos.Y, pos.Z);
-                hole.Pos.Dimension = pos.Dimension;
-                hole.Pos.Yaw = pos.Yaw;
-                sapi.World.SpawnEntity(hole);
-                return TextCommandResult.Success("A Void Hole opens.");
+                return EntityVoidHole.Open(sapi.World, pos.XYZ, pos.Yaw) != null
+                    ? TextCommandResult.Success("A Void Hole opens.")
+                    : TextCommandResult.Error("Could not open a Void Hole.");
             });
 
         sapi.ChatCommands.Create("fungalhole")
