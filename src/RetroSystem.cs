@@ -33,7 +33,7 @@ public sealed class RetroSystem : ModSystem
     private VoidVisuals? voidVisuals;
     private ClocheLights? clocheLights;
     private readonly Dictionary<string, (long Sync, long Trace)> lastClock = new();
-    private readonly Dictionary<string, object> loadingReturn = new();
+    private readonly Dictionary<string, (object Ticket, long Deadline)> loadingReturn = new();
     private readonly Dictionary<string, long> retryReturnAt = new();
     private const string SaveKey = "retrotale-visits-v1";
     private const string WearKey = "retrotale-wear-v2";
@@ -573,14 +573,18 @@ public sealed class RetroSystem : ModSystem
             if (visit.LinkId is { } link && extractionWear.GetValueOrDefault(link) &&
                 !visits.Values.Any(v => v.LinkId == link)) extractionWear.Remove(link);
             retryReturnAt.Remove(uid);
+            loadingReturn.Remove(uid);
             lastClock.Remove(uid);
             SaveVisits();
+            StandUp(player);
             SetClock(player, 0);
             return;
         }
 
         long now = api.World.ElapsedMilliseconds;
-        if (entity.Teleporting || loadingReturn.ContainsKey(uid) || retryReturnAt.GetValueOrDefault(uid) > now) return;
+        if (entity.Teleporting || loadingReturn.GetValueOrDefault(uid).Deadline > now ||
+            retryReturnAt.GetValueOrDefault(uid) > now) return;
+        loadingReturn.Remove(uid);
         retryReturnAt[uid] = now + 5000;
         if (visit.Requested is { } requested)
             Trace(player, $"requested [{At(requested.Dimension, requested.CenterX, requested.Y, requested.CenterZ)}], actual [{At(pos.Dimension, pos.X, pos.Y, pos.Z)}]; retrying saved anchor", visit);
@@ -596,7 +600,7 @@ public sealed class RetroSystem : ModSystem
 
         const int radius = ReturnVisit.LandingRadius;
         var ticket = new object();
-        loadingReturn[uid] = ticket;
+        loadingReturn[uid] = (ticket, now + 30_000);
         api.WorldManager.LoadChunkColumnPriority(
             Math.Max(0, anchor.X - radius) >> 5, Math.Max(0, anchor.Z - radius) >> 5,
             Math.Min(acc.MapSizeX - 1, anchor.X + radius) >> 5, Math.Min(acc.MapSizeZ - 1, anchor.Z + radius) >> 5,
@@ -604,7 +608,7 @@ public sealed class RetroSystem : ModSystem
             {
                 OnLoaded = () => api.Event.EnqueueMainThreadTask(() =>
                 {
-                    if (loadingReturn.GetValueOrDefault(uid) != ticket) return;
+                    if (loadingReturn.GetValueOrDefault(uid).Ticket != ticket) return;
                     loadingReturn.Remove(uid);
                     if (player.ConnectionState != EnumClientState.Playing || api.World.PlayerByUid(uid) != player ||
                         player.Entity is not { Alive: true, Teleporting: false } live ||
@@ -620,10 +624,7 @@ public sealed class RetroSystem : ModSystem
                     SaveVisits();
                     Trace(player, $"request [{At(landing.Dimension, landing.CenterX, landing.Y, landing.CenterZ)}] from [{At(live.Pos.Dimension, live.Pos.X, live.Pos.Y, live.Pos.Z)}]", pending);
                     if (live.Pos.Dimension == landing.Dimension)
-                    {
                         live.TeleportToDouble(landing.CenterX, landing.Y, landing.CenterZ);
-                        StandUp(player);
-                    }
                     else if (!manifold.Transitions.TryTeleportPlayer(player, Overworld,
                         new TransitionOptions { OverridePosition = new BlockPos(landing.X, landing.Y, landing.Z, landing.Dimension) }))
                         Trace(player, "Manifold rejected requested landing; retaining record for retry", pending);
@@ -647,8 +648,12 @@ public sealed class RetroSystem : ModSystem
                 var feet = floor.UpCopy();
                 var head = feet.UpCopy();
                 if (visit.OnPlatform(feet.X, feet.Z)) continue;
-                if (!acc.IsValidPos(floor) || !acc.IsValidPos(head) ||
+                if (floor.Y < 0 || head.Y >= acc.MapSizeY ||
+                    !acc.IsValidPos(floor) || !acc.IsValidPos(head) ||
+                    acc.GetChunkAtBlockPos(floor) == null || acc.GetChunkAtBlockPos(feet) == null ||
+                    acc.GetChunkAtBlockPos(head) == null ||
                     !acc.GetBlock(floor, BlockLayersAccess.Solid).SideSolid[BlockFacing.UP.Index] ||
+                    acc.GetBlock(floor, BlockLayersAccess.Fluid).Id != 0 ||
                     acc.GetBlock(feet, BlockLayersAccess.Solid).Id != 0 ||
                     acc.GetBlock(head, BlockLayersAccess.Solid).Id != 0 ||
                     acc.GetBlock(feet, BlockLayersAccess.Fluid).Id != 0 ||
