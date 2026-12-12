@@ -12,10 +12,11 @@ public sealed class EntityJuxtiel : EntityAgent
     private const double BurstRadius = 12;
     private float cooldown = 2;
     private int attack;
-    private float stormRemaining;
-    private float stormPulse;
+    private float stormElapsed;
+    private int stormStrikes;
     private Vec3d? fistTarget;
     private float fistDelay;
+    private TemporalSmite? smite;
     private bool IsArchfelkoy => Code?.Path == "archfelkoy";
 
     public override bool ApplyGravity => !Alive;
@@ -32,6 +33,7 @@ public sealed class EntityJuxtiel : EntityAgent
 
         GroundHover.Update(this);
         UpdateMagic(dt);
+        if (smite != null && !smite.Tick(dt, this)) smite = null;
         cooldown -= dt;
         if (cooldown > 0) return;
 
@@ -46,7 +48,7 @@ public sealed class EntityJuxtiel : EntityAgent
 
         cooldown = 5;
         AnimManager.StartAnimation("attack");
-        switch (attack++ % (IsArchfelkoy ? 5 : 6))
+        switch (attack++ % (IsArchfelkoy ? 5 : 7))
         {
             case 0:
                 var type = World.GetEntityType(new AssetLocation("retrotale:arch-spear"));
@@ -66,8 +68,8 @@ public sealed class EntityJuxtiel : EntityAgent
                 Flash(target.Pos.XYZ, 36);
                 break;
             case 3:
-                stormRemaining = 2;
-                stormPulse = 0;
+                stormElapsed = 0;
+                stormStrikes = 7;
                 break;
             case 4:
                 fistTarget = target.Pos.XYZ.Clone();
@@ -84,6 +86,9 @@ public sealed class EntityJuxtiel : EntityAgent
             case 5:
                 Burst(Victims());
                 break;
+            case 6:
+                smite = new TemporalSmite(target.Pos.XYZ.Clone(), Pos.Dimension);
+                break;
         }
     }
 
@@ -94,14 +99,13 @@ public sealed class EntityJuxtiel : EntityAgent
 
     private void UpdateMagic(float dt)
     {
-        if (stormRemaining > 0)
+        if (stormStrikes > 0)
         {
-            stormRemaining -= dt;
-            stormPulse -= dt;
-            if (stormPulse <= 0)
+            stormElapsed += dt;
+            while (stormStrikes > 0 && stormElapsed + .0001f >= (7 - stormStrikes) / 3f)
             {
-                stormPulse += .33f;
-                RotateLightning((2 - stormRemaining) * 1.5);
+                RotateLightning((7 - stormStrikes) * .5);
+                stormStrikes--;
             }
         }
 

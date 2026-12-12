@@ -12,8 +12,11 @@ namespace RetroTale;
 public sealed class EntityResoluteGuardian : EntityAgent
 {
     private bool healthChecked;
+    private TemporalSmite? smite;
     private string Role => Properties?.Attributes?["retrotaleGuardianRole"].AsString() ?? "";
     public override bool ApplyGravity => Role != "arch" || !Alive;
+
+    internal void BeginSmite(Entity victim) => smite = new TemporalSmite(victim.Pos.XYZ.Clone(), Pos.Dimension);
 
     public override bool ReceiveDamage(DamageSource source, float damage)
     {
@@ -28,6 +31,7 @@ public sealed class EntityResoluteGuardian : EntityAgent
         if (World.Side == EnumAppSide.Server && Alive && Role == "arch")
         {
             GroundHover.Update(this);
+            if (smite != null && !smite.Tick(dt, this)) smite = null;
             if (!healthChecked && GetBehavior<EntityBehaviorHealth>() is { } health)
             {
                 healthChecked = true;
@@ -325,12 +329,19 @@ public sealed class ResoluteGuardians : ModSystem
         }
     }
 
+    internal static bool IsHighArch(Entity entity) => entity.Code is
+        { Domain: "rustremover", Path: "archvalkoyev-creation" or "archvalkoyev-light" or "archvalkoyev-life" or "archvalkoyev-time" };
+
     private void Attack(EntityAgent guard, EntityPlayer victim, Activity state, string role)
     {
         state.AttackCooldown = role == "arch" ? 5 : 2;
         state.Attacks++;
         guard.AnimManager.StartAnimation("attack");
-        if (role == "arch" && state.Attacks % 4 == 0)
+        if (state.Attacks % 5 == 0 && guard is EntityResoluteGuardian high && IsHighArch(high))
+        {
+            high.BeginSmite(victim);
+        }
+        else if (role == "arch" && state.Attacks % 4 == 0)
         {
             if (victim.GetBehavior<EntityBehaviorHealth>() is { Health: > 1 } health)
                 health.Health = Math.Max(1, health.Health * .5f);
@@ -349,7 +360,7 @@ public sealed class ResoluteGuardians : ModSystem
             if (role == "arch") Flash(victim.Pos.XYZ, 22);
             victim.ReceiveDamage(new DamageSource { Source = EnumDamageSource.Entity, SourceEntity = guard,
                 Type = role == "arch" ? EnumDamageType.Electricity : EnumDamageType.BluntAttack, DamageTier = 2 },
-                role switch { "arch" => 10, "tungster" => 8, _ => 4 });
+                role switch { "arch" => IsHighArch(guard) ? 11 : 10, "tungster" => 8, _ => 4 });
         }
     }
 
