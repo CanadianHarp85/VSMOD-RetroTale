@@ -48,7 +48,7 @@ public sealed class FactionCreatures : ModSystem
                     blocks.GetBlock(log).Code?.Path.StartsWith("log-", StringComparison.Ordinal) != true) continue;
                 var face = BlockFacing.HORIZONTALS[random.Next(4)];
                 var at = log.AddCopy(face);
-                if (!blocks.IsValidPos(at) || blocks.GetBlock(at).Id != 0) continue;
+                if (!IsDryPerch(blocks, at)) continue;
                 var scarab = api.World.ClassRegistry.CreateEntity(type);
                 scarab.Pos.SetPos(at.X + .5, at.Y + .25, at.Z + .5);
                 scarab.Pos.Dimension = at.dimension;
@@ -58,6 +58,12 @@ public sealed class FactionCreatures : ModSystem
             }
         }
     }
+
+    private static bool IsDryPerch(IBlockAccessor blocks, BlockPos at) =>
+        at.Y >= 0 && at.Y < blocks.MapSizeY && blocks.IsValidPos(at) &&
+        blocks.GetChunkAtBlockPos(at) != null &&
+        blocks.GetBlock(at, BlockLayersAccess.Solid).Id == 0 &&
+        blocks.GetBlock(at, BlockLayersAccess.Fluid).Id == 0;
 }
 
 public sealed class EntityRedScarab : EntityAgent
@@ -103,7 +109,9 @@ public sealed class EntityRedScarab : EntityAgent
         }
 
         pursuit -= dt;
-        if (target != null && (!target.Alive || target.Pos.Dimension != Pos.Dimension || pursuit <= 0))
+        if (target != null && (!target.Alive || target.Pos.Dimension != Pos.Dimension || pursuit <= 0 ||
+            target.Player is not IServerPlayer { ConnectionState: EnumClientState.Playing } player ||
+            player.WorldData.CurrentGameMode != EnumGameMode.Survival))
         {
             target = null;
             cooldown = 4;
