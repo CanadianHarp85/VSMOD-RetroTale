@@ -274,7 +274,8 @@ public sealed class FungalSystem : ModSystem
             int dist = 24 + rand.Next(41);
             int x = origin.X + (int)(Math.Cos(angle) * dist), z = origin.Z + (int)(Math.Sin(angle) * dist);
             var sample = new BlockPos(x, origin.Y, z, 0);
-            if (!ba.IsValidPos(sample) || ba.GetChunkAtBlockPos(sample) == null) continue;
+            if (!ba.IsValidPos(sample) || ba.GetChunkAtBlockPos(sample) == null ||
+                PlayerRegionRifts.IsBlocked(api, sample)) continue;
             int top = ba.GetRainMapHeightAt(x, z);
             if (surface)
             {

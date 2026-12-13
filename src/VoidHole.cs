@@ -140,6 +140,7 @@ public sealed class VoidHoleSpawns : ModSystem
                 var site = origin.AddCopy((int)Math.Round(Math.Cos(angle) * distance), world.Rand.Next(-4, 5),
                     (int)Math.Round(Math.Sin(angle) * distance));
                 var floor = site.DownCopy();
+                if (PlayerRegionRifts.IsBlocked(api, site)) continue;
                 if (!blocks.IsValidPos(floor) || !blocks.GetBlock(floor).SideSolid[BlockFacing.UP.Index]) continue;
                 var position = site.ToVec3d().Add(.5, .05, .5);
                 if (!EntityVoidHole.Fits(world, position, 1.5f, 3.2f)) continue;

@@ -66,7 +66,7 @@ internal sealed class VoidRifts(ICoreServerAPI api, System.Func<int, Destination
                 if (surface == null) return;
                 pos = surface;
             }
-            if (!Safe(pos)) return;
+            if (!Safe(pos) || PlayerRegionRifts.IsBlocked(api, pos)) return;
             double now = world.Calendar.TotalHours;
             var rift = new Rift
             {
