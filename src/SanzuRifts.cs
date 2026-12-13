@@ -143,6 +143,7 @@ internal sealed class SanzuRifts(ICoreServerAPI api, RetroSystem retro)
             double angle = world.Rand.NextDouble() * Math.Tau;
             int distance = world.Rand.Next(minRadius, maxRadius + 1);
             var site = origin.AddCopy((int)Math.Round(Math.Cos(angle) * distance), 0, (int)Math.Round(Math.Sin(angle) * distance));
+            if (temporary && PlayerRegionRifts.IsBlocked(api, site)) continue;
             for (int y = 4; y >= -6; y--)
             {
                 var feet = site.AddCopy(0, y, 0);
