@@ -91,6 +91,8 @@ public sealed class RetroSystem : ModSystem
         core.RegisterBlockClass("RetroTaleEternityStone", typeof(EternityStone));
         core.RegisterBlockClass("RetroTaleQuinceLeaves", typeof(QuinceLeaves));
         core.RegisterBlockClass("RetroTaleQuinceSeed", typeof(QuinceSeed));
+        core.RegisterBlockClass("RetroTaleDevronsWeed", typeof(DevronsWeed));
+        core.RegisterBlockEntityClass("RetroTaleBlackPine", typeof(BlackPine));
         core.RegisterBlockEntityClass("RetroTaleQuinceSapling", typeof(QuinceSapling));
         core.RegisterBlockClass("RetroTaleDynamicPlatform", typeof(DynamicPlatform));
         core.RegisterItemClass("RetroTaleDirective", typeof(Directive));

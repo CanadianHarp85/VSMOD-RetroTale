@@ -1,0 +1,35 @@
+{
+  "code": "blackpine-sapling",
+  "blockmaterial": "Plant",
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  },
+  "shape": {
+    "base": "retrotale:block/resolutequince-sapling"
+  },
+  "textures": {
+    "all": {
+      "base": "retrotale:block/blackpine-leaves"
+    }
+  },
+  "resistance": 0.4,
+  "collisionBoxes": [],
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "selectionbox": {
+    "x1": 0.2,
+    "y1": 0,
+    "z1": 0.2,
+    "x2": 0.8,
+    "y2": 0.7,
+    "z2": 0.8
+  },
+  "entityClass": "RetroTaleBlackPine"
+}

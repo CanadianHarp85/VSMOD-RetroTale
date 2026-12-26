@@ -379,5 +379,18 @@
       "rusty-gear": 4
     },
     "kind": "meteor"
+  },
+  {
+    "id": "losting",
+    "implemented": true,
+    "name": "Losting",
+    "color": "#483b51",
+    "visitMinutes": null,
+    "focus": {
+      "charcoal": 8,
+      "bone": 4,
+      "rot": 4
+    },
+    "kind": "losting"
   }
 ]

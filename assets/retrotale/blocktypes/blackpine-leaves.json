@@ -1,0 +1,28 @@
+{
+  "code": "blackpine-leaves",
+  "blockmaterial": "Leaves",
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  },
+  "shape": {
+    "base": "game:block/basic/cube"
+  },
+  "textures": {
+    "all": {
+      "base": "retrotale:block/blackpine-leaves"
+    }
+  },
+  "resistance": 0.8,
+  "drops": [
+    {
+      "type": "block",
+      "code": "retrotale:blackpine-sapling",
+      "quantity": {
+        "avg": 0.12,
+        "var": 0
+      }
+    }
+  ]
+}

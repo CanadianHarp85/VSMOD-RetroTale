@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.10.21
+
+- Open Losting with a dark forest, tall Black Pines, Devron's Weed and adult Kuleyda.
+- Grow Black Pine saplings underground in complete darkness.
+
 ## 0.10.8
 
 - Add Nihlium, a nine-minute destination with a seeded, irregular impact field, an exposed meteoritic iron meteor, and occasional temporal rifts.

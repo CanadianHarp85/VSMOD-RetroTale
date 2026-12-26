@@ -1,5 +1,10 @@
 # RetroTale development decisions
 
+## 0.10.21
+
+- Use an untimed Losting link with eight charcoal, four bones and four rot. Use 28–36 block Black Pines and a 96-hour sapling growth period. Keep the arrival clearing free of weeds and trees.
+- Apply one point of piercing damage per second while standing still in Devron's Weed. Use noncombustible wood with no firewood recipe.
+
 ## 0.10.8
 
 - Fill the ten unspecified Nihlium channels with six full basalt blocks and four rusty gears. Use a blue-gray link.

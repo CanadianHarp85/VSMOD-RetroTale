@@ -1,0 +1,18 @@
+{
+  "code": "blackpine-log",
+  "blockmaterial": "Wood",
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  },
+  "shape": {
+    "base": "game:block/basic/cube"
+  },
+  "textures": {
+    "all": {
+      "base": "retrotale:block/blackpine-log"
+    }
+  },
+  "resistance": 3
+}
