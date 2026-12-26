@@ -1,0 +1,73 @@
+{
+  "code": "oozek-grown",
+  "class": "RetroTaleOozek",
+  "hitboxSize": {
+    "x": 1,
+    "y": 1
+  },
+  "deadHitboxSize": {
+    "x": 1,
+    "y": 0.15
+  },
+  "eyeHeight": 0.7,
+  "weight": 40,
+  "drops": [
+    {
+      "type": "item",
+      "code": "retrotale:black-ooze",
+      "quantity": {
+        "avg": 1,
+        "var": 0
+      }
+    },
+    {
+      "type": "item",
+      "code": "retrotale:terror-factor-upper",
+      "quantity": {
+        "avg": 1,
+        "var": 0
+      }
+    }
+  ],
+  "client": {
+    "renderer": "Shape",
+    "size": 1,
+    "shape": {
+      "base": "game:block/basic/cube"
+    },
+    "texture": {
+      "base": "retrotale:block/blackpine-leaves"
+    },
+    "textures": {
+      "all": {
+        "base": "retrotale:block/blackpine-leaves"
+      }
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 0.6
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 0.6
+      },
+      {
+        "code": "health",
+        "currenthealth": 40,
+        "maxhealth": 40
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 12
+      }
+    ]
+  }
+}

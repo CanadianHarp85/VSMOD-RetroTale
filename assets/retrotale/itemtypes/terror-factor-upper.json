@@ -1,0 +1,12 @@
+{
+  "code": "terror-factor-upper",
+  "maxstacksize": 64,
+  "texture": {
+    "base": "retrotale:entity/kuleyda-blue"
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "code": "black-ooze",
+  "maxstacksize": 64,
+  "texture": {
+    "base": "retrotale:block/blackpine-leaves"
+  },
+  "creativeinventory": {
+    "almostmods": [
+      "*"
+    ]
+  }
+}

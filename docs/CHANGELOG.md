@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.10.22
+
+- Add Oozek to Losting. Sit and jump to shake it off before it drains ten health and grows. Both sizes drop Black Ooze and the upper half of a Terror Factor.
+- Guard Black Pine growth against missing block definitions.
+
 ## 0.10.21
 
 - Open Losting with a dark forest, tall Black Pines, Devron's Weed and adult Kuleyda.

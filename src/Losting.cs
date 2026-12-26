@@ -73,6 +73,8 @@ internal sealed class Losting(int seed) : IWorldgenStrategy
     {
         var type = world.GetEntityType(new AssetLocation("retrotale:kuleyda"))
             ?? throw new InvalidOperationException("Missing adult Kuleyda.");
+        var slime = world.GetEntityType(new AssetLocation("retrotale:oozek"))
+            ?? throw new InvalidOperationException("Missing Oozek.");
         for (int x = -48; x <= 48; x += 24)
         for (int z = -48; z <= 48; z += 24)
         {
@@ -81,6 +83,10 @@ internal sealed class Losting(int seed) : IWorldgenStrategy
             entity.Pos.SetPos(Township.X + x + .5, Surface(x, z) + 1.02, Township.Z + z + .5);
             entity.Pos.Dimension = dimension;
             world.SpawnEntity(entity);
+            var oozek = world.ClassRegistry.CreateEntity(slime);
+            oozek.Pos.SetPos(Township.X + x + 3.5, Surface(x + 3, z) + 1.02, Township.Z + z + .5);
+            oozek.Pos.Dimension = dimension;
+            world.SpawnEntity(oozek);
         }
     }
 }
@@ -132,9 +138,9 @@ public sealed class BlackPine : BlockEntity
                 blocks.GetBlock(at, BlockLayersAccess.Fluid).Id != 0 ||
                 blocks.GetLightLevel(at, EnumLightLevelType.MaxLight) != 0) return;
         }
-        int log = world.GetBlock(new AssetLocation("retrotale:blackpine-log")).Id;
-        int leaves = world.GetBlock(new AssetLocation("retrotale:blackpine-leaves")).Id;
-        foreach (var (at, trunk) in tree.Reverse()) blocks.SetBlock(trunk ? log : leaves, at);
+        if (world.GetBlock(new AssetLocation("retrotale:blackpine-log")) is not { } log ||
+            world.GetBlock(new AssetLocation("retrotale:blackpine-leaves")) is not { } leaves) return;
+        foreach (var (at, trunk) in tree.Reverse()) blocks.SetBlock(trunk ? log.Id : leaves.Id, at);
     }
 
     public override void ToTreeAttributes(ITreeAttribute tree)

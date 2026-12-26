@@ -106,6 +106,7 @@ public sealed class RetroSystem : ModSystem
         core.RegisterEntity("RetroTaleJuxtiel", typeof(EntityJuxtiel));
         core.RegisterEntity("RetroTaleRitualFist", typeof(EntityRitualFist));
         core.RegisterEntity("RetroTaleKuleyda", typeof(EntityKuleyda));
+        core.RegisterEntity("RetroTaleOozek", typeof(EntityOozek));
     }
 
     private void ConfigureClientAtlas()

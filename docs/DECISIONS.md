@@ -1,5 +1,9 @@
 # RetroTale development decisions
 
+## 0.10.22
+
+- Count actual health lost to Oozek after its twenty-second delay. Use one damage per second, ten seconds of retreat after escape and a two-damage bite for the grown form. Store the upper half and Black Ooze as RetroTale items pending the other ingredients.
+
 ## 0.10.21
 
 - Use an untimed Losting link with eight charcoal, four bones and four rot. Use 28–36 block Black Pines and a 96-hour sapling growth period. Keep the arrival clearing free of weeds and trees.
