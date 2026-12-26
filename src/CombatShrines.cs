@@ -80,7 +80,8 @@ public sealed class CombatShrines : ModSystem
 
 public sealed class CombatShrineBlock : Block
 {
-    internal ShrineGift Gift => Code.Path == "divinealtar" ? ShrineGift.Eternity : ShrineGift.Time;
+    internal bool IsCrafted => Code.Path.StartsWith("crafted-", StringComparison.Ordinal);
+    internal ShrineGift Gift => Code.Path is "divinealtar" or "crafted-divinealtar" ? ShrineGift.Eternity : ShrineGift.Time;
     internal string Offering => Gift == ShrineGift.Eternity ? "game:gear-temporal" : "game:gear-rusty";
     internal string GiftName => Lang.Get(Gift == ShrineGift.Eternity ? "retrotale:gift-eternity" : "retrotale:gift-time");
 
@@ -94,16 +95,42 @@ public sealed class CombatShrineBlock : Block
     }
 
     public override void OnBlockBroken(IWorldAccessor world, BlockPos pos, IPlayer? byPlayer,
-        float dropQuantityMultiplier = 1) { }
+        float dropQuantityMultiplier = 1)
+    {
+        if (IsCrafted) base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
+    }
+
+    public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer? byPlayer,
+        float dropQuantityMultiplier = 1)
+    {
+        if (!IsCrafted) return [];
+        var drop = new ItemStack(this);
+        if (world.BlockAccessor.GetBlockEntity(pos) is CombatShrineEntity shrine)
+            drop.Attributes.SetLong(CombatShrineEntity.ReadyAtAttribute, shrine.ReadyAt);
+        return [drop];
+    }
 
     public override void OnBlockExploded(IWorldAccessor world, BlockPos pos, BlockPos center,
-        EnumBlastType blastType, string? blastSource = null) { }
+        EnumBlastType blastType, string? blastSource = null)
+    {
+        if (IsCrafted) base.OnBlockExploded(world, pos, center, blastType, blastSource);
+    }
 }
 
 public sealed class CombatShrineEntity : BlockEntity
 {
     internal const string ClassName = "RetroTaleCombatShrine";
+    internal const string ReadyAtAttribute = "readyAtUnixMs";
+    private const long CraftedCooldownMs = 24 * 60 * 60 * 1000;
     private long readyAt;
+    internal long ReadyAt => readyAt;
+
+    public override void OnBlockPlaced(ItemStack? byItemStack = null)
+    {
+        base.OnBlockPlaced(byItemStack);
+        if (Block is CombatShrineBlock { IsCrafted: true })
+            readyAt = byItemStack?.Attributes.GetLong(ReadyAtAttribute) ?? 0;
+    }
 
     internal void Offer(IServerPlayer player, CombatShrineBlock shrine)
     {
@@ -123,7 +150,7 @@ public sealed class CombatShrineEntity : BlockEntity
         if (result == ShrineRefusal.None)
         {
             if (slot.TakeOut(1) == null) return;
-            readyAt = now + ShrineRules.CooldownMs;
+            readyAt = now + (shrine.IsCrafted ? CraftedCooldownMs : ShrineRules.CooldownMs);
             system.Grant(player.PlayerUID, shrine.Gift);
             slot.MarkDirty();
             MarkDirty(true);
@@ -134,12 +161,12 @@ public sealed class CombatShrineEntity : BlockEntity
     public override void ToTreeAttributes(ITreeAttribute tree)
     {
         base.ToTreeAttributes(tree);
-        tree.SetLong("readyAtUnixMs", readyAt);
+        tree.SetLong(ReadyAtAttribute, readyAt);
     }
 
     public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor world)
     {
         base.FromTreeAttributes(tree, world);
-        readyAt = tree.GetLong("readyAtUnixMs");
+        readyAt = tree.GetLong(ReadyAtAttribute);
     }
 }

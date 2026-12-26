@@ -146,5 +146,7 @@
   "shrine-wait": "The shrine will accept another offering in {0}.",
   "shrine-offer-temporal": "Offer one Temporal Gear for the Blessing of Eternity.",
   "shrine-offer-rusty": "Offer one Rusty Gear for the Curse of Time.",
-  "shrine-granted": "You have permanently gained {0}."
+  "shrine-granted": "You have permanently gained {0}.",
+  "block-crafted-divinealtar": "Crafted Divine Altar",
+  "block-crafted-rottenshrine": "Crafted Rotten Shrine"
 }

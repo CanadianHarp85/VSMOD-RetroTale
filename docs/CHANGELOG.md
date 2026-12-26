@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.10.19
+
+- Add breakable Divine Altar and Rotten Shrine variants in the creative inventory. The 24-hour offering cooldown survives breaking and replacing the block.
+
 ## 0.10.18
 
 - Add the unbreakable Divine Altar in the Cathedral of Eternity and Rotten Shrine in the Hollow of Rust. Offer one Temporal Gear or Rusty Gear, respectively, to unlock the corresponding permanent combat gift.
