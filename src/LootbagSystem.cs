@@ -246,8 +246,7 @@ public sealed class LootbagSystem : ModSystem
         {
             if (!entity.Alive || entity.Itemstack is not { Collectible: LootbagItem } bag ||
                 Contents(bag) == null || UpdateClock(bag, entity.Pos.Dimension == 0) > 0) continue;
-            Spill(bag, entity.Pos.XYZ);
-            entity.Die(EnumDespawnReason.Expire);
+            if (Spill(bag, entity.Pos.XYZ)) entity.Die(EnumDespawnReason.Expire);
         }
         foreach (var chest in chests.ToArray())
         {
@@ -278,7 +277,10 @@ public sealed class LootbagSystem : ModSystem
                     Set(bag, i, stored.Itemstack);
                 }
                 if (UpdateClock(bag, chest.Pos.dimension == 0) == 0 && allowTear)
-                    Tear(slot, chest.Pos.ToVec3d().Add(.5, .5, .5));
+                {
+                    Tear(slot, new Vec3d(chest.Pos.X + .5, chest.Pos.InternalY + .5, chest.Pos.Z + .5));
+                    pending |= !slot.Empty;
+                }
                 else
                 {
                     pending |= Contents(bag) != null;
@@ -294,19 +296,18 @@ public sealed class LootbagSystem : ModSystem
     {
         var bag = slot.Itemstack;
         if (bag == null) return;
-        Spill(bag, at);
-        slot.Itemstack = null;
+        if (Spill(bag, at)) slot.Itemstack = null;
         slot.MarkDirty();
     }
 
-    private void Spill(ItemStack bag, Vec3d at)
+    private bool Spill(ItemStack bag, Vec3d at)
     {
         for (int index = 0; index < Capacity(bag); index++)
         {
             if (At(bag, index, server.World) is not { } stack) continue;
-            server.World.SpawnItemEntity(stack.Clone(), at);
-            Set(bag, index, null);
+            if (server.World.SpawnItemEntity(stack.Clone(), at) != null) Set(bag, index, null);
         }
+        return Contents(bag) == null;
     }
 
     private void Show(View? view)

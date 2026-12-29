@@ -37,7 +37,7 @@ public sealed class InsectCompanions : ModSystem
                 int pack = world.Rand.Next(3, 5);
                 for (int i = 0; i < pack; i++) Spawn(world, Felmite, sites[i]);
                 Spawn(world, Lankbug, adultSite);
-                var babySite = sites.Skip(4).FirstOrDefault(site => !site.Equals(adultSite));
+                var babySite = sites.Skip(4).FirstOrDefault(site => !site.Equals(adultSite) && CanFit(world, Baby, site));
                 if (babySite != null && world.Rand.Next(3) == 0) Spawn(world, Baby, babySite);
                 host.WatchedAttributes.SetBool(CompanionsKey, true);
             }

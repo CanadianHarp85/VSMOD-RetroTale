@@ -29,7 +29,7 @@ try {
     Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $releases = [IO.Directory]::CreateDirectory((Join-Path $PWD 'releases')).FullName
-    $path = Join-Path $releases "RetroTale_m${version}_VS1.22.7.zip"
+    $path = Join-Path $releases "RetroTale_m${version}_VS1.22.8.zip"
     $tmp = "$path.tmp"
     if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp }
     $zip = [IO.Compression.ZipFile]::Open($tmp, [IO.Compression.ZipArchiveMode]::Create)

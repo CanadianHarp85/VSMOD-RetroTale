@@ -100,8 +100,10 @@ public sealed class ResoluteGuardians : ModSystem
         api.Event.GameWorldSave += () => api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(enemies));
         api.Event.RegisterGameTickListener(Tick, 120);
         api.Event.RegisterGameTickListener(_ => recovery.Tick(api.World), 50);
-        api.Event.CanUseBlock += (player, _) =>
+        api.Event.CanUseBlock += (player, selection) =>
         {
+            // The Divine Altar stands in a restricted dimension and takes a Temporal Gear as its offering.
+            if (selection?.Position is { } used && api.World.BlockAccessor.GetBlock(used) is CombatShrineBlock) return true;
             if (player.InventoryManager.ActiveHotbarSlot.Itemstack?.Collectible is not ItemTemporalGear ||
                 !retro.RestrictsTemporalGears(player.Entity.Pos.Dimension)) return true;
             ProvokeWithGear(player);

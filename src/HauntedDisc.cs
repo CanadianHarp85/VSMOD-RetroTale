@@ -32,7 +32,7 @@ internal sealed class HauntedDisc(int seed) : IWorldgenStrategy
         for (int z = minZ; z < minZ + 32; z++)
         {
             int dx = x - Township.X, dz = z - Township.Z;
-            if (dx * dx + dz * dz > Radius * Radius) continue;
+            if ((long)dx * dx + (long)dz * dz > Radius * Radius) continue;
 
             pos.X = x;
             pos.Z = z;
@@ -57,7 +57,7 @@ internal sealed class HauntedDisc(int seed) : IWorldgenStrategy
         for (int z = minZ + 8; z <= minZ + 24; z += 16)
         {
             int dx = x - Township.X, dz = z - Township.Z;
-            int distanceSquared = dx * dx + dz * dz;
+            long distanceSquared = (long)dx * dx + (long)dz * dz;
             if (distanceSquared < 14 * 14 || distanceSquared > (Radius - 7) * (Radius - 7)) continue;
 
             var random = new LCGRandom(seed);

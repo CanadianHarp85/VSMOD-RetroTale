@@ -3,6 +3,14 @@
   "textureHeight": 16,
   "textures": {"shell":"game:block/plant/mushroom/flyagariccap","dark":"game:block/stone/rock/obsidian1"},
   "elements": [
+    {
+      "name": "Movement orientation",
+      "from": [0, 0, 0],
+      "to": [0, 0, 0],
+      "rotationOrigin": [8, 0, 8],
+      "rotationY": -90,
+      "faces": {},
+      "children": [
     {"name":"Abdomen","from":[4,2,3],"to":[12,6,12],"faces":{"north":{"texture":"#shell","uv":[0,0,8,8]},"south":{"texture":"#shell","uv":[0,0,8,8]},"east":{"texture":"#shell","uv":[0,0,8,8]},"west":{"texture":"#shell","uv":[0,0,8,8]},"up":{"texture":"#shell","uv":[0,0,8,8]},"down":{"texture":"#shell","uv":[0,0,8,8]}}},
     {"name":"Thorax","from":[4.8,2,10.8],"to":[11.2,6,14],"faces":{"north":{"texture":"#shell","uv":[0,0,8,8]},"south":{"texture":"#shell","uv":[0,0,8,8]},"east":{"texture":"#shell","uv":[0,0,8,8]},"west":{"texture":"#shell","uv":[0,0,8,8]},"up":{"texture":"#shell","uv":[0,0,8,8]},"down":{"texture":"#shell","uv":[0,0,8,8]}}},
     {"name":"Head","from":[5.2,2,13],"to":[10.8,4.8,16],"faces":{"north":{"texture":"#dark","uv":[0,0,8,8]},"south":{"texture":"#dark","uv":[0,0,8,8]},"east":{"texture":"#dark","uv":[0,0,8,8]},"west":{"texture":"#dark","uv":[0,0,8,8]},"up":{"texture":"#dark","uv":[0,0,8,8]},"down":{"texture":"#dark","uv":[0,0,8,8]}}},
@@ -16,6 +24,8 @@
     {"name":"Leg1_1","from":[11.5,0.35,8],"to":[15,2.2,9],"rotationOrigin":[11.5,2,8],"rotationY":0,"faces":{"north":{"texture":"#dark","uv":[0,0,8,8]},"south":{"texture":"#dark","uv":[0,0,8,8]},"east":{"texture":"#dark","uv":[0,0,8,8]},"west":{"texture":"#dark","uv":[0,0,8,8]},"up":{"texture":"#dark","uv":[0,0,8,8]},"down":{"texture":"#dark","uv":[0,0,8,8]}}},
     {"name":"Leg1_2","from":[11.5,0.35,11],"to":[15,2.2,12],"rotationOrigin":[11.5,2,11],"rotationY":24,"faces":{"north":{"texture":"#dark","uv":[0,0,8,8]},"south":{"texture":"#dark","uv":[0,0,8,8]},"east":{"texture":"#dark","uv":[0,0,8,8]},"west":{"texture":"#dark","uv":[0,0,8,8]},"up":{"texture":"#dark","uv":[0,0,8,8]},"down":{"texture":"#dark","uv":[0,0,8,8]}}},
     {"name":"Mandible1","from":[10,1.8,15],"to":[11,3,18],"rotationY":17,"faces":{"north":{"texture":"#dark","uv":[0,0,8,8]},"south":{"texture":"#dark","uv":[0,0,8,8]},"east":{"texture":"#dark","uv":[0,0,8,8]},"west":{"texture":"#dark","uv":[0,0,8,8]},"up":{"texture":"#dark","uv":[0,0,8,8]},"down":{"texture":"#dark","uv":[0,0,8,8]}}}
+      ]
+    }
   ],
   "animations": [{"name":"Fly","code":"fly","quantityframes":8,"onActivityStopped":"EaseOut","onAnimationEnd":"Repeat","keyframes":[{"frame":0,"elements":{"WingL":{"rotationX":0,"rotationY":0,"rotationZ":-15},"WingR":{"rotationX":0,"rotationY":0,"rotationZ":15}}},{"frame":3,"elements":{"WingL":{"rotationX":0,"rotationY":0,"rotationZ":-62},"WingR":{"rotationX":0,"rotationY":0,"rotationZ":62}}},{"frame":7,"elements":{"WingL":{"rotationX":0,"rotationY":0,"rotationZ":-15},"WingR":{"rotationX":0,"rotationY":0,"rotationZ":15}}}]}]
 }

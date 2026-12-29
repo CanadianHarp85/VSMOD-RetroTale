@@ -70,28 +70,29 @@ internal sealed class DestinationCatalog(ICoreAPI api)
     internal bool CanFocus(ItemStack stack) => rules.Values.Any(group => group.Any(rule => rule.Matches(stack.Collectible)));
 
     internal DestinationDefinition? Match(TransplanarState state, IReadOnlyList<ItemStack> stacks) =>
-        state.Ready ? MatchRecipe(stacks) : null;
+        state.Ready && state.Link == null ? MatchRecipe(stacks) : null;
 
     internal DestinationDefinition? MatchRecipe(IReadOnlyList<ItemStack> stacks)
     {
         if (stacks.Count != TransplanarState.ChannelCount || stacks.Any(stack => stack.StackSize != 1))
             return null;
-        var candidate = new TransplanarState();
         DestinationDefinition? matched = null;
         foreach (var definition in definitions.Values)
         {
-            candidate.Focus = Describe(stacks, definition);
-            if (candidate.MatchRecipe([definition]) == null) continue;
+            if (Describe(stacks, definition) == null) continue;
             if (matched != null) return null;
             matched = definition;
         }
         return matched;
     }
 
-    internal List<FocusItem> Describe(IEnumerable<ItemStack> stacks, DestinationDefinition definition) =>
-        stacks.Select(stack => new FocusItem(stack.Collectible.Code.ToString(),
-            definition.Focus.Keys.FirstOrDefault(category => rules[category].Any(rule => rule.Matches(stack.Collectible))) ??
-            "unmatched")).ToList();
+    internal List<FocusItem>? Describe(IReadOnlyList<ItemStack> stacks, DestinationDefinition definition)
+    {
+        if (stacks.Any(stack => stack.StackSize != 1 || stack.Collectible?.Code == null)) return null;
+        var assignment = FocusAssignment.Match(stacks.Count, definition.Focus,
+            (index, category) => rules[category].Any(rule => rule.Matches(stacks[index].Collectible)));
+        return assignment?.Select((category, i) => new FocusItem(stacks[i].Collectible.Code.ToString(), category)).ToList();
+    }
 
     private T Read<T>(string name) =>
         JsonSerializer.Deserialize<T>(api.Assets.Get(new AssetLocation("retrotale", $"config/{name}.json")).ToText(), JsonOptions)

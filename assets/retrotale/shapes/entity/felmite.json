@@ -3,6 +3,14 @@
   "textureHeight":16,
   "textures":{"dark":"game:block/stone/rock/obsidian1","clay":"game:block/soil/fireclay","eye":"game:block/cloth/basic/white"},
   "elements":[
+    {
+      "name": "Movement orientation",
+      "from": [0, 0, 0],
+      "to": [0, 0, 0],
+      "rotationOrigin": [8, 0, 8],
+      "rotationY": -90,
+      "faces": {},
+      "children": [
     {"name":"Head","from":[5,1.4,13],"to":[11,5.5,16],"faces":{"north":{"texture":"#dark","uv":[0,0,7,7]},"south":{"texture":"#dark","uv":[0,0,7,7]},"east":{"texture":"#dark","uv":[0,0,7,7]},"west":{"texture":"#dark","uv":[0,0,7,7]},"up":{"texture":"#dark","uv":[0,0,7,7]},"down":{"texture":"#dark","uv":[0,0,7,7]}}},
     {"name":"Eyes","from":[5.7,2.7,15.8],"to":[10.3,4.2,16.2],"faces":{"north":{"texture":"#eye","uv":[0,0,7,7]},"south":{"texture":"#eye","uv":[0,0,7,7]},"east":{"texture":"#eye","uv":[0,0,7,7]},"west":{"texture":"#eye","uv":[0,0,7,7]},"up":{"texture":"#eye","uv":[0,0,7,7]},"down":{"texture":"#eye","uv":[0,0,7,7]}}},
     {"name":"Segment 0","from":[4.6,1.35,1],"to":[11.4,5,3.6],"faces":{"north":{"texture":"#dark","uv":[0,0,7,7]},"south":{"texture":"#dark","uv":[0,0,7,7]},"east":{"texture":"#dark","uv":[0,0,7,7]},"west":{"texture":"#dark","uv":[0,0,7,7]},"up":{"texture":"#dark","uv":[0,0,7,7]},"down":{"texture":"#dark","uv":[0,0,7,7]}}},
@@ -20,5 +28,7 @@
     {"name":"Segment 4","from":[4.6,1.35,10.8],"to":[11.4,5,13.4],"faces":{"north":{"texture":"#dark","uv":[0,0,7,7]},"south":{"texture":"#dark","uv":[0,0,7,7]},"east":{"texture":"#dark","uv":[0,0,7,7]},"west":{"texture":"#dark","uv":[0,0,7,7]},"up":{"texture":"#dark","uv":[0,0,7,7]},"down":{"texture":"#dark","uv":[0,0,7,7]}}},
     {"name":"Leg 4 -1","from":[1.7,0.2,10.8],"to":[5,2.2,11.5],"rotationY":-20,"faces":{"north":{"texture":"#dark","uv":[0,0,7,7]},"south":{"texture":"#dark","uv":[0,0,7,7]},"east":{"texture":"#dark","uv":[0,0,7,7]},"west":{"texture":"#dark","uv":[0,0,7,7]},"up":{"texture":"#dark","uv":[0,0,7,7]},"down":{"texture":"#dark","uv":[0,0,7,7]}}},
     {"name":"Leg 4 1","from":[11,0.2,10.8],"to":[14.3,2.2,11.5],"rotationY":20,"faces":{"north":{"texture":"#dark","uv":[0,0,7,7]},"south":{"texture":"#dark","uv":[0,0,7,7]},"east":{"texture":"#dark","uv":[0,0,7,7]},"west":{"texture":"#dark","uv":[0,0,7,7]},"up":{"texture":"#dark","uv":[0,0,7,7]},"down":{"texture":"#dark","uv":[0,0,7,7]}}}
+      ]
+    }
   ]
 }

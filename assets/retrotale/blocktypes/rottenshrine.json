@@ -1,0 +1,28 @@
+{
+  "code": "rottenshrine",
+  "class": "RetroTaleCombatShrine",
+  "entityClass": "RetroTaleCombatShrine",
+  "shape": {
+    "base": "retrotale:block/rottenshrine"
+  },
+  "blockmaterial": "Stone",
+  "resistance": 1000000,
+  "drops": [],
+  "sideopaque": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "textures": {
+    "base": {
+      "base": "game:block/metal/tarnished/rust"
+    },
+    "trim": {
+      "base": "game:block/stone/brick/basalt*"
+    },
+    "center": {
+      "base": "game:block/metal/plate/iron"
+    }
+  }
+}

@@ -58,7 +58,7 @@ public sealed class EntityVoidHole : Entity
 
         var pool = WatchedAttributes.GetBool(ElectricKey) ? HauntedCreatures : VoidCreatures;
         var arrival = Pos.XYZ.AddCopy(0, 1, 0);
-        var available = pool.Select(World.GetEntityType).Where(type => type != null &&
+        var available = World.EntityTypes.Where(type => pool.Contains(type.Code) &&
             Fits(World, arrival, type.CollisionBoxSize.X, type.CollisionBoxSize.Y)).ToArray();
         if (available.Length == 0) return;
 

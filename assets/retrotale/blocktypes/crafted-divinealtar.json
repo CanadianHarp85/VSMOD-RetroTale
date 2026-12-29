@@ -1,0 +1,36 @@
+{
+  "code": "crafted-divinealtar",
+  "class": "RetroTaleCombatShrine",
+  "entityClass": "RetroTaleCombatShrine",
+  "shape": {
+    "base": "retrotale:block/divinealtar"
+  },
+  "blockmaterial": "Stone",
+  "resistance": 3.5,
+  "sideopaque": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "textures": {
+    "base": {
+      "base": "game:block/stone/polishedrock/whitemarble"
+    },
+    "trim": {
+      "base": "game:block/metal/plate/meteoriciron"
+    },
+    "center": {
+      "base": "game:block/metal/ingot/gold"
+    }
+  },
+  "maxstacksize": 1,
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "almostmods": [
+      "*"
+    ]
+  }
+}

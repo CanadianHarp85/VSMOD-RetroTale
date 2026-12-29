@@ -1,5 +1,12 @@
 # RetroTale changelog
 
+## 0.10.23
+
+- Merge the two development lines that split after 0.10.8. This version has the combat shrines and breakable shrines (0.10.18 and 0.10.19 below) together with Losting, Oozek, Temporal Smite, natural Void Holes, return safety, Sanzu placement and player-region rift spawning.
+- Let the Divine Altar in the Cathedral of Eternity accept its Temporal Gear. The rule against using Temporal Gears in that dimension was refusing the offering and provoking the guardians.
+- Build and test against Vintage Story 1.22.8.
+- Both lines used the numbers 0.10.15 to 0.10.19 for different builds. The 0.10.15 to 0.10.19 entries below describe the shrine line.
+
 ## 0.10.22
 
 - Add Oozek to Losting. Sit and jump to shake it off before it drains ten health and grows. Both sizes drop Black Ooze and the upper half of a Terror Factor.
@@ -9,6 +16,45 @@
 
 - Open Losting with a dark forest, tall Black Pines, Devron's Weed and adult Kuleyda.
 - Grow Black Pine saplings underground in complete darkness.
+
+## 0.10.19
+
+- Add breakable Divine Altar and Rotten Shrine variants in the creative inventory. The 24-hour offering cooldown survives breaking and replacing the block.
+
+## 0.10.18
+
+- Add the unbreakable Divine Altar in the Cathedral of Eternity and Rotten Shrine in the Hollow of Rust. Offer one Temporal Gear or Rusty Gear, respectively, to unlock the corresponding permanent combat gift.
+- Each shrine has a shared 20-minute real-time cooldown. The gift adds a 2× multiplier against the opposite creature faction or 3× with the matching spear. Other damage bonuses still stack.
+
+## 0.10.17
+
+- Tag RetroTale’s Archvalkoyev and Valkoyev, plus Stand Resolute’s Valkoyev, as resolute creatures.
+- Tag the Lost Relics Thunderlord Echo as a rust creature when that mod is loaded. Its health behavior is unchanged.
+
+## 0.10.16
+
+- Align Bulk, both Kuleyda variants, both Lankbug variants, Felmite, Red Scarab, Zoyette, Evergrowth Seraph, and Tungster with the game's west-facing model convention. Rotate their complete rigs around the block center without changing AI, collision boxes, or animation keyframes.
+
+## 0.10.15
+
+- Integrate the v0.10.14 Windows source snapshot with the focus and recovery fixes already on main.
+- Cap each new Wish group at the remaining nearby spawn budget and require baby Lankbugs to fit at their chosen site.
+- Resolve available Void Hole creatures without issuing missing-type lookups for optional mods.
+- Prevent faraway chunks from wrapping Haunted Disc distance calculations.
+
+## 0.10.10
+
+- Resolve overlapping focus categories without depending on recipe or insertion order. An item can fill only one slot, and ambiguous destinations are still rejected.
+- Show an error when a directive cannot be applied.
+
+## 0.10.9
+
+- Accept parchment as a focus ingredient for Silent Archive until a complete recipe is ready to inscribe.
+- Check claim access before processing legacy platform interactions. Save creative repairs even when the Matera reservoirs were already full.
+- Keep the destination name during the return-only window. Do not route a missing dynamic instance to the legacy Township as a fallback.
+- Let visitors use the return pad after the origin deck is destroyed, and retry if a return chunk load does not call back.
+- Keep lootbag contents until the game confirms their dropped entities spawned, and preserve dimension coordinates for chest spills.
+- Make remaining-time math safe at the numeric limits and select the most urgent crossed warning independently of the schedule's order.
 
 ## 0.10.8
 

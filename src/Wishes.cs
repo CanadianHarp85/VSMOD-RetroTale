@@ -27,9 +27,10 @@ public sealed class Wishes : ModSystem
 
             var origin = viewer.Pos.AsBlockPos;
             bool haunted = retro.IsHauntedDimension(origin.dimension);
-            if ((!haunted && origin.dimension != 0) || world.Rand.Next(haunted ? 3 : 24) != 0 ||
-                world.GetEntitiesAround(viewer.Pos.XYZ, 40, 16,
-                    e => e.Alive && e.Pos.Dimension == origin.dimension && e.Code == Code).Length >= 12) continue;
+            if ((!haunted && origin.dimension != 0) || world.Rand.Next(haunted ? 3 : 24) != 0) continue;
+            int nearby = world.GetEntitiesAround(viewer.Pos.XYZ, 40, 16,
+                e => e.Alive && e.Pos.Dimension == origin.dimension && e.Code == Code).Length;
+            if (nearby >= 12) continue;
 
             for (int i = 0; i < 40; i++)
             {
@@ -46,7 +47,7 @@ public sealed class Wishes : ModSystem
                 if (!blocks.IsValidPos(site) || blocks.GetBlock(site).Id != 0 ||
                     blocks.GetBlock(site, BlockLayersAccess.Fluid).Id != 0) continue;
 
-                int count = haunted ? world.Rand.Next(3, 6) : world.Rand.Next(2, 5);
+                int count = Math.Min(12 - nearby, haunted ? world.Rand.Next(3, 6) : world.Rand.Next(2, 5));
                 for (int spawn = 0; spawn < count; spawn++)
                 {
                     var wish = world.ClassRegistry.CreateEntity(type);
