@@ -1,0 +1,28 @@
+{
+ "ingredient": {
+  "type": "item",
+  "code": "retrotale:ingot-moltentempest"
+ },
+ "pattern": [
+  [
+   "__________####",
+   "______######__",
+   "____######____",
+   "__######______",
+   "####__________"
+  ],
+  [
+   "______________",
+   "_______####___",
+   "_____####_____",
+   "___####_______",
+   "______________"
+  ]
+ ],
+ "name": "Bolt of Lightning",
+ "code": "boltoflightning",
+ "output": {
+  "type": "item",
+  "code": "retrotale:boltoflightning"
+ }
+}

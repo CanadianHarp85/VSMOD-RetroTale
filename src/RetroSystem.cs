@@ -132,6 +132,8 @@ public sealed partial class RetroSystem : ModSystem
         core.RegisterBlockClass("RetroTaleVulcanChimney", typeof(BlockVulcanChimney));
         core.RegisterBlockClass("RetroTaleMoltenFurnace", typeof(BlockMoltenFurnace));
         core.RegisterBlockEntityClass("RetroTaleMoltenFurnace", typeof(MoltenFurnace));
+        core.RegisterItemClass("RetroTaleMoltenTempest", typeof(MoltenTempest));
+        core.RegisterEntity("RetroTaleLightningBolt", typeof(EntityLightningBolt));
         core.RegisterItemClass("RetroTaleDirtySlime", typeof(DirtySlime));
     }
 

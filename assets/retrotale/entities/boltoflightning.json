@@ -1,0 +1,51 @@
+{
+ "code": "boltoflightning",
+ "class": "RetroTaleLightningBolt",
+ "tags": [
+  "inanimate",
+  "projectile"
+ ],
+ "hitboxSize": {
+  "x": 0.125,
+  "y": 0.125
+ },
+ "attributes": {
+  "isProjectile": true
+ },
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "retrotale:item/boltoflightning",
+   "offsetX": -0.8125
+  },
+  "behaviors": [
+   {
+    "code": "passivephysics",
+    "groundDragFactor": 1,
+    "airDragFactor": 0.25,
+    "gravityFactor": 0.6
+   },
+   {
+    "code": "interpolateposition"
+   }
+  ]
+ },
+ "server": {
+  "behaviors": [
+   {
+    "code": "passivephysics",
+    "groundDragFactor": 1,
+    "airDragFactor": 0.25,
+    "gravityFactor": 0.6
+   },
+   {
+    "code": "despawn",
+    "minSeconds": 600
+   },
+   {
+    "code": "entitystatetags"
+   }
+  ]
+ },
+ "sounds": {}
+}

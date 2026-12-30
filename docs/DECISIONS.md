@@ -187,3 +187,9 @@
 - A bloomery counts as full with six fuel and as much ore as that fuel can smelt.
 - The Molten Furnace holds 1600 degrees. The two forges get five coal again when somebody arrives and they are out.
 - The Tongs of Lemnos are in Lost Relics 1.7.0. The item only exists while RetroTale is installed.
+
+## 0.20.0
+
+- One batch of 60 gears gives one ingot and one ingot gives one Bolt of Lightning. Damage, radius, durability and the smithing pattern are provisional.
+- Molten Tempest is retrotale:ingot-moltentempest, not a variant of the game's ingot, so that recipes for any ingot in other mods can't use it.
+- The gears are counted by the bloomery, because temporal gears don't stack.
