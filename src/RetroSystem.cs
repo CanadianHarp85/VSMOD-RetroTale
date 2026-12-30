@@ -13,7 +13,7 @@ using Vintagestory.GameContent;
 
 namespace RetroTale;
 
-public sealed class RetroSystem : ModSystem
+public sealed partial class RetroSystem : ModSystem
 {
     private static readonly AssetLocation TownshipCode = new("retrotale", "township");
     private static readonly AssetLocation PlatformCode = new("retrotale", "transplanar");
@@ -177,6 +177,7 @@ public sealed class RetroSystem : ModSystem
                 System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
                 System.Reflection.BindingFlags.NonPublic)?.GetMethod is { ReturnType: var type } getter && type == typeof(bool))
                 resoluteStormActive = getter.CreateDelegate<Func<bool>>(resolute);
+            greatHand = GreatHandLink(sapi);
         });
         avaloyReturn = new AvaloyReturn(sapi);
         clockChannel = sapi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>()
@@ -705,7 +706,7 @@ public sealed class RetroSystem : ModSystem
                 if (visit.Due(now) is { } reason)
                 {
                     if (visit.PendingReason == null) BeginReturn(player, visit, reason);
-                    DriveReturn(player, visits[uid]);
+                    if (!CarriedByHand(player, reason)) DriveReturn(player, visits[uid]);
                     tracker.Reset();
                     continue;
                 }

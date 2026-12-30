@@ -9,6 +9,17 @@ public class ReturnVisitTests
         {"X":512015,"Y":3,"Z":512062,"Dimension":0,"Deadline":1000,"Warnings":3}
         """;
 
+    [Theory]
+    [InlineData(ReturnReason.Expiry, true)]
+    [InlineData(ReturnReason.Instability, true)]
+    [InlineData(ReturnReason.ForcedClose, true)]
+    [InlineData(ReturnReason.Pad, false)]
+    [InlineData(ReturnReason.Sanzu, false)]
+    [InlineData(ReturnReason.Avaloy, false)]
+    [InlineData(ReturnReason.Death, false)]
+    public void OnlyForcedReturnsCountAsThrownOut(ReturnReason reason, bool expected) =>
+        Assert.Equal(expected, ReturnVisit.ThrownOut(reason));
+
     [Fact] public void OfflineExpiryUsesOriginalSavedDtAndRejectsDistantArrival()
     {
         var before = JsonSerializer.Deserialize<ReturnVisit>(OldSave)!;

@@ -18,6 +18,10 @@ public sealed record ReturnVisit(int X, int Y, int Z, int Dimension, long Deadli
             ? now >= due ? ReturnReason.Instability : null
             : now >= Deadline ? ReturnReason.Expiry : null);
 
+    /// <summary>The place threw the visitor out, rather than the visitor leaving on their own.</summary>
+    public static bool ThrownOut(ReturnReason reason) =>
+        reason is ReturnReason.Expiry or ReturnReason.Instability or ReturnReason.ForcedClose;
+
     public ReturnVisit Begin(ReturnReason reason) => this with { PendingReason = PendingReason ?? reason };
 
     public bool RequiresWear(System.Guid link, long now) => LinkId == link && Due(now) == ReturnReason.Expiry;
