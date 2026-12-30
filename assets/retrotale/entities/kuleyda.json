@@ -25,10 +25,13 @@
         "base": "retrotale:entity/kuleyda-brown"
       },
       "chitin": {
-        "base": "game:block/cloth/wool/gray3"
+        "base": "retrotale:entity/kuleyda-leg"
       },
       "eye": {
-        "base": "game:block/cloth/wool/red3"
+        "base": "retrotale:entity/kuleyda-eye"
+      },
+      "mouth": {
+        "base": "retrotale:entity/kuleyda-mouth"
       }
     },
     "behaviors": [

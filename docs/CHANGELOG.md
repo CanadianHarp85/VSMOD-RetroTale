@@ -1,5 +1,12 @@
 # RetroTale changelog
 
+## 0.10.25
+
+- Rebuild the Kuleyda after the Losting sketch: a hunched, furry insectoid with six red eyes, a toothed maw, a drooping tail and four long thin legs. The old model's head, horns, eyes and shins floated blocks away from its body. The Nihlium Kuleyda shares the model.
+- Reattach the legs of the Lankbug and Felmite, the mandibles of the Red Scarab and an ear of the Zoyette.
+- Fix the Lootbag window, which could not open on the client because the game refuses the message type it used.
+- Add `tools/check_shapes.py`, which finds model parts that would float free.
+
 ## 0.10.24
 
 - Fill Mycodom pools to every bank. A pool used to stop partway across its basin and leave a wall of water beside dry ground.

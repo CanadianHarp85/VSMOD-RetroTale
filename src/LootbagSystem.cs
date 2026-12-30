@@ -1,5 +1,6 @@
 using System.Text.Json;
 using HarmonyLib;
+using ProtoBuf;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -30,6 +31,13 @@ public sealed class LootbagSystem : ModSystem
         CellView[] Cells, string[] Hotbar);
     private sealed record CellView(byte[] Stack);
 
+    /// <summary>The game refuses bare arrays as network messages, so the JSON travels as text inside a class.</summary>
+    [ProtoContract]
+    public sealed class Packet
+    {
+        [ProtoMember(1)] public string Json = "";
+    }
+
     private sealed class Session(ItemSlot slot, ItemStack stack)
     {
         public readonly string Ticket = Guid.NewGuid().ToString("N");
@@ -57,9 +65,9 @@ public sealed class LootbagSystem : ModSystem
     public override void StartClientSide(ICoreClientAPI api)
     {
         client = api;
-        requests = api.Network.RegisterChannel(ChannelName).RegisterMessageType<byte[]>();
-        requests.SetMessageHandler<byte[]>(bytes =>
-            api.Event.EnqueueMainThreadTask(() => Show(JsonSerializer.Deserialize<View>(bytes)), "retrotale-lootbag-view"));
+        requests = api.Network.RegisterChannel(ChannelName).RegisterMessageType<Packet>();
+        requests.SetMessageHandler<Packet>(packet =>
+            api.Event.EnqueueMainThreadTask(() => Show(JsonSerializer.Deserialize<View>(packet.Json)), "retrotale-lootbag-view"));
         api.Event.LeaveWorld += Close;
         PatchCrafting();
     }
@@ -68,12 +76,12 @@ public sealed class LootbagSystem : ModSystem
     {
         server = api;
         serverSystem = this;
-        send = api.Network.RegisterChannel(ChannelName).RegisterMessageType<byte[]>();
-        send.SetMessageHandler<byte[]>((player, bytes) =>
+        send = api.Network.RegisterChannel(ChannelName).RegisterMessageType<Packet>();
+        send.SetMessageHandler<Packet>((player, packet) =>
         {
-            if (bytes.Length > 512) return;
+            if (packet.Json is not { Length: <= 512 }) return;
             Request? request;
-            try { request = JsonSerializer.Deserialize<Request>(bytes); }
+            try { request = JsonSerializer.Deserialize<Request>(packet.Json); }
             catch (JsonException) { return; }
             if (request != null)
                 api.Event.EnqueueMainThreadTask(() => Handle(player, request), "retrotale-lootbag-action");
@@ -139,7 +147,7 @@ public sealed class LootbagSystem : ModSystem
         Send(new Request());
     }
 
-    private void Send(Request request) => requests?.SendPacket(JsonSerializer.SerializeToUtf8Bytes(request));
+    private void Send(Request request) => requests?.SendPacket(new Packet { Json = JsonSerializer.Serialize(request) });
 
     private void Handle(IServerPlayer player, Request request)
     {
@@ -204,7 +212,7 @@ public sealed class LootbagSystem : ModSystem
             stack.Collectible is not LootbagItem ? Label(stack) : "").ToArray();
         var response = new View(session.Ticket, session.Revision, session.Page, pages, remaining,
             session.Stack.GetName(), cells, sources);
-        send.SendPacket(JsonSerializer.SerializeToUtf8Bytes(response), player);
+        send.SendPacket(new Packet { Json = JsonSerializer.Serialize(response) }, player);
     }
 
     private static string Label(ItemStack stack) => $"{stack.GetName()} ×{stack.StackSize}";
