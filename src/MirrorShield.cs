@@ -34,7 +34,7 @@ public sealed class SilverTitanium : ItemIngot, IAnvilWorkable
 }
 
 /// <summary>
-/// The Mirror Shield. Numbers by the user (2026-12-30): each hit has a 70% chance to hurt the attacker too, with 90% of lightning and fire,
+/// The Mirror Shield. Numbers by the user (2026-12-30): while it is raised, each hit has a 70% chance to hurt the attacker too, with 90% of lightning and fire,
 /// 10% of melee and 5% of thrown damage. The holder still takes the hit as with any other shield.
 /// </summary>
 public sealed class MirrorShield : ItemShield
@@ -64,12 +64,15 @@ public sealed class MirrorShield : ItemShield
         // Damage that a shield sent back can't bounce again, or two holders would never stop.
         if (__0 is null or Reflection || __1 <= 0 || __instance is not EntityPlayer { Alive: true } holder || holder.World.Side != EnumAppSide.Server ||
             holder.LeftHandItemSlot?.Itemstack?.Collectible is not MirrorShield && holder.RightHandItemSlot?.Itemstack?.Collectible is not MirrorShield ||
-            Attacker(__0) is not { Alive: true } attacker || attacker == holder ||
+            !Raised(holder) || Attacker(__0) is not { Alive: true } attacker || attacker == holder ||
             holder.IsActivityRunning("invulnerable") && !__0.IgnoreInvFrames || !holder.ShouldReceiveDamage(__0, __1)) return;
         float share = Share(__0);
         // The full strength of the attack counts, before armor or the shield itself take something off.
         if (share > 0 && holder.World.Rand.NextDouble() < Chance) __state = __1 * share;
     }
+
+    // The same test the game uses for a shield that is actively blocking.
+    private static bool Raised(EntityPlayer holder) => holder.Controls.Sneak && holder.Attributes.GetInt("aiming") != 1;
 
     private static Entity? Attacker(DamageSource source) =>
         source.CauseEntity ?? (source.SourceEntity is IProjectile thrown ? thrown.FiredBy : source.SourceEntity);

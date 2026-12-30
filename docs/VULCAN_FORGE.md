@@ -20,8 +20,9 @@ One lasting place per world, `retrotale:vulcan_forge`. It is not a disc: it has 
 - The Molten Furnace holds 1700 degrees since 0.22.0. Titanium melts at 1668, so this is the only place where ilmenite becomes titanium and where the alloy can be made.
 - Melt silver and titanium in a crucible, 40 to 60 percent each. Cast it into ingots.
 - Heat three ingots to 800 degrees and hammer them into a Mirror Shield on an iron anvil or better.
+- It only reflects while it is raised, by sneaking (user, 0.22.1).
 - User's numbers: every hit has a 70% chance to hurt the attacker as well, with 90% of lightning and fire damage, 10% of melee damage and 5% of thrown damage. The holder still takes the hit.
-- Claude's choices: it works while held in either hand, raised or not, from any side. The share is taken from the attack before armor. Fire or lightning that nobody caused has no attacker to go back to. Thrown fire or lightning counts as fire or lightning. Reflected damage is never reflected again.
+- Claude's choices: it works in either hand and against attacks from any side. The share is taken from the attack before armor. Fire or lightning that nobody caused has no attacker to go back to. Thrown fire or lightning counts as fire or lightning. Reflected damage is never reflected again.
 
 ## The permanent forge (0.21.0)
 - A repaired and supplied Dynamic Transplanar takes sixteen items: bloomery base, bloomery chimney, forge, steel anvil, steel hammer, steel tongs, and two ingots each of copper, any bronze, iron, meteoric iron and steel. Then right-click it with the Tongs of Lemnos and with the Hammer of Hephaestus Successor.

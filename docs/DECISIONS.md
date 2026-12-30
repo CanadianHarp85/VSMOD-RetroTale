@@ -204,3 +204,7 @@
 
 - Mirror Shield: chances and shares are the user's (2026-12-30), and so is "the holder still takes the full hit". No older design for it was found in any mod, branch or note. Block values, durability 900, 40 to 60 percent alloy, three ingots and the look are provisional.
 - The alloy is retrotale:ingot-silvertitanium. The Molten Furnace went from 1600 to 1700 degrees so that it can melt titanium.
+
+## 0.22.1
+
+- The Mirror Shield only reflects while raised (user, 2026-12-30).

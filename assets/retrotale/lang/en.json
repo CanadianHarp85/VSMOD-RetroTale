@@ -301,7 +301,7 @@
   "item-workitem-silvertitanium": "Silver Titanium work piece",
   "item-mirrorshield": "Mirror Shield",
   "itemdesc-mirrorshield": "Forged from an alloy of silver and titanium. It throws a part of every attack back at the attacker.",
-  "mirrorshield-info": "{0}% chance to reflect damage while held: lightning and fire {1}%, melee {2}%, thrown {3}%. You still take the hit.",
+  "mirrorshield-info": "{0}% chance to reflect damage while raised: lightning and fire {1}%, melee {2}%, thrown {3}%. You still take the hit.",
   "mirrorshield-reflected": "Mirror Shield reflected {0:0.##} damage to {1}",
   "game:material-silvertitanium": "Silver Titanium",
   "vulcan-tempest-gears": "Temporal gears: {0} of {1}",
