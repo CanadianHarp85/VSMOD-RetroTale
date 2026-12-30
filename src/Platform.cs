@@ -34,6 +34,14 @@ public sealed class FocusEntity : BlockEntity
         ? Catalog.Match(state, items)
         : Catalog.Describe(items, Catalog.Township) != null ? Catalog.Township : null;
     internal bool Matched => Destination != null;
+
+    // The Vulcan Forge needs two relics beside its sixteen items. They only wait here until the forge opens, and then go back to their owner.
+    private List<ItemStack> relics = [];
+    private bool forgeDialed;
+    private bool ForgeFocused => IsDynamic && Catalog.MatchRecipe(items)?.Id == VulcanForge.DestinationId;
+    /// <summary>Sitting on this Transplanar leads to the Vulcan Forge.</summary>
+    internal bool ForgeReady => IsDynamic && Deadline == 0 && state.Ready && (forgeDialed || relics.Count == 2 && ForgeFocused);
+    internal bool ForgeDialed => forgeDialed;
     public override void Initialize(ICoreAPI api)
     {
         base.Initialize(api);
@@ -42,8 +50,13 @@ public sealed class FocusEntity : BlockEntity
         if (api.Side == EnumAppSide.Server) RegisterGameTickListener(_ =>
         {
             Expire(RetroSystem.Now);
-            if (IsDynamic) DynamicPlatform.SetDialedAppearance(Api.World, Pos, Matched || Deadline != 0);
-            if (!Matched && Deadline == 0) return;
+            if (forgeDialed && Api.ModLoader.GetModSystem<RetroSystem>().Vulcan?.Unlocked != true)
+            {
+                forgeDialed = false;
+                Refresh();
+            }
+            if (IsDynamic) DynamicPlatform.SetDialedAppearance(Api.World, Pos, Matched || ForgeReady || Deadline != 0);
+            if (!Matched && !ForgeReady && Deadline == 0) return;
             double surface = IsDynamic ? DynamicPlatform.SurfaceHeight : 1;
             var a = new Vec3d(Pos.X + .12, Pos.InternalY + surface + .02, Pos.Z + .12);
             Api.World.SpawnParticles(4, ColorUtil.ToRgba(255, 0x66, 0x9c, 0x57), a, a.Clone().Add(.76, .1, .76),
@@ -64,8 +77,13 @@ public sealed class FocusEntity : BlockEntity
         }
         if (IsDynamic && !DynamicPlatform.IsComplete(Api.World.BlockAccessor, Pos)) { Tell(player, "The Dynamic Transplanar is incomplete: all four 2x2 pieces are needed."); return; }
         var slot = player.InventoryManager.ActiveHotbarSlot;
-        bool wasMatched = Matched;
+        bool wasMatched = Matched || ForgeReady;
         bool creative = player.WorldData.CurrentGameMode == EnumGameMode.Creative;
+        if (IsDynamic && !slot.Empty && VulcanForge.IsRelic(slot.Itemstack))
+        {
+            OfferRelic(player, slot);
+            return;
+        }
         if (IsDynamic && !slot.Empty)
         {
             var stack = slot.Itemstack;
@@ -132,6 +150,15 @@ public sealed class FocusEntity : BlockEntity
         {
             items.Add(slot.TakeOut(1));
             slot.MarkDirty();
+            forgeDialed = false;
+        }
+        else if (slot.Empty && player.Entity.Controls.Sneak && forgeDialed) forgeDialed = false;
+        else if (slot.Empty && player.Entity.Controls.Sneak && relics.Count > 0)
+        {
+            var relic = relics[^1];
+            player.InventoryManager.TryGiveItemstack(relic, true);
+            if (relic.StackSize > 0) return;
+            relics.RemoveAt(relics.Count - 1);
         }
         else if (slot.Empty && player.Entity.Controls.Sneak && items.Count > 0)
         {
@@ -146,8 +173,64 @@ public sealed class FocusEntity : BlockEntity
         void UpdateDial()
         {
             Refresh();
-            if (!wasMatched && Matched) PlayDialedSound();
+            if (!wasMatched && (Matched || ForgeReady)) PlayDialedSound();
         }
+    }
+
+    private void OfferRelic(IPlayer player, ItemSlot slot)
+    {
+        string Text(string key) => Vintagestory.API.Config.Lang.Get("retrotale:" + key);
+        if (Api.ModLoader.GetModSystem<RetroSystem>().Vulcan?.Unlocked == true)
+        {
+            // Once the forge is permanent, the two relics select it without any other focus.
+            if (VulcanForge.HoldsBothRelics(player)) DialForge(player);
+            else Tell(player, Text("vulcan-dt-both"));
+            return;
+        }
+        if (!ForgeFocused) { Tell(player, Text("vulcan-dt-items")); return; }
+        if (relics.Any(relic => relic.Collectible.Code == slot.Itemstack!.Collectible.Code)) { Tell(player, Text("vulcan-dt-placed")); return; }
+        relics.Add(slot.TakeOut(1));
+        slot.MarkDirty();
+        Refresh();
+        if (ForgeReady) PlayDialedSound();
+        else if (relics.Count == 2) Tell(player, Text("vulcan-dt-supplies"));
+    }
+
+    /// <summary>Selects the permanent Vulcan Forge. Focus items that already lie here stay where they are.</summary>
+    internal bool DialForge(IPlayer player)
+    {
+        string? problem = Deadline != 0 ? "vulcan-dt-linked" : !state.Ready ? "vulcan-dt-supplies" : null;
+        if (problem != null)
+        {
+            Tell(player, Vintagestory.API.Config.Lang.Get("retrotale:" + problem));
+            return false;
+        }
+        if (!forgeDialed)
+        {
+            forgeDialed = true;
+            Refresh();
+            PlayDialedSound();
+        }
+        Tell(player, Vintagestory.API.Config.Lang.Get("retrotale:vulcan-dt-dialed"), false);
+        return true;
+    }
+
+    /// <summary>Uses up the sixteen items and hands over the relics. Restore undoes it.</summary>
+    internal (List<ItemStack> Items, List<ItemStack> Relics) SpendForgeFocus()
+    {
+        var spent = (items, relics);
+        items = new(TransplanarState.ChannelCount);
+        relics = [];
+        forgeDialed = true;
+        Refresh();
+        return spent;
+    }
+
+    internal void RestoreForgeFocus((List<ItemStack> Items, List<ItemStack> Relics) spent)
+    {
+        (items, relics) = spent;
+        forgeDialed = false;
+        Refresh();
     }
 
     private void PlayDialedSound() =>
@@ -291,12 +374,15 @@ public sealed class FocusEntity : BlockEntity
             var recipe = Catalog.MatchRecipe(items);
             bool linked = Deadline > RetroSystem.Now;
             text.AppendLine($"{Check(state.Repaired && state.FullMatera)} Supplies (repairs and Matera)");
-            text.AppendLine($"{Check(linked || recipe != null)} Focus ({(linked ? "in use" : recipe?.Name ?? $"{items.Count}/16")})");
+            text.AppendLine($"{Check(linked || forgeDialed || recipe != null)} Focus ({(forgeDialed ? Catalog.Get(VulcanForge.DestinationId)?.Name : linked ? "in use" : recipe?.Name ?? $"{items.Count}/16")})");
             text.AppendLine($"{Check(state.HasSanzu)} Bottled Sanzu Rift");
             text.AppendLine("Channels N/E/S/W (1–16):");
             for (int i = 0; i < 4; i++)
                 text.AppendLine(string.Join(" | ", Enumerable.Range(i * 4, 4)
                     .Select(n => n < items.Count ? $"{n + 1}: {items[n].GetName()}" : $"{n + 1}: -")));
+            if (recipe?.Id == VulcanForge.DestinationId && !forgeDialed)
+                foreach (var relic in VulcanForge.Relics)
+                    text.AppendLine($"{Check(relics.Any(stack => stack.Collectible.Code == relic))} {Vintagestory.API.Config.Lang.Get($"{relic.Domain}:item-{relic.Path}")}");
             text.AppendLine("Repairs: " + string.Join(", ", TransplanarState.RepairTargets.Select(p =>
                 $"{p.Key} {state.Repairs.GetValueOrDefault(p.Key)}/{p.Value}")));
             text.AppendLine($"Matera: {state.MateraTotal}/1250 minimum ({state.NonemptyMateraCategories}/5 categories)");
@@ -316,6 +402,12 @@ public sealed class FocusEntity : BlockEntity
                 return;
             }
         }
+        if (ForgeReady)
+        {
+            text.AppendLine("Sit down (G) on the platform for 3 seconds to travel.");
+            return;
+        }
+        if (Destination is { Implemented: false }) return;
         if (Matched || Deadline > RetroSystem.Now)
         {
             if (!IsDynamic || LinkedDestinationName == null)
@@ -341,6 +433,9 @@ public sealed class FocusEntity : BlockEntity
         var focus = new TreeAttribute();
         for (var i = 0; i < items.Count; i++) focus.SetItemstack(i.ToString(), items[i]);
         tree["focus"] = focus;
+        tree.SetBool("forgeDialed", forgeDialed);
+        for (int i = 0; i < 2; i++)
+            if (i < relics.Count) tree.SetItemstack("relic" + i, relics[i]);
     }
 
     public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor world)
@@ -358,6 +453,10 @@ public sealed class FocusEntity : BlockEntity
                 Deadline - VisitCountdown.DurationMilliseconds, Deadline) : null;
         if (tree.GetString("link") is { Length: > 0 } encoded)
             state.Link = JsonSerializer.Deserialize<LinkState>(encoded);
+        forgeDialed = tree.GetBool("forgeDialed");
+        relics.Clear();
+        for (int i = 0; i < 2; i++)
+            if (tree.GetItemstack("relic" + i) is { } relic && relic.ResolveBlockOrItem(world)) relics.Add(relic);
         items.Clear();
         if (tree.GetTreeAttribute("focus") is not { } focus) return;
         for (var i = 0; i < TransplanarState.ChannelCount; i++)
@@ -367,8 +466,9 @@ public sealed class FocusEntity : BlockEntity
     public override void OnBlockBroken(IPlayer byPlayer = null!)
     {
         if (Api.Side == EnumAppSide.Server)
-            foreach (var item in items) Api.World.SpawnItemEntity(item, Pos.ToVec3d().Add(.5, .5, .5));
+            foreach (var item in items.Concat(relics)) Api.World.SpawnItemEntity(item, Pos.ToVec3d().Add(.5, .5, .5));
         items.Clear();
+        relics.Clear();
         base.OnBlockBroken(byPlayer);
     }
 }

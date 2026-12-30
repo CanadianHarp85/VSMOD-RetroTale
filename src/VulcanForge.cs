@@ -21,6 +21,9 @@ internal sealed class VulcanForge : IDisposable
 {
     internal static readonly AssetLocation Code = new("retrotale", "vulcan_forge");
     internal static readonly AssetLocation Tongs = new("lostrelics", "tongsoflemnos");
+    internal static readonly AssetLocation Hammer = new("lostrelics", "hephaestushammer");
+    internal static readonly AssetLocation[] Relics = [Tongs, Hammer];
+    internal const string DestinationId = "vulcan-forge";
     /// <summary>Holds the forge's dimension number while a player is inside, so client code can recognise the place.</summary>
     internal const string InsideKey = "retrotaleVulcanForge";
     private const string SaveKey = "retrotale-vulcan-forge-v1";
@@ -31,6 +34,8 @@ internal sealed class VulcanForge : IDisposable
     {
         public bool Created { get; set; }
         public bool Unlocked { get; set; }
+        /// <summary>The Dynamic Transplanar each player last used to come here.</summary>
+        public Dictionary<string, int[]> Docks { get; set; } = [];
         public Dictionary<string, Visit> Visits { get; set; } = [];
         /// <summary>Dropped Tongs that still have to reach their owner.</summary>
         public Dictionary<string, List<string>> Owed { get; set; } = [];
@@ -53,6 +58,10 @@ internal sealed class VulcanForge : IDisposable
 
     internal int Dimension { get; private set; } = -1;
     internal bool Unlocked => state.Unlocked;
+    internal static bool IsRelic(ItemStack? stack) => stack != null && Relics.Contains(stack.Collectible.Code);
+    internal static bool HoldsBothRelics(IPlayer player) =>
+        player.InventoryManager.ActiveHotbarSlot?.Itemstack?.Collectible.Code == Hammer &&
+        player.InventoryManager.OffhandHotbarSlot?.Itemstack?.Collectible.Code == Tongs;
 
     internal VulcanForge(ICoreServerAPI api, IManifoldServer manifold, System.Func<int, bool> isDestination)
     {
@@ -161,8 +170,9 @@ internal sealed class VulcanForge : IDisposable
         var inventory = player.InventoryManager;
         bool tongs = inventory.ActiveHotbarSlot?.Itemstack?.Collectible.Code == Tongs && entity.Controls.Sneak;
         bool seated = inside && entity.Controls.FloorSitting && entity.OnGround && OnDeck(entity);
+        bool dial = state.Unlocked && !inside && entity.Controls.Sneak && HoldsBothRelics(player);
         int hurt = entity.WatchedAttributes.GetInt("onHurtCounter");
-        if (!tongs && !seated) { hold.Since = 0; hold.Spent = false; return; }
+        if (!tongs && !seated && !dial) { hold.Since = 0; hold.Spent = false; return; }
         if (hold.Spent || entity.Teleporting) return;
         if (hold.Since == 0 || hold.Slot != inventory.ActiveHotbarSlotNumber || hold.Hurt != hurt)
         {
@@ -170,10 +180,11 @@ internal sealed class VulcanForge : IDisposable
             return;
         }
         double part = (now - hold.Since) / (double)HoldMilliseconds;
-        if (tongs) Embers(entity, part);
+        if (tongs || dial) Embers(entity, part);
         if (part < 1) return;
         (hold.Since, hold.Spent) = (0, true);
-        if (inside) Leave(player);
+        if (dial) DialFromAfar(player);
+        else if (inside) Leave(player);
         else if (isDestination(entity.Pos.Dimension)) Tell(player, "retrotale:vulcan-refused");
         else Enter(player);
     }
@@ -197,7 +208,47 @@ internal sealed class VulcanForge : IDisposable
         }
     }
 
-    internal bool Enter(IServerPlayer player)
+    /// <summary>
+    /// Travel through a Dynamic Transplanar. The first trip uses up its sixteen items and makes the forge permanent for the whole world.
+    /// The relics go back to the traveler either way.
+    /// </summary>
+    internal void EnterThrough(IServerPlayer player, FocusEntity focus)
+    {
+        bool founding = !focus.ForgeDialed;
+        if (!founding && !state.Unlocked) return;
+        var spent = founding ? focus.SpendForgeFocus() : default;
+        if (!Enter(player, founding ? "retrotale:vulcan-founded" : "retrotale:vulcan-arrival-permanent"))
+        {
+            if (founding) focus.RestoreForgeFocus(spent);
+            return;
+        }
+        state.Docks[player.PlayerUID] = [focus.Pos.X, focus.Pos.Y, focus.Pos.Z, focus.Pos.dimension];
+        if (founding)
+        {
+            state.Unlocked = true;
+            if (!state.Owed.TryGetValue(player.PlayerUID, out var owed)) state.Owed[player.PlayerUID] = owed = [];
+            owed.AddRange(spent.Relics.Select(relic => Convert.ToBase64String(relic.ToBytes())));
+        }
+        Save();
+    }
+
+    /// <summary>Selects the forge on the player's own Transplanar, wherever they are.</summary>
+    private void DialFromAfar(IServerPlayer player)
+    {
+        if (!state.Docks.TryGetValue(player.PlayerUID, out var dock)) { Tell(player, "retrotale:vulcan-dt-unknown"); return; }
+        var pos = new BlockPos(dock[0], dock[1], dock[2], dock[3]);
+        api.WorldManager.LoadChunkColumnPriority(pos.X >> 5, pos.Z >> 5, new ChunkLoadOptions
+        {
+            OnLoaded = () => api.Event.EnqueueMainThreadTask(() =>
+            {
+                if (player.ConnectionState != EnumClientState.Playing) return;
+                if (api.World.BlockAccessor.GetBlockEntity(pos) is FocusEntity { IsDynamic: true } focus) focus.DialForge(player);
+                else Tell(player, "retrotale:vulcan-dt-unknown");
+            }, "retrotale-vulcan-dial")
+        });
+    }
+
+    internal bool Enter(IServerPlayer player, string? message = null)
     {
         string uid = player.PlayerUID;
         var pos = player.Entity.Pos;
@@ -207,10 +258,10 @@ internal sealed class VulcanForge : IDisposable
             Prepare();
             state.Visits[uid] = new Visit(pos.X, pos.Y, pos.Z, pos.Dimension, pos.Yaw);
             if (holds.TryGetValue(uid, out var hold)) hold.Arrived = api.World.ElapsedMilliseconds;
-            if (manifold.Transitions.TryTeleportPlayer(player, Code, new TransitionOptions { OverridePosition = Arrival.UpCopy() }))
+            if (manifold.Transitions.TryTeleportPlayer(player, Code, new TransitionOptions { OverridePosition = state.Unlocked ? Landing(Arrival.UpCopy()) : Arrival.UpCopy() }))
             {
                 Save();
-                Tell(player, "retrotale:vulcan-arrival");
+                Tell(player, message ?? (state.Unlocked ? "retrotale:vulcan-arrival-permanent" : "retrotale:vulcan-arrival"));
                 return true;
             }
         }
@@ -236,14 +287,17 @@ internal sealed class VulcanForge : IDisposable
     private void DriveReturn(IServerPlayer player, Visit visit, Hold hold, long now)
     {
         var entity = player.Entity;
-        if (entity.Teleporting || now < hold.Retry) return;
+        if (entity.Teleporting) return;
         var pos = entity.Pos;
         if (pos.Dimension == visit.Dimension && Math.Abs(pos.X - visit.X) < 4 && Math.Abs(pos.Z - visit.Z) < 4 && Math.Abs(pos.Y - visit.Y) < 24)
         {
             state.Visits.Remove(player.PlayerUID);
             Save();
+            // Landings are whole blocks. On a Transplanar or a half block the feet belong a little higher.
+            if (visit.Y - pos.Y is > .01 and < 1) entity.TeleportToDouble(pos.X, visit.Y, pos.Z);
             return;
         }
+        if (now < hold.Retry) return;
         hold.Retry = now + 4000;
         var target = manifold.Registry.GetByInternalId(visit.Dimension);
         var origin = new BlockPos((int)Math.Floor(visit.X), (int)Math.Floor(visit.Y + .01), (int)Math.Floor(visit.Z), visit.Dimension);
@@ -280,6 +334,9 @@ internal sealed class VulcanForge : IDisposable
     private void OnSpawned(Entity entity)
     {
         if (!Holds(entity.Pos.Dimension)) return;
+        // Dress stands and dummies are creatures to the game, but furniture to anyone who lives here.
+        if (state.Unlocked && entity is EntityAgent && entity.Code.Path is { } path &&
+            (path.Contains("armorstand") || path.Contains("mannequin") || path.Contains("dummy"))) return;
         if (entity is EntityAgent and not EntityPlayer) { Remove(entity); return; }
         if (entity is not EntityItem item || item.Itemstack?.Collectible.Code != Tongs) return;
         api.Event.RegisterCallback(_ =>
@@ -316,13 +373,20 @@ internal sealed class VulcanForge : IDisposable
     private bool MaySpawn(IBlockAccessor accessor, ref EntityProperties properties, Vec3d position, long herd) =>
         !Holds(new BlockPos(0).SetAndCorrectDimension(position).dimension);
 
-    /// <summary>Until the forge is unlocked only molds can be placed and picked up. Creative players may change anything.</summary>
+    /// <summary>
+    /// Until the forge is permanent only molds can be placed and picked up. Afterwards everything can change except the red bloomeries
+    /// and the Molten Furnace, because nothing could replace them. Creative players may always change anything.
+    /// </summary>
     private bool MayBuild(IServerPlayer player, BlockSelection selection, out string claimant)
     {
         claimant = "custommessage-vulcanforge";
-        if (selection?.Position is not { } pos || !Holds(pos.dimension) || state.Unlocked ||
-            player.WorldData.CurrentGameMode == EnumGameMode.Creative) return true;
+        if (selection?.Position is not { } pos || !Holds(pos.dimension) || player.WorldData.CurrentGameMode == EnumGameMode.Creative) return true;
         var there = api.World.BlockAccessor.GetBlock(pos);
+        if (state.Unlocked)
+        {
+            claimant = "custommessage-vulcanfixture";
+            return there is not (BlockVulcanBloomery or BlockVulcanChimney or BlockMoltenFurnace);
+        }
         return there is BlockIngotMold or BlockToolMold ||
             there.Replaceable >= 6000 && player.InventoryManager.ActiveHotbarSlot?.Itemstack?.Block is BlockIngotMold or BlockToolMold;
     }
@@ -371,6 +435,7 @@ internal sealed class VulcanForge : IDisposable
         foreach (var entity in left) Remove(entity);
         Dimension = -1;
         (state.Created, state.Unlocked) = (false, false);
+        state.Docks.Clear();
         Save();
         return TextCommandResult.Success(Lang.Get("retrotale:vulcan-reset-done"));
     }

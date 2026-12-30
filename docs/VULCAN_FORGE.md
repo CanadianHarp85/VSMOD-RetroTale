@@ -1,6 +1,6 @@
 # The Vulcan Forge
 
-One lasting place per world, `retrotale:vulcan_forge`. It is not a disc: it has no link, no timer and no recipe yet.
+One lasting place per world, `retrotale:vulcan_forge`. It is not a disc: it has no link and no timer.
 
 - **Getting there:** hold the Tongs of Lemnos (Lost Relics 1.7.0) in the main hand and sneak for 3 seconds. Pain, letting go of sneak or switching items starts it over. The same gesture, or sitting on the platform, leads back to the exact spot where the player left.
 - **Safety:** falling below the clouds returns the player. Every death there keeps the whole inventory and ends at the departure point. Dropped Tongs come back to their owner. No creature can spawn.
@@ -15,6 +15,15 @@ One lasting place per world, `retrotale:vulcan_forge`. It is not a disc: it has 
 - Molten Tempest is heated in a forge like other metal, from 700 degrees, on an iron anvil or better. Its only recipe is the Bolt of Lightning.
 - The bolt is thrown like a spear for 8 damage. Lightning then hits everything within 3 blocks for 10, except the thrower. It can be picked up and thrown again, 500 times.
 - The lightning is only drawn on the client. The game's own strike is never used, since that one starts fires.
+
+## The permanent forge (0.21.0)
+- A repaired and supplied Dynamic Transplanar takes sixteen items: bloomery base, bloomery chimney, forge, steel anvil, steel hammer, steel tongs, and two ingots each of copper, any bronze, iron, meteoric iron and steel. Then right-click it with the Tongs of Lemnos and with the Hammer of Hephaestus Successor.
+- The first trip uses up the sixteen items and gives both relics back. If the trip fails, everything stays on the Transplanar.
+- From then on the forge is permanent for the whole world. Survival players can build and break there, except the red bloomeries, their chimneys and the Molten Furnace, which nothing could replace. The forges are no longer refilled for free.
+- The Transplanar stays set to the forge until something else is put on it, or until somebody sneaks and right-clicks it with an empty hand.
+- To set it again, right-click it with the Hammer in the main hand and the Tongs in the other hand. Sneaking for 3 seconds with both sets the Transplanar that player last used, from any distance. This only selects the forge and doesn't travel.
+- It is the same place that the Tongs of Lemnos lead to, so nothing built or left there is lost.
+- /vulcanforge reset confirm also takes the permanence away.
 
 ## Changing it by hand
 1. `/vulcanforge` goes there and back (needs the controlserver privilege, which a single player world gives you).

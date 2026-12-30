@@ -851,11 +851,18 @@ public sealed partial class RetroSystem : ModSystem
             }
             key = $"{focus.Pos.dimension}/{focus.Pos.X}/{focus.Pos.Y}/{focus.Pos.Z}";
             focus.Expire(now);
-            if (focus.Deadline == 0 && !focus.Matched) { tracker.Reset(); continue; }
+            if (focus.Deadline == 0 && !focus.Matched && !focus.ForgeReady) { tracker.Reset(); continue; }
             if (focus.IsDynamic && StormBlocksTransplanar())
             {
                 tracker.Reset();
                 if (mustStand.Add(uid)) Tell(player, Lang.Get("retrotale:notice-storm-lockout"));
+                continue;
+            }
+            if (focus.ForgeReady)
+            {
+                if (tracker.Update(focus.Session, key, true, elapsed) &&
+                    CheckClearance(player, focus.Pos, Destinations.Get(VulcanForge.DestinationId)?.Color ?? "#e0562b"))
+                    Vulcan?.EnterThrough(player, focus);
                 continue;
             }
             if (focus.LinkId is Guid link && instances.GetValueOrDefault(link) is { } active &&
@@ -867,7 +874,7 @@ public sealed partial class RetroSystem : ModSystem
             if (focus.Deadline == 0 && focus.Destination is { Implemented: false })
             {
                 if (tracker.Update(focus.Session, key, true, elapsed))
-                    Tell(player, Lang.Get("retrotale:notice-unreachable"));
+                    Tell(player, Lang.Get(focus.Destination.Id == VulcanForge.DestinationId ? "retrotale:vulcan-dt-relics" : "retrotale:notice-unreachable"));
                 continue;
             }
             if (tracker.Update(focus.Session, key, true, elapsed)) Enter(player, feet, focus);

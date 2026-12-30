@@ -460,5 +460,26 @@
       "clay": 4
     },
     "kind": "clayverns"
+  },
+  {
+    "id": "vulcan-forge",
+    "implemented": false,
+    "name": "The Vulcan Forge",
+    "color": "#e0562b",
+    "visitMinutes": null,
+    "focus": {
+      "bloomery-base": 1,
+      "bloomery-chimney": 1,
+      "forge": 1,
+      "steel-anvil": 1,
+      "steel-hammer": 1,
+      "steel-tongs": 1,
+      "copper-ingot": 2,
+      "bronze-ingot": 2,
+      "iron-ingot": 2,
+      "meteoric-iron-ingot": 2,
+      "steel-ingot": 2
+    },
+    "kind": "vulcan"
   }
 ]

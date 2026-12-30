@@ -44,5 +44,12 @@
   "terra-preta": [{"code": "game:soil-high-*", "class": "block"}],
   "bauxite": [{"code": "game:stone-bauxite", "class": "item"}, {"code": "game:rock-bauxite", "class": "block"}],
   "chalk": [{"code": "game:stone-chalk", "class": "item"}, {"code": "game:rock-chalk", "class": "block"}],
-  "limestone": [{"code": "game:stone-limestone", "class": "item"}, {"code": "game:rock-limestone", "class": "block"}]
+  "limestone": [{"code": "game:stone-limestone", "class": "item"}, {"code": "game:rock-limestone", "class": "block"}],
+  "bloomery-base": [{"code": "game:bloomerybase-*", "class": "block"}],
+  "bloomery-chimney": [{"code": "game:bloomerychimney", "class": "block"}],
+  "forge": [{"code": "game:forge", "class": "block"}],
+  "steel-anvil": [{"code": "game:anvil-steel", "class": "block"}],
+  "steel-hammer": [{"code": "game:hammer-steel", "class": "item"}],
+  "steel-tongs": [{"code": "game:tongsmetal-*-steel", "class": "item"}],
+  "steel-ingot": [{"code": "game:ingot-steel", "class": "item"}]
 }

@@ -193,3 +193,9 @@
 - One batch of 60 gears gives one ingot and one ingot gives one Bolt of Lightning. Damage, radius, durability and the smithing pattern are provisional.
 - Molten Tempest is retrotale:ingot-moltentempest, not a variant of the game's ingot, so that recipes for any ingot in other mods can't use it.
 - The gears are counted by the bloomery, because temporal gears don't stack.
+
+## 0.21.0
+
+- The permanent forge is one place for the whole world, not one per player or per Transplanar. Any Transplanar can be set to it with both relics.
+- The red bloomeries, their chimneys and the Molten Furnace can't be broken in survival. They never drop, so a slip would have cost one for good.
+- The recipe sits in destinations.json as "vulcan-forge" with implemented false, which keeps it out of the scrolls and the ordinary link code. src/VulcanForge.cs does the travel.
