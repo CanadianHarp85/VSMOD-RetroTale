@@ -1,0 +1,71 @@
+{
+ "code": "voidbramble",
+ "class": "RetroTaleVoidbramble",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "flora": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "blockmaterial": "Plant",
+ "drawtype": "JSON",
+ "shape": {
+  "base": "retrotale:block/shifted/voidbramble"
+ },
+ "textures": {
+  "canes": {
+   "base": "retrotale:block/shifted/voidbramble1",
+   "alternates": [
+    {
+     "base": "retrotale:block/shifted/voidbramble2"
+    },
+    {
+     "base": "retrotale:block/shifted/voidbramble3"
+    }
+   ]
+  }
+ },
+ "renderpass": "OpaqueNoCull",
+ "randomizeRotations": true,
+ "randomDrawOffset": true,
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "sideao": {
+  "all": false
+ },
+ "lightAbsorption": 1,
+ "resistance": 1.6,
+ "replaceable": 900,
+ "collisionbox": null,
+ "walkspeedmultiplier": 0.45,
+ "rainPermeable": true,
+ "combustibleProps": {
+  "burnTemperature": 600,
+  "burnDuration": 12
+ },
+ "sounds": {
+  "place": "game:block/plant",
+  "break": "game:block/plant",
+  "hit": "game:block/plant",
+  "inside": "game:walk/inside/leafybush*"
+ },
+ "drops": [
+  {
+   "type": "item",
+   "code": "game:stick",
+   "quantity": {
+    "avg": 1,
+    "var": 0.5
+   }
+  }
+ ]
+}

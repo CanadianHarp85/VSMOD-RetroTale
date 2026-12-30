@@ -413,10 +413,25 @@
     "color": "#c9501e",
     "visitMinutes": 40,
     "focus": {
-      "charcoal": 8,
-      "obsidian": 4,
-      "iron-ingot": 4
+      "charcoal": 6,
+      "basalt": 2,
+      "obsidian": 2,
+      "iron-ingot": 4,
+      "meteoric-iron-ingot": 2
     },
     "kind": "lava"
+  },
+  {
+    "id": "shifted",
+    "implemented": true,
+    "name": "Shifted",
+    "color": "#7f8f78",
+    "visitMinutes": 40,
+    "focus": {
+      "gravel": 8,
+      "fern": 4,
+      "stick": 4
+    },
+    "kind": "gravel"
   }
 ]

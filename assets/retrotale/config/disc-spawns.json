@@ -18,5 +18,9 @@
   ],
   "canaglia": [
     { "code": "retrotale:embergloss", "weight": 1, "cap": 9, "min": 1, "max": 2 }
+  ],
+  "shifted": [
+    { "code": "retrotale:tiollic-spiny", "weight": 3, "cap": 5, "min": 1, "max": 2 },
+    { "code": "retrotale:lycuv", "weight": 1, "cap": 2 }
   ]
 }

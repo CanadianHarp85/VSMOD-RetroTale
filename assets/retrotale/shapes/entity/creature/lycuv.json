@@ -1,0 +1,5840 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "red": "retrotale:entity/creature/lycuv-red",
+  "orange": "retrotale:entity/creature/lycuv-orange",
+  "yellow": "retrotale:entity/creature/lycuv-yellow",
+  "lime": "retrotale:entity/creature/lycuv-lime",
+  "teal": "retrotale:entity/creature/lycuv-teal",
+  "sky": "retrotale:entity/creature/lycuv-sky",
+  "blue": "retrotale:entity/creature/lycuv-blue",
+  "violet": "retrotale:entity/creature/lycuv-violet",
+  "pink": "retrotale:entity/creature/lycuv-pink",
+  "ink": "retrotale:entity/creature/lycuv-ink"
+ },
+ "elements": [
+  {
+   "name": "c4",
+   "from": [
+    6.15,
+    0.4,
+    6.15
+   ],
+   "to": [
+    9.85,
+    4.1,
+    9.85
+   ],
+   "faces": {
+    "north": {
+     "texture": "#teal",
+     "uv": [
+      0,
+      0,
+      3.7,
+      3.7
+     ],
+     "glow": 70
+    },
+    "south": {
+     "texture": "#teal",
+     "uv": [
+      0,
+      0,
+      3.7,
+      3.7
+     ],
+     "glow": 70
+    },
+    "east": {
+     "texture": "#teal",
+     "uv": [
+      0,
+      0,
+      3.7,
+      3.7
+     ],
+     "glow": 70
+    },
+    "west": {
+     "texture": "#teal",
+     "uv": [
+      0,
+      0,
+      3.7,
+      3.7
+     ],
+     "glow": 70
+    },
+    "up": {
+     "texture": "#teal",
+     "uv": [
+      0,
+      0,
+      3.7,
+      3.7
+     ],
+     "glow": 70
+    },
+    "down": {
+     "texture": "#teal",
+     "uv": [
+      0,
+      0,
+      3.7,
+      3.7
+     ],
+     "glow": 70
+    }
+   },
+   "rotationOrigin": [
+    8.0,
+    2.25,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "bit4a",
+     "from": [
+      1.1,
+      3.35,
+      0.3
+     ],
+     "to": [
+      2.6,
+      4.85,
+      1.8
+     ],
+     "faces": {
+      "north": {
+       "texture": "#violet",
+       "uv": [
+        0,
+        0,
+        1.5,
+        1.5
+       ],
+       "glow": 90
+      },
+      "south": {
+       "texture": "#violet",
+       "uv": [
+        0,
+        0,
+        1.5,
+        1.5
+       ],
+       "glow": 90
+      },
+      "east": {
+       "texture": "#violet",
+       "uv": [
+        0,
+        0,
+        1.5,
+        1.5
+       ],
+       "glow": 90
+      },
+      "west": {
+       "texture": "#violet",
+       "uv": [
+        0,
+        0,
+        1.5,
+        1.5
+       ],
+       "glow": 90
+      },
+      "up": {
+       "texture": "#violet",
+       "uv": [
+        0,
+        0,
+        1.5,
+        1.5
+       ],
+       "glow": 90
+      },
+      "down": {
+       "texture": "#violet",
+       "uv": [
+        0,
+        0,
+        1.5,
+        1.5
+       ],
+       "glow": 90
+      }
+     },
+     "rotationOrigin": [
+      1.85,
+      3.35,
+      1.05
+     ]
+    },
+    {
+     "name": "bit4b",
+     "from": [
+      1.0,
+      1.0,
+      -1
+     ],
+     "to": [
+      2.4,
+      2.4,
+      0.4
+     ],
+     "faces": {
+      "north": {
+       "texture": "#red",
+       "uv": [
+        0,
+        0,
+        1.4,
+        1.4
+       ],
+       "glow": 90
+      },
+      "south": {
+       "texture": "#red",
+       "uv": [
+        0,
+        0,
+        1.4,
+        1.4
+       ],
+       "glow": 90
+      },
+      "east": {
+       "texture": "#red",
+       "uv": [
+        0,
+        0,
+        1.4,
+        1.4
+       ],
+       "glow": 90
+      },
+      "west": {
+       "texture": "#red",
+       "uv": [
+        0,
+        0,
+        1.4,
+        1.4
+       ],
+       "glow": 90
+      },
+      "up": {
+       "texture": "#red",
+       "uv": [
+        0,
+        0,
+        1.4,
+        1.4
+       ],
+       "glow": 90
+      },
+      "down": {
+       "texture": "#red",
+       "uv": [
+        0,
+        0,
+        1.4,
+        1.4
+       ],
+       "glow": 90
+      }
+     },
+     "rotationOrigin": [
+      1.7,
+      1.0,
+      -0.3
+     ]
+    },
+    {
+     "name": "c3",
+     "from": [
+      -3.35,
+      0.2,
+      0.3
+     ],
+     "to": [
+      0.35,
+      3.9,
+      4.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#lime",
+       "uv": [
+        0,
+        0,
+        3.7,
+        3.7
+       ],
+       "glow": 70
+      },
+      "south": {
+       "texture": "#lime",
+       "uv": [
+        0,
+        0,
+        3.7,
+        3.7
+       ],
+       "glow": 70
+      },
+      "east": {
+       "texture": "#lime",
+       "uv": [
+        0,
+        0,
+        3.7,
+        3.7
+       ],
+       "glow": 70
+      },
+      "west": {
+       "texture": "#lime",
+       "uv": [
+        0,
+        0,
+        3.7,
+        3.7
+       ],
+       "glow": 70
+      },
+      "up": {
+       "texture": "#lime",
+       "uv": [
+        0,
+        0,
+        3.7,
+        3.7
+       ],
+       "glow": 70
+      },
+      "down": {
+       "texture": "#lime",
+       "uv": [
+        0,
+        0,
+        3.7,
+        3.7
+       ],
+       "glow": 70
+      }
+     },
+     "rotationOrigin": [
+      -1.5,
+      2.05,
+      2.15
+     ],
+     "children": [
+      {
+       "name": "bit3a",
+       "from": [
+        0.6,
+        3.35,
+        1.6
+       ],
+       "to": [
+        2.1,
+        4.85,
+        3.1
+       ],
+       "faces": {
+        "north": {
+         "texture": "#blue",
+         "uv": [
+          0,
+          0,
+          1.5,
+          1.5
+         ],
+         "glow": 90
+        },
+        "south": {
+         "texture": "#blue",
+         "uv": [
+          0,
+          0,
+          1.5,
+          1.5
+         ],
+         "glow": 90
+        },
+        "east": {
+         "texture": "#blue",
+         "uv": [
+          0,
+          0,
+          1.5,
+          1.5
+         ],
+         "glow": 90
+        },
+        "west": {
+         "texture": "#blue",
+         "uv": [
+          0,
+          0,
+          1.5,
+          1.5
+         ],
+         "glow": 90
+        },
+        "up": {
+         "texture": "#blue",
+         "uv": [
+          0,
+          0,
+          1.5,
+          1.5
+         ],
+         "glow": 90
+        },
+        "down": {
+         "texture": "#blue",
+         "uv": [
+          0,
+          0,
+          1.5,
+          1.5
+         ],
+         "glow": 90
+        }
+       },
+       "rotationOrigin": [
+        1.35,
+        3.35,
+        2.35
+       ]
+      },
+      {
+       "name": "bit3b",
+       "from": [
+        1.6,
+        0.5,
+        3.3
+       ],
+       "to": [
+        3.0,
+        1.9,
+        4.7
+       ],
+       "faces": {
+        "north": {
+         "texture": "#pink",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.4
+         ],
+         "glow": 90
+        },
+        "south": {
+         "texture": "#pink",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.4
+         ],
+         "glow": 90
+        },
+        "east": {
+         "texture": "#pink",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.4
+         ],
+         "glow": 90
+        },
+        "west": {
+         "texture": "#pink",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.4
+         ],
+         "glow": 90
+        },
+        "up": {
+         "texture": "#pink",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.4
+         ],
+         "glow": 90
+        },
+        "down": {
+         "texture": "#pink",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.4
+         ],
+         "glow": 90
+        }
+       },
+       "rotationOrigin": [
+        2.3,
+        0.5,
+        4.0
+       ]
+      },
+      {
+       "name": "c2",
+       "from": [
+        -3.35,
+        0.5,
+        -0.4
+       ],
+       "to": [
+        0.35,
+        4.2,
+        3.3
+       ],
+       "faces": {
+        "north": {
+         "texture": "#yellow",
+         "uv": [
+          0,
+          0,
+          3.7,
+          3.7
+         ],
+         "glow": 70
+        },
+        "south": {
+         "texture": "#yellow",
+         "uv": [
+          0,
+          0,
+          3.7,
+          3.7
+         ],
+         "glow": 70
+        },
+        "east": {
+         "texture": "#yellow",
+         "uv": [
+          0,
+          0,
+          3.7,
+          3.7
+         ],
+         "glow": 70
+        },
+        "west": {
+         "texture": "#yellow",
+         "uv": [
+          0,
+          0,
+          3.7,
+          3.7
+         ],
+         "glow": 70
+        },
+        "up": {
+         "texture": "#yellow",
+         "uv": [
+          0,
+          0,
+          3.7,
+          3.7
+         ],
+         "glow": 70
+        },
+        "down": {
+         "texture": "#yellow",
+         "uv": [
+          0,
+          0,
+          3.7,
+          3.7
+         ],
+         "glow": 70
+        }
+       },
+       "rotationOrigin": [
+        -1.5,
+        2.35,
+        1.45
+       ],
+       "children": [
+        {
+         "name": "bit2a",
+         "from": [
+          1.6,
+          3.35,
+          0.3
+         ],
+         "to": [
+          3.1,
+          4.85,
+          1.8
+         ],
+         "faces": {
+          "north": {
+           "texture": "#sky",
+           "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+           ],
+           "glow": 90
+          },
+          "south": {
+           "texture": "#sky",
+           "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+           ],
+           "glow": 90
+          },
+          "east": {
+           "texture": "#sky",
+           "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+           ],
+           "glow": 90
+          },
+          "west": {
+           "texture": "#sky",
+           "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+           ],
+           "glow": 90
+          },
+          "up": {
+           "texture": "#sky",
+           "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+           ],
+           "glow": 90
+          },
+          "down": {
+           "texture": "#sky",
+           "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+           ],
+           "glow": 90
+          }
+         },
+         "rotationOrigin": [
+          2.35,
+          3.35,
+          1.05
+         ]
+        },
+        {
+         "name": "bit2b",
+         "from": [
+          1.0,
+          1.5,
+          -1
+         ],
+         "to": [
+          2.4,
+          2.9,
+          0.4
+         ],
+         "faces": {
+          "north": {
+           "texture": "#violet",
+           "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+           ],
+           "glow": 90
+          },
+          "south": {
+           "texture": "#violet",
+           "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+           ],
+           "glow": 90
+          },
+          "east": {
+           "texture": "#violet",
+           "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+           ],
+           "glow": 90
+          },
+          "west": {
+           "texture": "#violet",
+           "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+           ],
+           "glow": 90
+          },
+          "up": {
+           "texture": "#violet",
+           "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+           ],
+           "glow": 90
+          },
+          "down": {
+           "texture": "#violet",
+           "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+           ],
+           "glow": 90
+          }
+         },
+         "rotationOrigin": [
+          1.7,
+          1.5,
+          -0.3
+         ]
+        },
+        {
+         "name": "c1",
+         "from": [
+          -3.35,
+          0.9,
+          0.6
+         ],
+         "to": [
+          0.35,
+          4.6,
+          4.3
+         ],
+         "faces": {
+          "north": {
+           "texture": "#orange",
+           "uv": [
+            0,
+            0,
+            3.7,
+            3.7
+           ],
+           "glow": 70
+          },
+          "south": {
+           "texture": "#orange",
+           "uv": [
+            0,
+            0,
+            3.7,
+            3.7
+           ],
+           "glow": 70
+          },
+          "east": {
+           "texture": "#orange",
+           "uv": [
+            0,
+            0,
+            3.7,
+            3.7
+           ],
+           "glow": 70
+          },
+          "west": {
+           "texture": "#orange",
+           "uv": [
+            0,
+            0,
+            3.7,
+            3.7
+           ],
+           "glow": 70
+          },
+          "up": {
+           "texture": "#orange",
+           "uv": [
+            0,
+            0,
+            3.7,
+            3.7
+           ],
+           "glow": 70
+          },
+          "down": {
+           "texture": "#orange",
+           "uv": [
+            0,
+            0,
+            3.7,
+            3.7
+           ],
+           "glow": 70
+          }
+         },
+         "rotationOrigin": [
+          -1.5,
+          2.75,
+          2.45
+         ],
+         "children": [
+          {
+           "name": "bit1a",
+           "from": [
+            1.1,
+            3.35,
+            1.6
+           ],
+           "to": [
+            2.6,
+            4.85,
+            3.1
+           ],
+           "faces": {
+            "north": {
+             "texture": "#teal",
+             "uv": [
+              0,
+              0,
+              1.5,
+              1.5
+             ],
+             "glow": 90
+            },
+            "south": {
+             "texture": "#teal",
+             "uv": [
+              0,
+              0,
+              1.5,
+              1.5
+             ],
+             "glow": 90
+            },
+            "east": {
+             "texture": "#teal",
+             "uv": [
+              0,
+              0,
+              1.5,
+              1.5
+             ],
+             "glow": 90
+            },
+            "west": {
+             "texture": "#teal",
+             "uv": [
+              0,
+              0,
+              1.5,
+              1.5
+             ],
+             "glow": 90
+            },
+            "up": {
+             "texture": "#teal",
+             "uv": [
+              0,
+              0,
+              1.5,
+              1.5
+             ],
+             "glow": 90
+            },
+            "down": {
+             "texture": "#teal",
+             "uv": [
+              0,
+              0,
+              1.5,
+              1.5
+             ],
+             "glow": 90
+            }
+           },
+           "rotationOrigin": [
+            1.85,
+            3.35,
+            2.35
+           ]
+          },
+          {
+           "name": "bit1b",
+           "from": [
+            1.6,
+            1.0,
+            3.3
+           ],
+           "to": [
+            3.0,
+            2.4,
+            4.7
+           ],
+           "faces": {
+            "north": {
+             "texture": "#blue",
+             "uv": [
+              0,
+              0,
+              1.4,
+              1.4
+             ],
+             "glow": 90
+            },
+            "south": {
+             "texture": "#blue",
+             "uv": [
+              0,
+              0,
+              1.4,
+              1.4
+             ],
+             "glow": 90
+            },
+            "east": {
+             "texture": "#blue",
+             "uv": [
+              0,
+              0,
+              1.4,
+              1.4
+             ],
+             "glow": 90
+            },
+            "west": {
+             "texture": "#blue",
+             "uv": [
+              0,
+              0,
+              1.4,
+              1.4
+             ],
+             "glow": 90
+            },
+            "up": {
+             "texture": "#blue",
+             "uv": [
+              0,
+              0,
+              1.4,
+              1.4
+             ],
+             "glow": 90
+            },
+            "down": {
+             "texture": "#blue",
+             "uv": [
+              0,
+              0,
+              1.4,
+              1.4
+             ],
+             "glow": 90
+            }
+           },
+           "rotationOrigin": [
+            2.3,
+            1.0,
+            4.0
+           ]
+          },
+          {
+           "name": "c0",
+           "from": [
+            -3.35,
+            1.1,
+            -0.5
+           ],
+           "to": [
+            0.35,
+            4.8,
+            3.2
+           ],
+           "faces": {
+            "north": {
+             "texture": "#red",
+             "uv": [
+              0,
+              0,
+              3.7,
+              3.7
+             ],
+             "glow": 70
+            },
+            "south": {
+             "texture": "#red",
+             "uv": [
+              0,
+              0,
+              3.7,
+              3.7
+             ],
+             "glow": 70
+            },
+            "east": {
+             "texture": "#red",
+             "uv": [
+              0,
+              0,
+              3.7,
+              3.7
+             ],
+             "glow": 70
+            },
+            "west": {
+             "texture": "#red",
+             "uv": [
+              0,
+              0,
+              3.7,
+              3.7
+             ],
+             "glow": 70
+            },
+            "up": {
+             "texture": "#red",
+             "uv": [
+              0,
+              0,
+              3.7,
+              3.7
+             ],
+             "glow": 70
+            },
+            "down": {
+             "texture": "#red",
+             "uv": [
+              0,
+              0,
+              3.7,
+              3.7
+             ],
+             "glow": 70
+            }
+           },
+           "rotationOrigin": [
+            -1.5,
+            2.95,
+            1.35
+           ],
+           "children": [
+            {
+             "name": "bit0a",
+             "from": [
+              0.6,
+              3.35,
+              0.3
+             ],
+             "to": [
+              2.1,
+              4.85,
+              1.8
+             ],
+             "faces": {
+              "north": {
+               "texture": "#lime",
+               "uv": [
+                0,
+                0,
+                1.5,
+                1.5
+               ],
+               "glow": 90
+              },
+              "south": {
+               "texture": "#lime",
+               "uv": [
+                0,
+                0,
+                1.5,
+                1.5
+               ],
+               "glow": 90
+              },
+              "east": {
+               "texture": "#lime",
+               "uv": [
+                0,
+                0,
+                1.5,
+                1.5
+               ],
+               "glow": 90
+              },
+              "west": {
+               "texture": "#lime",
+               "uv": [
+                0,
+                0,
+                1.5,
+                1.5
+               ],
+               "glow": 90
+              },
+              "up": {
+               "texture": "#lime",
+               "uv": [
+                0,
+                0,
+                1.5,
+                1.5
+               ],
+               "glow": 90
+              },
+              "down": {
+               "texture": "#lime",
+               "uv": [
+                0,
+                0,
+                1.5,
+                1.5
+               ],
+               "glow": 90
+              }
+             },
+             "rotationOrigin": [
+              1.35,
+              3.35,
+              1.05
+             ]
+            },
+            {
+             "name": "bit0b",
+             "from": [
+              1.0,
+              0.5,
+              -1
+             ],
+             "to": [
+              2.4,
+              1.9,
+              0.4
+             ],
+             "faces": {
+              "north": {
+               "texture": "#sky",
+               "uv": [
+                0,
+                0,
+                1.4,
+                1.4
+               ],
+               "glow": 90
+              },
+              "south": {
+               "texture": "#sky",
+               "uv": [
+                0,
+                0,
+                1.4,
+                1.4
+               ],
+               "glow": 90
+              },
+              "east": {
+               "texture": "#sky",
+               "uv": [
+                0,
+                0,
+                1.4,
+                1.4
+               ],
+               "glow": 90
+              },
+              "west": {
+               "texture": "#sky",
+               "uv": [
+                0,
+                0,
+                1.4,
+                1.4
+               ],
+               "glow": 90
+              },
+              "up": {
+               "texture": "#sky",
+               "uv": [
+                0,
+                0,
+                1.4,
+                1.4
+               ],
+               "glow": 90
+              },
+              "down": {
+               "texture": "#sky",
+               "uv": [
+                0,
+                0,
+                1.4,
+                1.4
+               ],
+               "glow": 90
+              }
+             },
+             "rotationOrigin": [
+              1.7,
+              0.5,
+              -0.3
+             ]
+            },
+            {
+             "name": "eyeR",
+             "from": [
+              -0.2,
+              1.7,
+              0.5
+             ],
+             "to": [
+              0.3,
+              2.7,
+              1.4
+             ],
+             "faces": {
+              "north": {
+               "texture": "#ink",
+               "uv": [
+                0,
+                0,
+                0.5,
+                1
+               ]
+              },
+              "south": {
+               "texture": "#ink",
+               "uv": [
+                0,
+                0,
+                0.5,
+                1
+               ]
+              },
+              "east": {
+               "texture": "#ink",
+               "uv": [
+                0,
+                0,
+                0.9,
+                1
+               ]
+              },
+              "west": {
+               "texture": "#ink",
+               "uv": [
+                0,
+                0,
+                0.9,
+                1
+               ]
+              },
+              "up": {
+               "texture": "#ink",
+               "uv": [
+                0,
+                0,
+                0.5,
+                0.9
+               ]
+              },
+              "down": {
+               "texture": "#ink",
+               "uv": [
+                0,
+                0,
+                0.5,
+                0.9
+               ]
+              }
+             },
+             "rotationOrigin": [
+              0.05,
+              1.7,
+              0.95
+             ]
+            },
+            {
+             "name": "eyeL",
+             "from": [
+              -0.2,
+              1.7,
+              2.3
+             ],
+             "to": [
+              0.3,
+              2.7,
+              3.2
+             ],
+             "faces": {
+              "north": {
+               "texture": "#ink",
+               "uv": [
+                0,
+                0,
+                0.5,
+                1
+               ]
+              },
+              "south": {
+               "texture": "#ink",
+               "uv": [
+                0,
+                0,
+                0.5,
+                1
+               ]
+              },
+              "east": {
+               "texture": "#ink",
+               "uv": [
+                0,
+                0,
+                0.9,
+                1
+               ]
+              },
+              "west": {
+               "texture": "#ink",
+               "uv": [
+                0,
+                0,
+                0.9,
+                1
+               ]
+              },
+              "up": {
+               "texture": "#ink",
+               "uv": [
+                0,
+                0,
+                0.5,
+                0.9
+               ]
+              },
+              "down": {
+               "texture": "#ink",
+               "uv": [
+                0,
+                0,
+                0.5,
+                0.9
+               ]
+              }
+             },
+             "rotationOrigin": [
+              0.05,
+              1.7,
+              2.75
+             ]
+            },
+            {
+             "name": "t0",
+             "from": [
+              -1.2,
+              2.8,
+              1
+             ],
+             "to": [
+              0.5,
+              4.5,
+              2.7
+             ],
+             "faces": {
+              "north": {
+               "texture": "#orange",
+               "uv": [
+                0,
+                0,
+                1.7,
+                1.7
+               ],
+               "glow": 120
+              },
+              "south": {
+               "texture": "#orange",
+               "uv": [
+                0,
+                0,
+                1.7,
+                1.7
+               ],
+               "glow": 120
+              },
+              "east": {
+               "texture": "#orange",
+               "uv": [
+                0,
+                0,
+                1.7,
+                1.7
+               ],
+               "glow": 120
+              },
+              "west": {
+               "texture": "#orange",
+               "uv": [
+                0,
+                0,
+                1.7,
+                1.7
+               ],
+               "glow": 120
+              },
+              "up": {
+               "texture": "#orange",
+               "uv": [
+                0,
+                0,
+                1.7,
+                1.7
+               ],
+               "glow": 120
+              },
+              "down": {
+               "texture": "#orange",
+               "uv": [
+                0,
+                0,
+                1.7,
+                1.7
+               ],
+               "glow": 120
+              }
+             },
+             "rotationOrigin": [
+              0.5,
+              3.65,
+              1.85
+             ],
+             "rotationZ": -14,
+             "children": [
+              {
+               "name": "t1",
+               "from": [
+                -1.35,
+                1.05,
+                0.1
+               ],
+               "to": [
+                0.15,
+                2.55,
+                1.6
+               ],
+               "faces": {
+                "north": {
+                 "texture": "#lime",
+                 "uv": [
+                  0,
+                  0,
+                  1.5,
+                  1.5
+                 ],
+                 "glow": 120
+                },
+                "south": {
+                 "texture": "#lime",
+                 "uv": [
+                  0,
+                  0,
+                  1.5,
+                  1.5
+                 ],
+                 "glow": 120
+                },
+                "east": {
+                 "texture": "#lime",
+                 "uv": [
+                  0,
+                  0,
+                  1.5,
+                  1.5
+                 ],
+                 "glow": 120
+                },
+                "west": {
+                 "texture": "#lime",
+                 "uv": [
+                  0,
+                  0,
+                  1.5,
+                  1.5
+                 ],
+                 "glow": 120
+                },
+                "up": {
+                 "texture": "#lime",
+                 "uv": [
+                  0,
+                  0,
+                  1.5,
+                  1.5
+                 ],
+                 "glow": 120
+                },
+                "down": {
+                 "texture": "#lime",
+                 "uv": [
+                  0,
+                  0,
+                  1.5,
+                  1.5
+                 ],
+                 "glow": 120
+                }
+               },
+               "rotationOrigin": [
+                0.15,
+                1.8,
+                0.85
+               ],
+               "rotationZ": -34,
+               "children": [
+                {
+                 "name": "t2",
+                 "from": [
+                  -1.35,
+                  1.0,
+                  0.1
+                 ],
+                 "to": [
+                  -0.05,
+                  2.3,
+                  1.4
+                 ],
+                 "faces": {
+                  "north": {
+                   "texture": "#sky",
+                   "uv": [
+                    0,
+                    0,
+                    1.2999999999999998,
+                    1.2999999999999998
+                   ],
+                   "glow": 120
+                  },
+                  "south": {
+                   "texture": "#sky",
+                   "uv": [
+                    0,
+                    0,
+                    1.2999999999999998,
+                    1.2999999999999998
+                   ],
+                   "glow": 120
+                  },
+                  "east": {
+                   "texture": "#sky",
+                   "uv": [
+                    0,
+                    0,
+                    1.2999999999999998,
+                    1.2999999999999998
+                   ],
+                   "glow": 120
+                  },
+                  "west": {
+                   "texture": "#sky",
+                   "uv": [
+                    0,
+                    0,
+                    1.2999999999999998,
+                    1.2999999999999998
+                   ],
+                   "glow": 120
+                  },
+                  "up": {
+                   "texture": "#sky",
+                   "uv": [
+                    0,
+                    0,
+                    1.2999999999999998,
+                    1.2999999999999998
+                   ],
+                   "glow": 120
+                  },
+                  "down": {
+                   "texture": "#sky",
+                   "uv": [
+                    0,
+                    0,
+                    1.2999999999999998,
+                    1.2999999999999998
+                   ],
+                   "glow": 120
+                  }
+                 },
+                 "rotationOrigin": [
+                  -0.05,
+                  1.65,
+                  0.75
+                 ],
+                 "rotationZ": -34,
+                 "children": [
+                  {
+                   "name": "t3",
+                   "from": [
+                    -1.35,
+                    0.95,
+                    0.1
+                   ],
+                   "to": [
+                    -0.25,
+                    2.05,
+                    1.2
+                   ],
+                   "faces": {
+                    "north": {
+                     "texture": "#violet",
+                     "uv": [
+                      0,
+                      0,
+                      1.0999999999999999,
+                      1.0999999999999999
+                     ],
+                     "glow": 120
+                    },
+                    "south": {
+                     "texture": "#violet",
+                     "uv": [
+                      0,
+                      0,
+                      1.0999999999999999,
+                      1.0999999999999999
+                     ],
+                     "glow": 120
+                    },
+                    "east": {
+                     "texture": "#violet",
+                     "uv": [
+                      0,
+                      0,
+                      1.0999999999999999,
+                      1.0999999999999999
+                     ],
+                     "glow": 120
+                    },
+                    "west": {
+                     "texture": "#violet",
+                     "uv": [
+                      0,
+                      0,
+                      1.0999999999999999,
+                      1.0999999999999999
+                     ],
+                     "glow": 120
+                    },
+                    "up": {
+                     "texture": "#violet",
+                     "uv": [
+                      0,
+                      0,
+                      1.0999999999999999,
+                      1.0999999999999999
+                     ],
+                     "glow": 120
+                    },
+                    "down": {
+                     "texture": "#violet",
+                     "uv": [
+                      0,
+                      0,
+                      1.0999999999999999,
+                      1.0999999999999999
+                     ],
+                     "glow": 120
+                    }
+                   },
+                   "rotationOrigin": [
+                    -0.25,
+                    1.5,
+                    0.65
+                   ],
+                   "rotationZ": 18,
+                   "children": [
+                    {
+                     "name": "t4",
+                     "from": [
+                      -1.35,
+                      0.9,
+                      0.1
+                     ],
+                     "to": [
+                      -0.45,
+                      1.8,
+                      1.0
+                     ],
+                     "faces": {
+                      "north": {
+                       "texture": "#red",
+                       "uv": [
+                        0,
+                        0,
+                        0.8999999999999999,
+                        0.8999999999999999
+                       ],
+                       "glow": 120
+                      },
+                      "south": {
+                       "texture": "#red",
+                       "uv": [
+                        0,
+                        0,
+                        0.8999999999999999,
+                        0.8999999999999999
+                       ],
+                       "glow": 120
+                      },
+                      "east": {
+                       "texture": "#red",
+                       "uv": [
+                        0,
+                        0,
+                        0.8999999999999999,
+                        0.8999999999999999
+                       ],
+                       "glow": 120
+                      },
+                      "west": {
+                       "texture": "#red",
+                       "uv": [
+                        0,
+                        0,
+                        0.8999999999999999,
+                        0.8999999999999999
+                       ],
+                       "glow": 120
+                      },
+                      "up": {
+                       "texture": "#red",
+                       "uv": [
+                        0,
+                        0,
+                        0.8999999999999999,
+                        0.8999999999999999
+                       ],
+                       "glow": 120
+                      },
+                      "down": {
+                       "texture": "#red",
+                       "uv": [
+                        0,
+                        0,
+                        0.8999999999999999,
+                        0.8999999999999999
+                       ],
+                       "glow": 120
+                      }
+                     },
+                     "rotationOrigin": [
+                      -0.45,
+                      1.35,
+                      0.55
+                     ],
+                     "rotationZ": 18
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "c5",
+     "from": [
+      3.35,
+      0,
+      0.5
+     ],
+     "to": [
+      7.05,
+      3.7,
+      4.2
+     ],
+     "faces": {
+      "north": {
+       "texture": "#sky",
+       "uv": [
+        0,
+        0,
+        3.7,
+        3.7
+       ],
+       "glow": 70
+      },
+      "south": {
+       "texture": "#sky",
+       "uv": [
+        0,
+        0,
+        3.7,
+        3.7
+       ],
+       "glow": 70
+      },
+      "east": {
+       "texture": "#sky",
+       "uv": [
+        0,
+        0,
+        3.7,
+        3.7
+       ],
+       "glow": 70
+      },
+      "west": {
+       "texture": "#sky",
+       "uv": [
+        0,
+        0,
+        3.7,
+        3.7
+       ],
+       "glow": 70
+      },
+      "up": {
+       "texture": "#sky",
+       "uv": [
+        0,
+        0,
+        3.7,
+        3.7
+       ],
+       "glow": 70
+      },
+      "down": {
+       "texture": "#sky",
+       "uv": [
+        0,
+        0,
+        3.7,
+        3.7
+       ],
+       "glow": 70
+      }
+     },
+     "rotationOrigin": [
+      5.2,
+      1.85,
+      2.35
+     ],
+     "children": [
+      {
+       "name": "bit5a",
+       "from": [
+        1.6,
+        3.35,
+        1.6
+       ],
+       "to": [
+        3.1,
+        4.85,
+        3.1
+       ],
+       "faces": {
+        "north": {
+         "texture": "#pink",
+         "uv": [
+          0,
+          0,
+          1.5,
+          1.5
+         ],
+         "glow": 90
+        },
+        "south": {
+         "texture": "#pink",
+         "uv": [
+          0,
+          0,
+          1.5,
+          1.5
+         ],
+         "glow": 90
+        },
+        "east": {
+         "texture": "#pink",
+         "uv": [
+          0,
+          0,
+          1.5,
+          1.5
+         ],
+         "glow": 90
+        },
+        "west": {
+         "texture": "#pink",
+         "uv": [
+          0,
+          0,
+          1.5,
+          1.5
+         ],
+         "glow": 90
+        },
+        "up": {
+         "texture": "#pink",
+         "uv": [
+          0,
+          0,
+          1.5,
+          1.5
+         ],
+         "glow": 90
+        },
+        "down": {
+         "texture": "#pink",
+         "uv": [
+          0,
+          0,
+          1.5,
+          1.5
+         ],
+         "glow": 90
+        }
+       },
+       "rotationOrigin": [
+        2.35,
+        3.35,
+        2.35
+       ]
+      },
+      {
+       "name": "bit5b",
+       "from": [
+        1.6,
+        1.5,
+        3.3
+       ],
+       "to": [
+        3.0,
+        2.9,
+        4.7
+       ],
+       "faces": {
+        "north": {
+         "texture": "#orange",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.4
+         ],
+         "glow": 90
+        },
+        "south": {
+         "texture": "#orange",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.4
+         ],
+         "glow": 90
+        },
+        "east": {
+         "texture": "#orange",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.4
+         ],
+         "glow": 90
+        },
+        "west": {
+         "texture": "#orange",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.4
+         ],
+         "glow": 90
+        },
+        "up": {
+         "texture": "#orange",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.4
+         ],
+         "glow": 90
+        },
+        "down": {
+         "texture": "#orange",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.4
+         ],
+         "glow": 90
+        }
+       },
+       "rotationOrigin": [
+        2.3,
+        1.5,
+        4.0
+       ]
+      },
+      {
+       "name": "c6",
+       "from": [
+        3.35,
+        0,
+        -0.6
+       ],
+       "to": [
+        7.05,
+        3.7,
+        3.1
+       ],
+       "faces": {
+        "north": {
+         "texture": "#blue",
+         "uv": [
+          0,
+          0,
+          3.7,
+          3.7
+         ],
+         "glow": 70
+        },
+        "south": {
+         "texture": "#blue",
+         "uv": [
+          0,
+          0,
+          3.7,
+          3.7
+         ],
+         "glow": 70
+        },
+        "east": {
+         "texture": "#blue",
+         "uv": [
+          0,
+          0,
+          3.7,
+          3.7
+         ],
+         "glow": 70
+        },
+        "west": {
+         "texture": "#blue",
+         "uv": [
+          0,
+          0,
+          3.7,
+          3.7
+         ],
+         "glow": 70
+        },
+        "up": {
+         "texture": "#blue",
+         "uv": [
+          0,
+          0,
+          3.7,
+          3.7
+         ],
+         "glow": 70
+        },
+        "down": {
+         "texture": "#blue",
+         "uv": [
+          0,
+          0,
+          3.7,
+          3.7
+         ],
+         "glow": 70
+        }
+       },
+       "rotationOrigin": [
+        5.2,
+        1.85,
+        1.25
+       ],
+       "children": [
+        {
+         "name": "bit6a",
+         "from": [
+          0.6,
+          3.35,
+          0.3
+         ],
+         "to": [
+          2.1,
+          4.85,
+          1.8
+         ],
+         "faces": {
+          "north": {
+           "texture": "#red",
+           "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+           ],
+           "glow": 90
+          },
+          "south": {
+           "texture": "#red",
+           "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+           ],
+           "glow": 90
+          },
+          "east": {
+           "texture": "#red",
+           "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+           ],
+           "glow": 90
+          },
+          "west": {
+           "texture": "#red",
+           "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+           ],
+           "glow": 90
+          },
+          "up": {
+           "texture": "#red",
+           "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+           ],
+           "glow": 90
+          },
+          "down": {
+           "texture": "#red",
+           "uv": [
+            0,
+            0,
+            1.5,
+            1.5
+           ],
+           "glow": 90
+          }
+         },
+         "rotationOrigin": [
+          1.35,
+          3.35,
+          1.05
+         ]
+        },
+        {
+         "name": "bit6b",
+         "from": [
+          1.0,
+          0.5,
+          -1
+         ],
+         "to": [
+          2.4,
+          1.9,
+          0.4
+         ],
+         "faces": {
+          "north": {
+           "texture": "#yellow",
+           "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+           ],
+           "glow": 90
+          },
+          "south": {
+           "texture": "#yellow",
+           "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+           ],
+           "glow": 90
+          },
+          "east": {
+           "texture": "#yellow",
+           "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+           ],
+           "glow": 90
+          },
+          "west": {
+           "texture": "#yellow",
+           "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+           ],
+           "glow": 90
+          },
+          "up": {
+           "texture": "#yellow",
+           "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+           ],
+           "glow": 90
+          },
+          "down": {
+           "texture": "#yellow",
+           "uv": [
+            0,
+            0,
+            1.4,
+            1.4
+           ],
+           "glow": 90
+          }
+         },
+         "rotationOrigin": [
+          1.7,
+          0.5,
+          -0.3
+         ]
+        },
+        {
+         "name": "c7",
+         "from": [
+          3.35,
+          -0.1,
+          0.5
+         ],
+         "to": [
+          7.05,
+          3.6,
+          4.2
+         ],
+         "faces": {
+          "north": {
+           "texture": "#violet",
+           "uv": [
+            0,
+            0,
+            3.7,
+            3.7
+           ],
+           "glow": 70
+          },
+          "south": {
+           "texture": "#violet",
+           "uv": [
+            0,
+            0,
+            3.7,
+            3.7
+           ],
+           "glow": 70
+          },
+          "east": {
+           "texture": "#violet",
+           "uv": [
+            0,
+            0,
+            3.7,
+            3.7
+           ],
+           "glow": 70
+          },
+          "west": {
+           "texture": "#violet",
+           "uv": [
+            0,
+            0,
+            3.7,
+            3.7
+           ],
+           "glow": 70
+          },
+          "up": {
+           "texture": "#violet",
+           "uv": [
+            0,
+            0,
+            3.7,
+            3.7
+           ],
+           "glow": 70
+          },
+          "down": {
+           "texture": "#violet",
+           "uv": [
+            0,
+            0,
+            3.7,
+            3.7
+           ],
+           "glow": 70
+          }
+         },
+         "rotationOrigin": [
+          5.2,
+          1.75,
+          2.35
+         ],
+         "children": [
+          {
+           "name": "bit7a",
+           "from": [
+            1.1,
+            3.35,
+            1.6
+           ],
+           "to": [
+            2.6,
+            4.85,
+            3.1
+           ],
+           "faces": {
+            "north": {
+             "texture": "#orange",
+             "uv": [
+              0,
+              0,
+              1.5,
+              1.5
+             ],
+             "glow": 90
+            },
+            "south": {
+             "texture": "#orange",
+             "uv": [
+              0,
+              0,
+              1.5,
+              1.5
+             ],
+             "glow": 90
+            },
+            "east": {
+             "texture": "#orange",
+             "uv": [
+              0,
+              0,
+              1.5,
+              1.5
+             ],
+             "glow": 90
+            },
+            "west": {
+             "texture": "#orange",
+             "uv": [
+              0,
+              0,
+              1.5,
+              1.5
+             ],
+             "glow": 90
+            },
+            "up": {
+             "texture": "#orange",
+             "uv": [
+              0,
+              0,
+              1.5,
+              1.5
+             ],
+             "glow": 90
+            },
+            "down": {
+             "texture": "#orange",
+             "uv": [
+              0,
+              0,
+              1.5,
+              1.5
+             ],
+             "glow": 90
+            }
+           },
+           "rotationOrigin": [
+            1.85,
+            3.35,
+            2.35
+           ]
+          },
+          {
+           "name": "bit7b",
+           "from": [
+            1.6,
+            1.0,
+            3.3
+           ],
+           "to": [
+            3.0,
+            2.4,
+            4.7
+           ],
+           "faces": {
+            "north": {
+             "texture": "#lime",
+             "uv": [
+              0,
+              0,
+              1.4,
+              1.4
+             ],
+             "glow": 90
+            },
+            "south": {
+             "texture": "#lime",
+             "uv": [
+              0,
+              0,
+              1.4,
+              1.4
+             ],
+             "glow": 90
+            },
+            "east": {
+             "texture": "#lime",
+             "uv": [
+              0,
+              0,
+              1.4,
+              1.4
+             ],
+             "glow": 90
+            },
+            "west": {
+             "texture": "#lime",
+             "uv": [
+              0,
+              0,
+              1.4,
+              1.4
+             ],
+             "glow": 90
+            },
+            "up": {
+             "texture": "#lime",
+             "uv": [
+              0,
+              0,
+              1.4,
+              1.4
+             ],
+             "glow": 90
+            },
+            "down": {
+             "texture": "#lime",
+             "uv": [
+              0,
+              0,
+              1.4,
+              1.4
+             ],
+             "glow": 90
+            }
+           },
+           "rotationOrigin": [
+            2.3,
+            1.0,
+            4.0
+           ]
+          },
+          {
+           "name": "c8",
+           "from": [
+            3.35,
+            0,
+            -0.3
+           ],
+           "to": [
+            7.05,
+            3.7,
+            3.4
+           ],
+           "faces": {
+            "north": {
+             "texture": "#pink",
+             "uv": [
+              0,
+              0,
+              3.7,
+              3.7
+             ],
+             "glow": 70
+            },
+            "south": {
+             "texture": "#pink",
+             "uv": [
+              0,
+              0,
+              3.7,
+              3.7
+             ],
+             "glow": 70
+            },
+            "east": {
+             "texture": "#pink",
+             "uv": [
+              0,
+              0,
+              3.7,
+              3.7
+             ],
+             "glow": 70
+            },
+            "west": {
+             "texture": "#pink",
+             "uv": [
+              0,
+              0,
+              3.7,
+              3.7
+             ],
+             "glow": 70
+            },
+            "up": {
+             "texture": "#pink",
+             "uv": [
+              0,
+              0,
+              3.7,
+              3.7
+             ],
+             "glow": 70
+            },
+            "down": {
+             "texture": "#pink",
+             "uv": [
+              0,
+              0,
+              3.7,
+              3.7
+             ],
+             "glow": 70
+            }
+           },
+           "rotationOrigin": [
+            5.2,
+            1.85,
+            1.55
+           ],
+           "children": [
+            {
+             "name": "bit8a",
+             "from": [
+              1.6,
+              3.35,
+              0.3
+             ],
+             "to": [
+              3.1,
+              4.85,
+              1.8
+             ],
+             "faces": {
+              "north": {
+               "texture": "#yellow",
+               "uv": [
+                0,
+                0,
+                1.5,
+                1.5
+               ],
+               "glow": 90
+              },
+              "south": {
+               "texture": "#yellow",
+               "uv": [
+                0,
+                0,
+                1.5,
+                1.5
+               ],
+               "glow": 90
+              },
+              "east": {
+               "texture": "#yellow",
+               "uv": [
+                0,
+                0,
+                1.5,
+                1.5
+               ],
+               "glow": 90
+              },
+              "west": {
+               "texture": "#yellow",
+               "uv": [
+                0,
+                0,
+                1.5,
+                1.5
+               ],
+               "glow": 90
+              },
+              "up": {
+               "texture": "#yellow",
+               "uv": [
+                0,
+                0,
+                1.5,
+                1.5
+               ],
+               "glow": 90
+              },
+              "down": {
+               "texture": "#yellow",
+               "uv": [
+                0,
+                0,
+                1.5,
+                1.5
+               ],
+               "glow": 90
+              }
+             },
+             "rotationOrigin": [
+              2.35,
+              3.35,
+              1.05
+             ]
+            },
+            {
+             "name": "bit8b",
+             "from": [
+              1.0,
+              1.5,
+              -1
+             ],
+             "to": [
+              2.4,
+              2.9,
+              0.4
+             ],
+             "faces": {
+              "north": {
+               "texture": "#teal",
+               "uv": [
+                0,
+                0,
+                1.4,
+                1.4
+               ],
+               "glow": 90
+              },
+              "south": {
+               "texture": "#teal",
+               "uv": [
+                0,
+                0,
+                1.4,
+                1.4
+               ],
+               "glow": 90
+              },
+              "east": {
+               "texture": "#teal",
+               "uv": [
+                0,
+                0,
+                1.4,
+                1.4
+               ],
+               "glow": 90
+              },
+              "west": {
+               "texture": "#teal",
+               "uv": [
+                0,
+                0,
+                1.4,
+                1.4
+               ],
+               "glow": 90
+              },
+              "up": {
+               "texture": "#teal",
+               "uv": [
+                0,
+                0,
+                1.4,
+                1.4
+               ],
+               "glow": 90
+              },
+              "down": {
+               "texture": "#teal",
+               "uv": [
+                0,
+                0,
+                1.4,
+                1.4
+               ],
+               "glow": 90
+              }
+             },
+             "rotationOrigin": [
+              1.7,
+              1.5,
+              -0.3
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "attachmentpoints": [
+    {
+     "code": "Center",
+     "posX": 1.85,
+     "posY": 1.85,
+     "posZ": 1.85,
+     "rotationX": 0,
+     "rotationY": 0,
+     "rotationZ": 0
+    }
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "name": "idle",
+   "code": "idle",
+   "quantityframes": 180,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "c0": {
+       "offsetY": 0.18,
+       "offsetZ": -0.38,
+       "rotationY": 1.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c1": {
+       "offsetY": 0.04,
+       "offsetZ": 0.04,
+       "rotationY": -1.3,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c2": {
+       "offsetY": 0.03,
+       "offsetZ": 0.01,
+       "rotationY": -4.6,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c3": {
+       "offsetY": 0.24,
+       "offsetZ": -0.47,
+       "rotationY": -4.1,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c4": {
+       "offsetY": 0.22,
+       "offsetZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c5": {
+       "offsetY": -0.02,
+       "offsetZ": 0.14,
+       "rotationY": 4.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c6": {
+       "offsetY": 0.12,
+       "offsetZ": -0.11,
+       "rotationY": 4.8,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c7": {
+       "offsetY": -0.08,
+       "offsetZ": 0.39,
+       "rotationY": -2.1,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c8": {
+       "offsetY": -0.05,
+       "offsetZ": -0.42,
+       "rotationY": -1.9,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "bit0a": {
+       "offsetX": -0.51,
+       "offsetY": 0.05,
+       "offsetZ": 0.17
+      },
+      "bit0b": {
+       "offsetX": -0.2,
+       "offsetY": 0.03,
+       "offsetZ": -0.52
+      },
+      "bit1a": {
+       "offsetX": -0.7,
+       "offsetY": -0.18,
+       "offsetZ": 0.22
+      },
+      "bit1b": {
+       "offsetX": -0.12,
+       "offsetY": -0.11,
+       "offsetZ": 0.1
+      },
+      "bit2a": {
+       "offsetX": -0.07,
+       "offsetY": -0.12,
+       "offsetZ": 0.35
+      },
+      "bit2b": {
+       "offsetX": 0.32,
+       "offsetY": -0.15,
+       "offsetZ": 0.09
+      },
+      "bit3a": {
+       "offsetX": 0.04,
+       "offsetY": 0.23,
+       "offsetZ": 0.28
+      },
+      "bit3b": {
+       "offsetX": -0.34,
+       "offsetY": 0.29,
+       "offsetZ": -0.46
+      },
+      "bit4a": {
+       "offsetX": -0.13,
+       "offsetY": 0.15,
+       "offsetZ": -0.42
+      },
+      "bit4b": {
+       "offsetX": -0.02,
+       "offsetY": -0.28,
+       "offsetZ": 0.2
+      },
+      "bit5a": {
+       "offsetX": 0.42,
+       "offsetY": 0.04,
+       "offsetZ": 0.45
+      },
+      "bit5b": {
+       "offsetX": -0.3,
+       "offsetY": 0.12,
+       "offsetZ": 0.11
+      },
+      "bit6a": {
+       "offsetX": 0.13,
+       "offsetY": -0.03,
+       "offsetZ": 0.41
+      },
+      "bit6b": {
+       "offsetX": 0.71,
+       "offsetY": -0.02,
+       "offsetZ": 0.2
+      },
+      "bit7a": {
+       "offsetX": -0.7,
+       "offsetY": 0.12,
+       "offsetZ": 0.18
+      },
+      "bit7b": {
+       "offsetX": 0.79,
+       "offsetY": 0.19,
+       "offsetZ": -0.26
+      },
+      "bit8a": {
+       "offsetX": -0.18,
+       "offsetY": 0.1,
+       "offsetZ": -0.57
+      },
+      "bit8b": {
+       "offsetX": -0.06,
+       "offsetY": -0.2,
+       "offsetZ": -0.46
+      },
+      "t0": {
+       "rotationZ": -8.8,
+       "rotationY": 4.0,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": -7.4,
+       "rotationY": -3.8,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": -2.2,
+       "rotationY": 5.6,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": -8.4,
+       "rotationY": -0.8,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 1.0,
+       "rotationY": 5.8,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 36,
+     "elements": {
+      "c0": {
+       "offsetY": 0.45,
+       "offsetZ": 0.4,
+       "rotationY": -2.2,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c1": {
+       "offsetY": 0.23,
+       "offsetZ": -0.16,
+       "rotationY": 3.8,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c2": {
+       "offsetY": 0.53,
+       "offsetZ": -0.38,
+       "rotationY": -3.2,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c3": {
+       "offsetY": 0.13,
+       "offsetZ": -0.29,
+       "rotationY": -0.2,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c4": {
+       "offsetY": 0.22,
+       "offsetZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c5": {
+       "offsetY": 0.06,
+       "offsetZ": -0.14,
+       "rotationY": 0.7,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c6": {
+       "offsetY": 0.26,
+       "offsetZ": 0.21,
+       "rotationY": 0.2,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c7": {
+       "offsetY": 0.13,
+       "offsetZ": 0.19,
+       "rotationY": -4.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c8": {
+       "offsetY": 0.24,
+       "offsetZ": 0.31,
+       "rotationY": 3.7,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "bit0a": {
+       "offsetX": -0.17,
+       "offsetY": -0.06,
+       "offsetZ": -0.48
+      },
+      "bit0b": {
+       "offsetX": 0.21,
+       "offsetY": -0.26,
+       "offsetZ": -0.52
+      },
+      "bit1a": {
+       "offsetX": -0.47,
+       "offsetY": -0.2,
+       "offsetZ": -0.19
+      },
+      "bit1b": {
+       "offsetX": -0.72,
+       "offsetY": -0.3,
+       "offsetZ": -0.42
+      },
+      "bit2a": {
+       "offsetX": -0.64,
+       "offsetY": -0.08,
+       "offsetZ": -0.57
+      },
+      "bit2b": {
+       "offsetX": 0.6,
+       "offsetY": 0.07,
+       "offsetZ": -0.42
+      },
+      "bit3a": {
+       "offsetX": -0.4,
+       "offsetY": -0.09,
+       "offsetZ": -0.16
+      },
+      "bit3b": {
+       "offsetX": -0.6,
+       "offsetY": 0.21,
+       "offsetZ": 0.59
+      },
+      "bit4a": {
+       "offsetX": -0.05,
+       "offsetY": -0.01,
+       "offsetZ": -0.5
+      },
+      "bit4b": {
+       "offsetX": -0.64,
+       "offsetY": -0.09,
+       "offsetZ": -0.28
+      },
+      "bit5a": {
+       "offsetX": 0.53,
+       "offsetY": -0.2,
+       "offsetZ": -0.57
+      },
+      "bit5b": {
+       "offsetX": 0.72,
+       "offsetY": 0.02,
+       "offsetZ": -0.42
+      },
+      "bit6a": {
+       "offsetX": 0.07,
+       "offsetY": -0.28,
+       "offsetZ": 0.03
+      },
+      "bit6b": {
+       "offsetX": 0.77,
+       "offsetY": 0.22,
+       "offsetZ": 0.24
+      },
+      "bit7a": {
+       "offsetX": -0.38,
+       "offsetY": -0.08,
+       "offsetZ": -0.4
+      },
+      "bit7b": {
+       "offsetX": 0.44,
+       "offsetY": 0.02,
+       "offsetZ": 0.33
+      },
+      "bit8a": {
+       "offsetX": -0.27,
+       "offsetY": -0.17,
+       "offsetZ": 0.37
+      },
+      "bit8b": {
+       "offsetX": 0.78,
+       "offsetY": 0.21,
+       "offsetZ": 0.37
+      },
+      "t0": {
+       "rotationZ": 6.4,
+       "rotationY": 3.6,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": -5.5,
+       "rotationY": 0.3,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": -2.9,
+       "rotationY": -7.1,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": -9.4,
+       "rotationY": -3.3,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": -4.8,
+       "rotationY": 2.9,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 72,
+     "elements": {
+      "c0": {
+       "offsetY": 0.53,
+       "offsetZ": -0.06,
+       "rotationY": 4.4,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c1": {
+       "offsetY": 0.54,
+       "offsetZ": 0.5,
+       "rotationY": -1.4,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c2": {
+       "offsetY": 0.12,
+       "offsetZ": -0.3,
+       "rotationY": -3.0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c3": {
+       "offsetY": 0.11,
+       "offsetZ": 0.14,
+       "rotationY": 4.0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c4": {
+       "offsetY": 0.11,
+       "offsetZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c5": {
+       "offsetY": 0.2,
+       "offsetZ": -0.46,
+       "rotationY": 1.6,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c6": {
+       "offsetY": 0.24,
+       "offsetZ": 0.31,
+       "rotationY": 2.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c7": {
+       "offsetY": 0.08,
+       "offsetZ": -0.35,
+       "rotationY": 2.9,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c8": {
+       "offsetY": 0.02,
+       "offsetZ": 0.33,
+       "rotationY": 4.7,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "bit0a": {
+       "offsetX": -0.16,
+       "offsetY": 0.27,
+       "offsetZ": 0.27
+      },
+      "bit0b": {
+       "offsetX": -0.53,
+       "offsetY": -0.22,
+       "offsetZ": -0.42
+      },
+      "bit1a": {
+       "offsetX": 0.65,
+       "offsetY": 0.18,
+       "offsetZ": -0.42
+      },
+      "bit1b": {
+       "offsetX": 0.52,
+       "offsetY": 0.29,
+       "offsetZ": 0.19
+      },
+      "bit2a": {
+       "offsetX": -0.24,
+       "offsetY": 0.03,
+       "offsetZ": -0.44
+      },
+      "bit2b": {
+       "offsetX": -0.78,
+       "offsetY": 0.28,
+       "offsetZ": 0.18
+      },
+      "bit3a": {
+       "offsetX": 0.04,
+       "offsetY": 0.26,
+       "offsetZ": -0.08
+      },
+      "bit3b": {
+       "offsetX": 0.59,
+       "offsetY": 0.2,
+       "offsetZ": -0.35
+      },
+      "bit4a": {
+       "offsetX": -0.4,
+       "offsetY": -0.12,
+       "offsetZ": -0.31
+      },
+      "bit4b": {
+       "offsetX": 0.14,
+       "offsetY": -0.14,
+       "offsetZ": -0.1
+      },
+      "bit5a": {
+       "offsetX": -0.59,
+       "offsetY": 0.25,
+       "offsetZ": -0.18
+      },
+      "bit5b": {
+       "offsetX": -0.07,
+       "offsetY": 0.05,
+       "offsetZ": 0.49
+      },
+      "bit6a": {
+       "offsetX": -0.13,
+       "offsetY": 0.25,
+       "offsetZ": 0.0
+      },
+      "bit6b": {
+       "offsetX": 0.05,
+       "offsetY": 0.01,
+       "offsetZ": -0.58
+      },
+      "bit7a": {
+       "offsetX": -0.1,
+       "offsetY": -0.19,
+       "offsetZ": -0.6
+      },
+      "bit7b": {
+       "offsetX": 0.48,
+       "offsetY": -0.2,
+       "offsetZ": -0.03
+      },
+      "bit8a": {
+       "offsetX": 0.36,
+       "offsetY": 0.03,
+       "offsetZ": -0.21
+      },
+      "bit8b": {
+       "offsetX": 0.03,
+       "offsetY": 0.03,
+       "offsetZ": 0.34
+      },
+      "t0": {
+       "rotationZ": -7.9,
+       "rotationY": 0.9,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": -5.0,
+       "rotationY": -3.3,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": 5.4,
+       "rotationY": 0.1,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": 1.2,
+       "rotationY": 3.9,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 8.2,
+       "rotationY": -0.9,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 108,
+     "elements": {
+      "c0": {
+       "offsetY": 0.34,
+       "offsetZ": 0.01,
+       "rotationY": 0.1,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c1": {
+       "offsetY": 0.38,
+       "offsetZ": -0.05,
+       "rotationY": 0.3,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c2": {
+       "offsetY": 0.26,
+       "offsetZ": 0.49,
+       "rotationY": 2.0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c3": {
+       "offsetY": 0.48,
+       "offsetZ": 0.49,
+       "rotationY": -2.4,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c4": {
+       "offsetY": 0.04,
+       "offsetZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c5": {
+       "offsetY": -0.05,
+       "offsetZ": -0.42,
+       "rotationY": -0.6,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c6": {
+       "offsetY": -0.07,
+       "offsetZ": -0.29,
+       "rotationY": -4.3,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c7": {
+       "offsetY": 0.15,
+       "offsetZ": 0.31,
+       "rotationY": 4.0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c8": {
+       "offsetY": -0.04,
+       "offsetZ": 0.24,
+       "rotationY": 1.6,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "bit0a": {
+       "offsetX": 0.61,
+       "offsetY": 0.28,
+       "offsetZ": -0.34
+      },
+      "bit0b": {
+       "offsetX": 0.72,
+       "offsetY": -0.06,
+       "offsetZ": -0.02
+      },
+      "bit1a": {
+       "offsetX": 0.78,
+       "offsetY": 0.2,
+       "offsetZ": -0.41
+      },
+      "bit1b": {
+       "offsetX": -0.11,
+       "offsetY": 0.01,
+       "offsetZ": -0.19
+      },
+      "bit2a": {
+       "offsetX": -0.49,
+       "offsetY": -0.11,
+       "offsetZ": 0.27
+      },
+      "bit2b": {
+       "offsetX": -0.77,
+       "offsetY": 0.03,
+       "offsetZ": -0.07
+      },
+      "bit3a": {
+       "offsetX": -0.77,
+       "offsetY": -0.1,
+       "offsetZ": 0.15
+      },
+      "bit3b": {
+       "offsetX": 0.02,
+       "offsetY": -0.26,
+       "offsetZ": 0.58
+      },
+      "bit4a": {
+       "offsetX": 0.46,
+       "offsetY": 0.28,
+       "offsetZ": -0.47
+      },
+      "bit4b": {
+       "offsetX": -0.38,
+       "offsetY": -0.28,
+       "offsetZ": 0.33
+      },
+      "bit5a": {
+       "offsetX": -0.37,
+       "offsetY": -0.22,
+       "offsetZ": -0.09
+      },
+      "bit5b": {
+       "offsetX": 0.66,
+       "offsetY": 0.19,
+       "offsetZ": -0.29
+      },
+      "bit6a": {
+       "offsetX": -0.56,
+       "offsetY": 0.25,
+       "offsetZ": 0.08
+      },
+      "bit6b": {
+       "offsetX": 0.32,
+       "offsetY": -0.25,
+       "offsetZ": -0.53
+      },
+      "bit7a": {
+       "offsetX": 0.3,
+       "offsetY": -0.04,
+       "offsetZ": -0.51
+      },
+      "bit7b": {
+       "offsetX": 0.7,
+       "offsetY": 0.08,
+       "offsetZ": 0.36
+      },
+      "bit8a": {
+       "offsetX": -0.67,
+       "offsetY": 0.21,
+       "offsetZ": -0.52
+      },
+      "bit8b": {
+       "offsetX": 0.58,
+       "offsetY": -0.03,
+       "offsetZ": -0.19
+      },
+      "t0": {
+       "rotationZ": 1.1,
+       "rotationY": 6.4,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": -4.6,
+       "rotationY": -5.6,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": 0.5,
+       "rotationY": -3.9,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": -7.8,
+       "rotationY": -5.1,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": -9.0,
+       "rotationY": -4.5,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 144,
+     "elements": {
+      "c0": {
+       "offsetY": 0.17,
+       "offsetZ": -0.21,
+       "rotationY": 2.6,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c1": {
+       "offsetY": 0.16,
+       "offsetZ": 0.0,
+       "rotationY": -3.2,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c2": {
+       "offsetY": 0.19,
+       "offsetZ": -0.53,
+       "rotationY": -2.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c3": {
+       "offsetY": 0.01,
+       "offsetZ": 0.26,
+       "rotationY": 0.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c4": {
+       "offsetY": 0.17,
+       "offsetZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c5": {
+       "offsetY": -0.06,
+       "offsetZ": 0.35,
+       "rotationY": -0.7,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c6": {
+       "offsetY": 0.09,
+       "offsetZ": 0.37,
+       "rotationY": -1.1,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c7": {
+       "offsetY": 0.09,
+       "offsetZ": 0.21,
+       "rotationY": 4.8,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c8": {
+       "offsetY": 0.03,
+       "offsetZ": 0.37,
+       "rotationY": 2.1,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "bit0a": {
+       "offsetX": -0.15,
+       "offsetY": -0.09,
+       "offsetZ": -0.53
+      },
+      "bit0b": {
+       "offsetX": -0.59,
+       "offsetY": -0.26,
+       "offsetZ": 0.29
+      },
+      "bit1a": {
+       "offsetX": -0.39,
+       "offsetY": -0.2,
+       "offsetZ": -0.5
+      },
+      "bit1b": {
+       "offsetX": 0.55,
+       "offsetY": 0.22,
+       "offsetZ": 0.2
+      },
+      "bit2a": {
+       "offsetX": -0.35,
+       "offsetY": -0.15,
+       "offsetZ": -0.25
+      },
+      "bit2b": {
+       "offsetX": -0.06,
+       "offsetY": -0.21,
+       "offsetZ": -0.07
+      },
+      "bit3a": {
+       "offsetX": -0.38,
+       "offsetY": 0.28,
+       "offsetZ": 0.57
+      },
+      "bit3b": {
+       "offsetX": 0.08,
+       "offsetY": -0.15,
+       "offsetZ": 0.56
+      },
+      "bit4a": {
+       "offsetX": -0.3,
+       "offsetY": -0.09,
+       "offsetZ": -0.6
+      },
+      "bit4b": {
+       "offsetX": -0.19,
+       "offsetY": -0.02,
+       "offsetZ": 0.0
+      },
+      "bit5a": {
+       "offsetX": -0.48,
+       "offsetY": 0.0,
+       "offsetZ": -0.59
+      },
+      "bit5b": {
+       "offsetX": -0.38,
+       "offsetY": -0.25,
+       "offsetZ": -0.12
+      },
+      "bit6a": {
+       "offsetX": -0.73,
+       "offsetY": -0.29,
+       "offsetZ": -0.23
+      },
+      "bit6b": {
+       "offsetX": -0.43,
+       "offsetY": 0.05,
+       "offsetZ": 0.04
+      },
+      "bit7a": {
+       "offsetX": 0.4,
+       "offsetY": 0.09,
+       "offsetZ": 0.26
+      },
+      "bit7b": {
+       "offsetX": 0.61,
+       "offsetY": -0.07,
+       "offsetZ": -0.21
+      },
+      "bit8a": {
+       "offsetX": 0.78,
+       "offsetY": -0.21,
+       "offsetZ": 0.27
+      },
+      "bit8b": {
+       "offsetX": 0.23,
+       "offsetY": -0.27,
+       "offsetZ": 0.4
+      },
+      "t0": {
+       "rotationZ": 7.8,
+       "rotationY": 1.9,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": 4.7,
+       "rotationY": 4.7,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": -7.2,
+       "rotationY": 0.4,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": 0.1,
+       "rotationY": 5.0,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 6.1,
+       "rotationY": 4.9,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 179,
+     "elements": {
+      "c0": {
+       "offsetY": 0.18,
+       "offsetZ": -0.38,
+       "rotationY": 1.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c1": {
+       "offsetY": 0.04,
+       "offsetZ": 0.04,
+       "rotationY": -1.3,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c2": {
+       "offsetY": 0.03,
+       "offsetZ": 0.01,
+       "rotationY": -4.6,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c3": {
+       "offsetY": 0.24,
+       "offsetZ": -0.47,
+       "rotationY": -4.1,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c4": {
+       "offsetY": 0.22,
+       "offsetZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c5": {
+       "offsetY": -0.02,
+       "offsetZ": 0.14,
+       "rotationY": 4.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c6": {
+       "offsetY": 0.12,
+       "offsetZ": -0.11,
+       "rotationY": 4.8,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c7": {
+       "offsetY": -0.08,
+       "offsetZ": 0.39,
+       "rotationY": -2.1,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c8": {
+       "offsetY": -0.05,
+       "offsetZ": -0.42,
+       "rotationY": -1.9,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "bit0a": {
+       "offsetX": -0.51,
+       "offsetY": 0.05,
+       "offsetZ": 0.17
+      },
+      "bit0b": {
+       "offsetX": -0.2,
+       "offsetY": 0.03,
+       "offsetZ": -0.52
+      },
+      "bit1a": {
+       "offsetX": -0.7,
+       "offsetY": -0.18,
+       "offsetZ": 0.22
+      },
+      "bit1b": {
+       "offsetX": -0.12,
+       "offsetY": -0.11,
+       "offsetZ": 0.1
+      },
+      "bit2a": {
+       "offsetX": -0.07,
+       "offsetY": -0.12,
+       "offsetZ": 0.35
+      },
+      "bit2b": {
+       "offsetX": 0.32,
+       "offsetY": -0.15,
+       "offsetZ": 0.09
+      },
+      "bit3a": {
+       "offsetX": 0.04,
+       "offsetY": 0.23,
+       "offsetZ": 0.28
+      },
+      "bit3b": {
+       "offsetX": -0.34,
+       "offsetY": 0.29,
+       "offsetZ": -0.46
+      },
+      "bit4a": {
+       "offsetX": -0.13,
+       "offsetY": 0.15,
+       "offsetZ": -0.42
+      },
+      "bit4b": {
+       "offsetX": -0.02,
+       "offsetY": -0.28,
+       "offsetZ": 0.2
+      },
+      "bit5a": {
+       "offsetX": 0.42,
+       "offsetY": 0.04,
+       "offsetZ": 0.45
+      },
+      "bit5b": {
+       "offsetX": -0.3,
+       "offsetY": 0.12,
+       "offsetZ": 0.11
+      },
+      "bit6a": {
+       "offsetX": 0.13,
+       "offsetY": -0.03,
+       "offsetZ": 0.41
+      },
+      "bit6b": {
+       "offsetX": 0.71,
+       "offsetY": -0.02,
+       "offsetZ": 0.2
+      },
+      "bit7a": {
+       "offsetX": -0.7,
+       "offsetY": 0.12,
+       "offsetZ": 0.18
+      },
+      "bit7b": {
+       "offsetX": 0.79,
+       "offsetY": 0.19,
+       "offsetZ": -0.26
+      },
+      "bit8a": {
+       "offsetX": -0.18,
+       "offsetY": 0.1,
+       "offsetZ": -0.57
+      },
+      "bit8b": {
+       "offsetX": -0.06,
+       "offsetY": -0.2,
+       "offsetZ": -0.46
+      },
+      "t0": {
+       "rotationZ": -8.8,
+       "rotationY": 4.0,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": -7.4,
+       "rotationY": -3.8,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": -2.2,
+       "rotationY": 5.6,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": -8.4,
+       "rotationY": -0.8,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 1.0,
+       "rotationY": 5.8,
+       "rotationX": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "frenzy",
+   "code": "frenzy",
+   "quantityframes": 60,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "c0": {
+       "offsetY": 0.64,
+       "offsetZ": 0.86,
+       "rotationY": 4.4,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c1": {
+       "offsetY": 0.76,
+       "offsetZ": -0.59,
+       "rotationY": -11.3,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c2": {
+       "offsetY": 0.15,
+       "offsetZ": -0.31,
+       "rotationY": -9.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c3": {
+       "offsetY": 0.92,
+       "offsetZ": 0.13,
+       "rotationY": 3.1,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c4": {
+       "offsetY": 0.11,
+       "offsetZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c5": {
+       "offsetY": -0.1,
+       "offsetZ": 0.65,
+       "rotationY": 6.0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c6": {
+       "offsetY": 0.23,
+       "offsetZ": 0.08,
+       "rotationY": 3.8,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c7": {
+       "offsetY": -0.06,
+       "offsetZ": 0.52,
+       "rotationY": -5.9,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c8": {
+       "offsetY": -0.05,
+       "offsetZ": -0.52,
+       "rotationY": 5.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "bit0a": {
+       "offsetX": 0.38,
+       "offsetY": 0.29,
+       "offsetZ": -0.01
+      },
+      "bit0b": {
+       "offsetX": -0.19,
+       "offsetY": -0.01,
+       "offsetZ": 0.22
+      },
+      "bit1a": {
+       "offsetX": 0.43,
+       "offsetY": 0.07,
+       "offsetZ": 0.17
+      },
+      "bit1b": {
+       "offsetX": -0.68,
+       "offsetY": -0.21,
+       "offsetZ": -0.3
+      },
+      "bit2a": {
+       "offsetX": 0.39,
+       "offsetY": -0.12,
+       "offsetZ": 0.08
+      },
+      "bit2b": {
+       "offsetX": -0.78,
+       "offsetY": -0.26,
+       "offsetZ": -0.28
+      },
+      "bit3a": {
+       "offsetX": 0.28,
+       "offsetY": 0.12,
+       "offsetZ": 0.21
+      },
+      "bit3b": {
+       "offsetX": -0.33,
+       "offsetY": 0.01,
+       "offsetZ": -0.04
+      },
+      "bit4a": {
+       "offsetX": -0.05,
+       "offsetY": -0.23,
+       "offsetZ": 0.47
+      },
+      "bit4b": {
+       "offsetX": -0.48,
+       "offsetY": 0.29,
+       "offsetZ": 0.52
+      },
+      "bit5a": {
+       "offsetX": -0.77,
+       "offsetY": -0.02,
+       "offsetZ": 0.38
+      },
+      "bit5b": {
+       "offsetX": 0.75,
+       "offsetY": -0.03,
+       "offsetZ": -0.28
+      },
+      "bit6a": {
+       "offsetX": -0.46,
+       "offsetY": 0.27,
+       "offsetZ": -0.35
+      },
+      "bit6b": {
+       "offsetX": 0.13,
+       "offsetY": -0.21,
+       "offsetZ": 0.03
+      },
+      "bit7a": {
+       "offsetX": 0.72,
+       "offsetY": -0.22,
+       "offsetZ": 0.38
+      },
+      "bit7b": {
+       "offsetX": 0.01,
+       "offsetY": 0.23,
+       "offsetZ": 0.24
+      },
+      "bit8a": {
+       "offsetX": -0.43,
+       "offsetY": 0.24,
+       "offsetZ": -0.02
+      },
+      "bit8b": {
+       "offsetX": -0.76,
+       "offsetY": -0.3,
+       "offsetZ": -0.01
+      },
+      "t0": {
+       "rotationZ": -2.4,
+       "rotationY": -7.1,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": -17.2,
+       "rotationY": -5.6,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": -8.8,
+       "rotationY": 12.2,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": -23.9,
+       "rotationY": 9.0,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 16.3,
+       "rotationY": -13.7,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 10,
+     "elements": {
+      "c0": {
+       "offsetY": 1.02,
+       "offsetZ": 0.47,
+       "rotationY": 9.6,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c1": {
+       "offsetY": 0.32,
+       "offsetZ": -0.28,
+       "rotationY": -2.6,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c2": {
+       "offsetY": 1.1,
+       "offsetZ": 0.2,
+       "rotationY": -3.3,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c3": {
+       "offsetY": 0.47,
+       "offsetZ": -0.49,
+       "rotationY": -10.8,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c4": {
+       "offsetY": 0.3,
+       "offsetZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c5": {
+       "offsetY": 0.51,
+       "offsetZ": -0.55,
+       "rotationY": -5.6,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c6": {
+       "offsetY": 0.23,
+       "offsetZ": -0.68,
+       "rotationY": -3.0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c7": {
+       "offsetY": 0.52,
+       "offsetZ": 0.85,
+       "rotationY": 7.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c8": {
+       "offsetY": 0.31,
+       "offsetZ": 0.91,
+       "rotationY": 10.6,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "bit0a": {
+       "offsetX": 0.35,
+       "offsetY": -0.27,
+       "offsetZ": 0.28
+      },
+      "bit0b": {
+       "offsetX": -0.08,
+       "offsetY": 0.15,
+       "offsetZ": 0.17
+      },
+      "bit1a": {
+       "offsetX": -0.34,
+       "offsetY": -0.27,
+       "offsetZ": 0.51
+      },
+      "bit1b": {
+       "offsetX": -0.6,
+       "offsetY": -0.02,
+       "offsetZ": -0.19
+      },
+      "bit2a": {
+       "offsetX": -0.32,
+       "offsetY": 0.14,
+       "offsetZ": 0.57
+      },
+      "bit2b": {
+       "offsetX": -0.38,
+       "offsetY": 0.09,
+       "offsetZ": -0.24
+      },
+      "bit3a": {
+       "offsetX": 0.09,
+       "offsetY": -0.06,
+       "offsetZ": -0.4
+      },
+      "bit3b": {
+       "offsetX": -0.54,
+       "offsetY": -0.18,
+       "offsetZ": 0.49
+      },
+      "bit4a": {
+       "offsetX": -0.0,
+       "offsetY": -0.17,
+       "offsetZ": 0.49
+      },
+      "bit4b": {
+       "offsetX": 0.79,
+       "offsetY": -0.03,
+       "offsetZ": -0.43
+      },
+      "bit5a": {
+       "offsetX": -0.49,
+       "offsetY": -0.25,
+       "offsetZ": -0.19
+      },
+      "bit5b": {
+       "offsetX": -0.65,
+       "offsetY": -0.16,
+       "offsetZ": -0.29
+      },
+      "bit6a": {
+       "offsetX": 0.11,
+       "offsetY": 0.23,
+       "offsetZ": 0.3
+      },
+      "bit6b": {
+       "offsetX": -0.14,
+       "offsetY": -0.05,
+       "offsetZ": 0.03
+      },
+      "bit7a": {
+       "offsetX": -0.2,
+       "offsetY": -0.1,
+       "offsetZ": -0.53
+      },
+      "bit7b": {
+       "offsetX": -0.36,
+       "offsetY": 0.28,
+       "offsetZ": -0.45
+      },
+      "bit8a": {
+       "offsetX": 0.01,
+       "offsetY": 0.08,
+       "offsetZ": 0.44
+      },
+      "bit8b": {
+       "offsetX": -0.45,
+       "offsetY": -0.14,
+       "offsetZ": -0.3
+      },
+      "t0": {
+       "rotationZ": -4.8,
+       "rotationY": -1.9,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": 21.8,
+       "rotationY": 12.6,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": 17.9,
+       "rotationY": -17.2,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": -22.5,
+       "rotationY": 7.5,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 19.0,
+       "rotationY": -1.0,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 20,
+     "elements": {
+      "c0": {
+       "offsetY": 0.65,
+       "offsetZ": -1.1,
+       "rotationY": -2.6,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c1": {
+       "offsetY": 1.02,
+       "offsetZ": 0.72,
+       "rotationY": 8.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c2": {
+       "offsetY": 1.07,
+       "offsetZ": -0.55,
+       "rotationY": -9.4,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c3": {
+       "offsetY": 0.17,
+       "offsetZ": 0.05,
+       "rotationY": 4.4,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c4": {
+       "offsetY": 0.38,
+       "offsetZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c5": {
+       "offsetY": 0.4,
+       "offsetZ": -0.09,
+       "rotationY": 1.2,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c6": {
+       "offsetY": -0.07,
+       "offsetZ": 0.62,
+       "rotationY": -6.4,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c7": {
+       "offsetY": 0.5,
+       "offsetZ": 0.32,
+       "rotationY": -4.7,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c8": {
+       "offsetY": -0.02,
+       "offsetZ": -0.55,
+       "rotationY": 3.3,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "bit0a": {
+       "offsetX": -0.62,
+       "offsetY": -0.26,
+       "offsetZ": 0.03
+      },
+      "bit0b": {
+       "offsetX": 0.13,
+       "offsetY": -0.07,
+       "offsetZ": -0.33
+      },
+      "bit1a": {
+       "offsetX": 0.16,
+       "offsetY": -0.29,
+       "offsetZ": -0.24
+      },
+      "bit1b": {
+       "offsetX": -0.06,
+       "offsetY": 0.28,
+       "offsetZ": 0.17
+      },
+      "bit2a": {
+       "offsetX": 0.61,
+       "offsetY": -0.01,
+       "offsetZ": -0.32
+      },
+      "bit2b": {
+       "offsetX": -0.4,
+       "offsetY": 0.28,
+       "offsetZ": 0.25
+      },
+      "bit3a": {
+       "offsetX": -0.31,
+       "offsetY": -0.29,
+       "offsetZ": -0.0
+      },
+      "bit3b": {
+       "offsetX": 0.28,
+       "offsetY": -0.05,
+       "offsetZ": -0.29
+      },
+      "bit4a": {
+       "offsetX": 0.27,
+       "offsetY": 0.26,
+       "offsetZ": -0.33
+      },
+      "bit4b": {
+       "offsetX": -0.75,
+       "offsetY": -0.1,
+       "offsetZ": -0.1
+      },
+      "bit5a": {
+       "offsetX": 0.29,
+       "offsetY": -0.18,
+       "offsetZ": 0.36
+      },
+      "bit5b": {
+       "offsetX": 0.38,
+       "offsetY": 0.0,
+       "offsetZ": -0.35
+      },
+      "bit6a": {
+       "offsetX": 0.75,
+       "offsetY": -0.11,
+       "offsetZ": 0.38
+      },
+      "bit6b": {
+       "offsetX": -0.43,
+       "offsetY": -0.17,
+       "offsetZ": 0.31
+      },
+      "bit7a": {
+       "offsetX": -0.33,
+       "offsetY": 0.27,
+       "offsetZ": -0.01
+      },
+      "bit7b": {
+       "offsetX": -0.5,
+       "offsetY": -0.17,
+       "offsetZ": -0.1
+      },
+      "bit8a": {
+       "offsetX": 0.26,
+       "offsetY": 0.27,
+       "offsetZ": -0.42
+      },
+      "bit8b": {
+       "offsetX": -0.17,
+       "offsetY": -0.17,
+       "offsetZ": 0.57
+      },
+      "t0": {
+       "rotationZ": -17.2,
+       "rotationY": -16.1,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": -21.1,
+       "rotationY": -3.8,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": 19.1,
+       "rotationY": 13.8,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": 11.2,
+       "rotationY": 17.9,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 20.7,
+       "rotationY": -6.1,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 30,
+     "elements": {
+      "c0": {
+       "offsetY": 0.2,
+       "offsetZ": 0.96,
+       "rotationY": 5.9,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c1": {
+       "offsetY": 0.04,
+       "offsetZ": 0.36,
+       "rotationY": -2.9,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c2": {
+       "offsetY": 0.41,
+       "offsetZ": -0.37,
+       "rotationY": -7.9,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c3": {
+       "offsetY": 0.0,
+       "offsetZ": -0.48,
+       "rotationY": -3.6,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c4": {
+       "offsetY": 0.02,
+       "offsetZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c5": {
+       "offsetY": 0.03,
+       "offsetZ": -0.32,
+       "rotationY": 7.7,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c6": {
+       "offsetY": 0.43,
+       "offsetZ": -0.15,
+       "rotationY": -10.8,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c7": {
+       "offsetY": 0.21,
+       "offsetZ": -0.28,
+       "rotationY": 10.1,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c8": {
+       "offsetY": 0.03,
+       "offsetZ": -0.3,
+       "rotationY": 9.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "bit0a": {
+       "offsetX": -0.14,
+       "offsetY": 0.19,
+       "offsetZ": 0.32
+      },
+      "bit0b": {
+       "offsetX": -0.73,
+       "offsetY": -0.28,
+       "offsetZ": -0.52
+      },
+      "bit1a": {
+       "offsetX": 0.67,
+       "offsetY": -0.15,
+       "offsetZ": 0.3
+      },
+      "bit1b": {
+       "offsetX": 0.64,
+       "offsetY": -0.1,
+       "offsetZ": -0.27
+      },
+      "bit2a": {
+       "offsetX": 0.73,
+       "offsetY": 0.07,
+       "offsetZ": -0.29
+      },
+      "bit2b": {
+       "offsetX": 0.35,
+       "offsetY": -0.11,
+       "offsetZ": -0.27
+      },
+      "bit3a": {
+       "offsetX": -0.79,
+       "offsetY": 0.15,
+       "offsetZ": 0.5
+      },
+      "bit3b": {
+       "offsetX": 0.21,
+       "offsetY": 0.27,
+       "offsetZ": -0.57
+      },
+      "bit4a": {
+       "offsetX": -0.43,
+       "offsetY": -0.01,
+       "offsetZ": 0.55
+      },
+      "bit4b": {
+       "offsetX": 0.73,
+       "offsetY": -0.07,
+       "offsetZ": -0.3
+      },
+      "bit5a": {
+       "offsetX": -0.11,
+       "offsetY": -0.0,
+       "offsetZ": 0.51
+      },
+      "bit5b": {
+       "offsetX": -0.51,
+       "offsetY": 0.18,
+       "offsetZ": 0.29
+      },
+      "bit6a": {
+       "offsetX": 0.52,
+       "offsetY": 0.16,
+       "offsetZ": 0.13
+      },
+      "bit6b": {
+       "offsetX": -0.28,
+       "offsetY": -0.11,
+       "offsetZ": -0.17
+      },
+      "bit7a": {
+       "offsetX": 0.45,
+       "offsetY": -0.25,
+       "offsetZ": -0.36
+      },
+      "bit7b": {
+       "offsetX": 0.4,
+       "offsetY": -0.15,
+       "offsetZ": -0.52
+      },
+      "bit8a": {
+       "offsetX": -0.75,
+       "offsetY": 0.03,
+       "offsetZ": -0.21
+      },
+      "bit8b": {
+       "offsetX": 0.77,
+       "offsetY": 0.23,
+       "offsetZ": 0.59
+      },
+      "t0": {
+       "rotationZ": -11.3,
+       "rotationY": -15.0,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": -19.4,
+       "rotationY": -0.1,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": 10.1,
+       "rotationY": -1.9,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": -12.8,
+       "rotationY": -3.0,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 5.8,
+       "rotationY": 6.3,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 40,
+     "elements": {
+      "c0": {
+       "offsetY": 0.82,
+       "offsetZ": 0.76,
+       "rotationY": 3.9,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c1": {
+       "offsetY": 0.13,
+       "offsetZ": 0.75,
+       "rotationY": -4.9,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c2": {
+       "offsetY": 0.62,
+       "offsetZ": -0.28,
+       "rotationY": 5.7,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c3": {
+       "offsetY": 0.22,
+       "offsetZ": -0.56,
+       "rotationY": -6.1,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c4": {
+       "offsetY": 0.5,
+       "offsetZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c5": {
+       "offsetY": 0.11,
+       "offsetZ": -0.23,
+       "rotationY": 11.8,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c6": {
+       "offsetY": 0.23,
+       "offsetZ": -0.59,
+       "rotationY": 7.4,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c7": {
+       "offsetY": 0.32,
+       "offsetZ": 1.08,
+       "rotationY": -9.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c8": {
+       "offsetY": 0.21,
+       "offsetZ": 0.7,
+       "rotationY": 8.2,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "bit0a": {
+       "offsetX": -0.74,
+       "offsetY": -0.12,
+       "offsetZ": -0.46
+      },
+      "bit0b": {
+       "offsetX": -0.5,
+       "offsetY": 0.28,
+       "offsetZ": 0.1
+      },
+      "bit1a": {
+       "offsetX": 0.69,
+       "offsetY": -0.08,
+       "offsetZ": 0.44
+      },
+      "bit1b": {
+       "offsetX": -0.08,
+       "offsetY": -0.14,
+       "offsetZ": 0.33
+      },
+      "bit2a": {
+       "offsetX": 0.71,
+       "offsetY": -0.24,
+       "offsetZ": 0.12
+      },
+      "bit2b": {
+       "offsetX": 0.19,
+       "offsetY": -0.17,
+       "offsetZ": -0.16
+      },
+      "bit3a": {
+       "offsetX": -0.57,
+       "offsetY": -0.18,
+       "offsetZ": -0.29
+      },
+      "bit3b": {
+       "offsetX": 0.16,
+       "offsetY": 0.09,
+       "offsetZ": -0.36
+      },
+      "bit4a": {
+       "offsetX": -0.78,
+       "offsetY": -0.1,
+       "offsetZ": 0.21
+      },
+      "bit4b": {
+       "offsetX": -0.5,
+       "offsetY": -0.11,
+       "offsetZ": -0.36
+      },
+      "bit5a": {
+       "offsetX": 0.47,
+       "offsetY": 0.03,
+       "offsetZ": -0.52
+      },
+      "bit5b": {
+       "offsetX": -0.64,
+       "offsetY": -0.06,
+       "offsetZ": 0.06
+      },
+      "bit6a": {
+       "offsetX": 0.22,
+       "offsetY": -0.25,
+       "offsetZ": -0.4
+      },
+      "bit6b": {
+       "offsetX": 0.31,
+       "offsetY": -0.05,
+       "offsetZ": -0.26
+      },
+      "bit7a": {
+       "offsetX": -0.31,
+       "offsetY": 0.27,
+       "offsetZ": -0.23
+      },
+      "bit7b": {
+       "offsetX": 0.11,
+       "offsetY": -0.09,
+       "offsetZ": -0.1
+      },
+      "bit8a": {
+       "offsetX": 0.58,
+       "offsetY": 0.3,
+       "offsetZ": -0.16
+      },
+      "bit8b": {
+       "offsetX": -0.48,
+       "offsetY": 0.14,
+       "offsetZ": -0.36
+      },
+      "t0": {
+       "rotationZ": -23.7,
+       "rotationY": 14.5,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": -3.7,
+       "rotationY": 11.5,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": -4.5,
+       "rotationY": 13.8,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": -1.9,
+       "rotationY": -12.1,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": -23.3,
+       "rotationY": 1.9,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 50,
+     "elements": {
+      "c0": {
+       "offsetY": 0.7,
+       "offsetZ": 0.9,
+       "rotationY": -9.9,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c1": {
+       "offsetY": 0.68,
+       "offsetZ": -0.28,
+       "rotationY": 0.1,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c2": {
+       "offsetY": 0.16,
+       "offsetZ": -0.48,
+       "rotationY": 0.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c3": {
+       "offsetY": 1.02,
+       "offsetZ": -0.86,
+       "rotationY": -0.2,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c4": {
+       "offsetY": 0.12,
+       "offsetZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c5": {
+       "offsetY": -0.02,
+       "offsetZ": 0.97,
+       "rotationY": 11.4,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c6": {
+       "offsetY": 0.21,
+       "offsetZ": -0.98,
+       "rotationY": 10.2,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c7": {
+       "offsetY": 0.15,
+       "offsetZ": 0.89,
+       "rotationY": 2.9,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c8": {
+       "offsetY": 0.44,
+       "offsetZ": -0.75,
+       "rotationY": 6.9,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "bit0a": {
+       "offsetX": -0.15,
+       "offsetY": 0.21,
+       "offsetZ": 0.4
+      },
+      "bit0b": {
+       "offsetX": -0.51,
+       "offsetY": -0.17,
+       "offsetZ": -0.12
+      },
+      "bit1a": {
+       "offsetX": 0.03,
+       "offsetY": -0.07,
+       "offsetZ": -0.45
+      },
+      "bit1b": {
+       "offsetX": -0.4,
+       "offsetY": 0.13,
+       "offsetZ": 0.48
+      },
+      "bit2a": {
+       "offsetX": -0.73,
+       "offsetY": 0.04,
+       "offsetZ": 0.31
+      },
+      "bit2b": {
+       "offsetX": -0.74,
+       "offsetY": 0.2,
+       "offsetZ": -0.46
+      },
+      "bit3a": {
+       "offsetX": 0.16,
+       "offsetY": 0.03,
+       "offsetZ": 0.15
+      },
+      "bit3b": {
+       "offsetX": -0.31,
+       "offsetY": -0.05,
+       "offsetZ": 0.1
+      },
+      "bit4a": {
+       "offsetX": -0.12,
+       "offsetY": 0.1,
+       "offsetZ": -0.06
+      },
+      "bit4b": {
+       "offsetX": -0.1,
+       "offsetY": -0.29,
+       "offsetZ": 0.14
+      },
+      "bit5a": {
+       "offsetX": -0.02,
+       "offsetY": -0.16,
+       "offsetZ": 0.32
+      },
+      "bit5b": {
+       "offsetX": 0.45,
+       "offsetY": -0.03,
+       "offsetZ": -0.38
+      },
+      "bit6a": {
+       "offsetX": -0.04,
+       "offsetY": -0.24,
+       "offsetZ": -0.45
+      },
+      "bit6b": {
+       "offsetX": -0.11,
+       "offsetY": -0.24,
+       "offsetZ": -0.07
+      },
+      "bit7a": {
+       "offsetX": 0.02,
+       "offsetY": -0.28,
+       "offsetZ": 0.16
+      },
+      "bit7b": {
+       "offsetX": -0.67,
+       "offsetY": 0.14,
+       "offsetZ": 0.33
+      },
+      "bit8a": {
+       "offsetX": 0.02,
+       "offsetY": -0.27,
+       "offsetZ": 0.0
+      },
+      "bit8b": {
+       "offsetX": -0.2,
+       "offsetY": 0.27,
+       "offsetZ": -0.44
+      },
+      "t0": {
+       "rotationZ": 17.1,
+       "rotationY": 17.9,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": 11.1,
+       "rotationY": 11.3,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": -14.7,
+       "rotationY": 17.3,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": -0.4,
+       "rotationY": 16.4,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 20.0,
+       "rotationY": -12.1,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 59,
+     "elements": {
+      "c0": {
+       "offsetY": 0.64,
+       "offsetZ": 0.86,
+       "rotationY": 4.4,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c1": {
+       "offsetY": 0.76,
+       "offsetZ": -0.59,
+       "rotationY": -11.3,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c2": {
+       "offsetY": 0.15,
+       "offsetZ": -0.31,
+       "rotationY": -9.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c3": {
+       "offsetY": 0.92,
+       "offsetZ": 0.13,
+       "rotationY": 3.1,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c4": {
+       "offsetY": 0.11,
+       "offsetZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c5": {
+       "offsetY": -0.1,
+       "offsetZ": 0.65,
+       "rotationY": 6.0,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c6": {
+       "offsetY": 0.23,
+       "offsetZ": 0.08,
+       "rotationY": 3.8,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c7": {
+       "offsetY": -0.06,
+       "offsetZ": 0.52,
+       "rotationY": -5.9,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "c8": {
+       "offsetY": -0.05,
+       "offsetZ": -0.52,
+       "rotationY": 5.5,
+       "rotationX": 0,
+       "rotationZ": 0,
+       "offsetX": 0
+      },
+      "bit0a": {
+       "offsetX": 0.38,
+       "offsetY": 0.29,
+       "offsetZ": -0.01
+      },
+      "bit0b": {
+       "offsetX": -0.19,
+       "offsetY": -0.01,
+       "offsetZ": 0.22
+      },
+      "bit1a": {
+       "offsetX": 0.43,
+       "offsetY": 0.07,
+       "offsetZ": 0.17
+      },
+      "bit1b": {
+       "offsetX": -0.68,
+       "offsetY": -0.21,
+       "offsetZ": -0.3
+      },
+      "bit2a": {
+       "offsetX": 0.39,
+       "offsetY": -0.12,
+       "offsetZ": 0.08
+      },
+      "bit2b": {
+       "offsetX": -0.78,
+       "offsetY": -0.26,
+       "offsetZ": -0.28
+      },
+      "bit3a": {
+       "offsetX": 0.28,
+       "offsetY": 0.12,
+       "offsetZ": 0.21
+      },
+      "bit3b": {
+       "offsetX": -0.33,
+       "offsetY": 0.01,
+       "offsetZ": -0.04
+      },
+      "bit4a": {
+       "offsetX": -0.05,
+       "offsetY": -0.23,
+       "offsetZ": 0.47
+      },
+      "bit4b": {
+       "offsetX": -0.48,
+       "offsetY": 0.29,
+       "offsetZ": 0.52
+      },
+      "bit5a": {
+       "offsetX": -0.77,
+       "offsetY": -0.02,
+       "offsetZ": 0.38
+      },
+      "bit5b": {
+       "offsetX": 0.75,
+       "offsetY": -0.03,
+       "offsetZ": -0.28
+      },
+      "bit6a": {
+       "offsetX": -0.46,
+       "offsetY": 0.27,
+       "offsetZ": -0.35
+      },
+      "bit6b": {
+       "offsetX": 0.13,
+       "offsetY": -0.21,
+       "offsetZ": 0.03
+      },
+      "bit7a": {
+       "offsetX": 0.72,
+       "offsetY": -0.22,
+       "offsetZ": 0.38
+      },
+      "bit7b": {
+       "offsetX": 0.01,
+       "offsetY": 0.23,
+       "offsetZ": 0.24
+      },
+      "bit8a": {
+       "offsetX": -0.43,
+       "offsetY": 0.24,
+       "offsetZ": -0.02
+      },
+      "bit8b": {
+       "offsetX": -0.76,
+       "offsetY": -0.3,
+       "offsetZ": -0.01
+      },
+      "t0": {
+       "rotationZ": -2.4,
+       "rotationY": -7.1,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": -17.2,
+       "rotationY": -5.6,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": -8.8,
+       "rotationY": 12.2,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": -23.9,
+       "rotationY": 9.0,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 16.3,
+       "rotationY": -13.7,
+       "rotationX": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "walk",
+   "code": "walk",
+   "quantityframes": 40,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "c0": {
+       "rotationY": 0.0,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c1": {
+       "rotationY": 11.7,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c2": {
+       "rotationY": 14.6,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c3": {
+       "rotationY": 6.4,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c5": {
+       "rotationY": -14.7,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c6": {
+       "rotationY": -11.6,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c7": {
+       "rotationY": 0.3,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c8": {
+       "rotationY": 11.9,
+       "rotationX": 0,
+       "rotationZ": 0
+      }
+     }
+    },
+    {
+     "frame": 10,
+     "elements": {
+      "c0": {
+       "rotationY": 15.0,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c1": {
+       "rotationY": 9.3,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c2": {
+       "rotationY": -3.4,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c3": {
+       "rotationY": -13.6,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c5": {
+       "rotationY": -3.2,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c6": {
+       "rotationY": 9.5,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c7": {
+       "rotationY": 15.0,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c8": {
+       "rotationY": 9.1,
+       "rotationX": 0,
+       "rotationZ": 0
+      }
+     }
+    },
+    {
+     "frame": 20,
+     "elements": {
+      "c0": {
+       "rotationY": 0.0,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c1": {
+       "rotationY": -11.7,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c2": {
+       "rotationY": -14.6,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c3": {
+       "rotationY": -6.4,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c5": {
+       "rotationY": 14.7,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c6": {
+       "rotationY": 11.6,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c7": {
+       "rotationY": -0.3,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c8": {
+       "rotationY": -11.9,
+       "rotationX": 0,
+       "rotationZ": 0
+      }
+     }
+    },
+    {
+     "frame": 30,
+     "elements": {
+      "c0": {
+       "rotationY": -15.0,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c1": {
+       "rotationY": -9.3,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c2": {
+       "rotationY": 3.4,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c3": {
+       "rotationY": 13.6,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c5": {
+       "rotationY": 3.2,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c6": {
+       "rotationY": -9.5,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c7": {
+       "rotationY": -15.0,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c8": {
+       "rotationY": -9.1,
+       "rotationX": 0,
+       "rotationZ": 0
+      }
+     }
+    },
+    {
+     "frame": 39,
+     "elements": {
+      "c0": {
+       "rotationY": -0.0,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c1": {
+       "rotationY": 11.7,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c2": {
+       "rotationY": 14.6,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c3": {
+       "rotationY": 6.4,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c5": {
+       "rotationY": -14.7,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c6": {
+       "rotationY": -11.6,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c7": {
+       "rotationY": 0.3,
+       "rotationX": 0,
+       "rotationZ": 0
+      },
+      "c8": {
+       "rotationY": 11.9,
+       "rotationX": 0,
+       "rotationZ": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "lash",
+   "code": "lash",
+   "quantityframes": 27,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Stop",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "t0": {
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 8,
+     "elements": {
+      "t0": {
+       "rotationZ": -34,
+       "rotationY": 8,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": -34,
+       "rotationY": 8,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": -34,
+       "rotationY": 8,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": -34,
+       "rotationY": 8,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": -34,
+       "rotationY": 8,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 13,
+     "elements": {
+      "t0": {
+       "rotationZ": 26,
+       "rotationY": -4,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": 26,
+       "rotationY": -4,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": 26,
+       "rotationY": -4,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": 26,
+       "rotationY": -4,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 26,
+       "rotationY": -4,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 18,
+     "elements": {
+      "t0": {
+       "rotationZ": 20,
+       "rotationY": 0,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": 20,
+       "rotationY": 0,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": 20,
+       "rotationY": 0,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": 20,
+       "rotationY": 0,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 20,
+       "rotationY": 0,
+       "rotationX": 0
+      }
+     }
+    },
+    {
+     "frame": 26,
+     "elements": {
+      "t0": {
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0
+      },
+      "t1": {
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0
+      },
+      "t2": {
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0
+      },
+      "t3": {
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0
+      },
+      "t4": {
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "die",
+   "code": "die",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Hold",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "c0": {
+       "offsetY": 0,
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c1": {
+       "offsetY": 0,
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c2": {
+       "offsetY": 0,
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c3": {
+       "offsetY": 0,
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c4": {
+       "offsetY": 0,
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c5": {
+       "offsetY": 0,
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c6": {
+       "offsetY": 0,
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c7": {
+       "offsetY": 0,
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c8": {
+       "offsetY": 0,
+       "rotationZ": 0,
+       "rotationY": 0,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 29,
+     "elements": {
+      "c0": {
+       "offsetY": -0.9,
+       "rotationZ": 24,
+       "rotationY": 34,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c1": {
+       "offsetY": -0.9,
+       "rotationZ": -24,
+       "rotationY": -34,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c2": {
+       "offsetY": -0.9,
+       "rotationZ": 24,
+       "rotationY": 34,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c3": {
+       "offsetY": -0.9,
+       "rotationZ": -24,
+       "rotationY": -34,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c5": {
+       "offsetY": -0.2,
+       "rotationZ": -24,
+       "rotationY": -34,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c6": {
+       "offsetY": -0.2,
+       "rotationZ": 24,
+       "rotationY": 34,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c7": {
+       "offsetY": -0.2,
+       "rotationZ": -24,
+       "rotationY": -34,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c8": {
+       "offsetY": -0.2,
+       "rotationZ": 24,
+       "rotationY": 34,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "c4": {
+       "offsetY": -0.6,
+       "rotationZ": 0,
+       "rotationY": 20,
+       "rotationX": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

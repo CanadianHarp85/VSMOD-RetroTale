@@ -1,0 +1,221 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "canes": "retrotale:block/shifted/voidbramble1"
+ },
+ "elements": [
+  {
+   "name": "a",
+   "from": [
+    -1,
+    0,
+    8
+   ],
+   "to": [
+    17,
+    17,
+    8
+   ],
+   "rotationOrigin": [
+    8,
+    0,
+    8
+   ],
+   "rotationY": 45,
+   "rotationX": 0,
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#canes",
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ],
+     "windMode": [
+      2,
+      2,
+      0,
+      0
+     ]
+    },
+    "south": {
+     "texture": "#canes",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "windMode": [
+      2,
+      2,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "b",
+   "from": [
+    -1,
+    0,
+    8
+   ],
+   "to": [
+    17,
+    17,
+    8
+   ],
+   "rotationOrigin": [
+    8,
+    0,
+    8
+   ],
+   "rotationY": -45,
+   "rotationX": 0,
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#canes",
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ],
+     "windMode": [
+      2,
+      2,
+      0,
+      0
+     ]
+    },
+    "south": {
+     "texture": "#canes",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "windMode": [
+      2,
+      2,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "c",
+   "from": [
+    -1,
+    0,
+    4
+   ],
+   "to": [
+    17,
+    17,
+    4
+   ],
+   "rotationOrigin": [
+    8,
+    0,
+    8
+   ],
+   "rotationY": 10,
+   "rotationX": 14,
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#canes",
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ],
+     "windMode": [
+      2,
+      2,
+      0,
+      0
+     ]
+    },
+    "south": {
+     "texture": "#canes",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "windMode": [
+      2,
+      2,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "d",
+   "from": [
+    -1,
+    0,
+    12
+   ],
+   "to": [
+    17,
+    17,
+    12
+   ],
+   "rotationOrigin": [
+    8,
+    0,
+    8
+   ],
+   "rotationY": 98,
+   "rotationX": -14,
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#canes",
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ],
+     "windMode": [
+      2,
+      2,
+      0,
+      0
+     ]
+    },
+    "south": {
+     "texture": "#canes",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "windMode": [
+      2,
+      2,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ]
+}

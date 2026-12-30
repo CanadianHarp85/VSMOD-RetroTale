@@ -45,15 +45,25 @@ internal static class Senses
         return (view.X * way.X + view.Y * way.Y + view.Z * way.Z) / length > .5 && ResoluteGuardians.ClearLine(player, self);
     }
 
-    /// <summary>Steers a walking creature straight at a point. The physics step height carries it over single blocks.</summary>
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<EntityAgent, object> steered = new();
+
+    /// <summary>
+    /// Walks a creature straight at a point for one tick, at the speed an AI task would. The physics step height carries it
+    /// over single blocks. Call <see cref="Rest"/> at the start of every tick, or it keeps going.
+    /// </summary>
     internal static void Walk(EntityAgent self, Vec3d to, double speed)
     {
         double dx = to.X - self.Pos.X, dz = to.Z - self.Pos.Z, distance = Math.Sqrt(dx * dx + dz * dz);
         if (distance < .05) return;
         self.Pos.Yaw = (float)Math.Atan2(dx, dz);
-        self.Pos.Motion.X = speed * dx / distance;
-        self.Pos.Motion.Z = speed * dz / distance;
+        self.Controls.WalkVector.Set(speed * dx / distance, 0, speed * dz / distance);
+        steered.AddOrUpdate(self, self);
         if (self.OnGround && self.CollidedHorizontally) self.Pos.Motion.Y = .14;
+    }
+
+    internal static void Rest(EntityAgent self)
+    {
+        if (steered.Remove(self)) self.Controls.WalkVector.Set(0, 0, 0);
     }
 
     internal static void Animate(Entity self, string code, bool on)
@@ -163,6 +173,7 @@ public sealed class EntitySod : EntityAgent
 
     public override void OnGameTick(float dt)
     {
+        Senses.Rest(this);
         base.OnGameTick(dt);
         if (World.Side != EnumAppSide.Server || !Alive) return;
         var player = Senses.Player(this, 9, 3) ?? World.GetNearestEntity(Pos.XYZ, 9, 3,
@@ -212,6 +223,7 @@ public sealed class EntityFwick : EntityAgent
 
     public override void OnGameTick(float dt)
     {
+        Senses.Rest(this);
         base.OnGameTick(dt);
         if (World.Side != EnumAppSide.Server || !Alive) return;
         if (meal != null)
@@ -339,6 +351,7 @@ public sealed class EntitySpinyTiollic : EntityAgent
 
     public override void OnGameTick(float dt)
     {
+        Senses.Rest(this);
         base.OnGameTick(dt);
         if (World.Side != EnumAppSide.Server || !Alive) return;
         time += dt;

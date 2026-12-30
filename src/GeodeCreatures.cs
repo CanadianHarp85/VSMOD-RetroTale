@@ -113,6 +113,7 @@ public sealed class EntityOrelet : EntityAgent
 
     public override void OnGameTick(float dt)
     {
+        Senses.Rest(this);
         base.OnGameTick(dt);
         if (World.Side != EnumAppSide.Server || !Alive) return;
         var player = Senses.Player(this, 6.5f, 4);

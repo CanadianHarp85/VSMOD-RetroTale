@@ -35,5 +35,8 @@
   "meteoric-iron-ingot": [{ "code": "game:ingot-meteoriciron", "class": "item" }],
   "basalt": [{ "code": "game:rock-basalt", "class": "block" }],
   "obsidian": [{ "code": "game:rock-obsidian", "class": "block" }, { "code": "game:stone-obsidian", "class": "item" }],
-  "iron-ingot": [{ "code": "game:ingot-iron", "class": "item" }]
+  "iron-ingot": [{ "code": "game:ingot-iron", "class": "item" }],
+  "gravel": [{"code": "game:gravel-*", "class": "block"}],
+  "fern": [{"code": "game:fern-*", "class": "block"}, {"code": "game:tallfern", "class": "block"}],
+  "stick": [{"code": "game:stick", "class": "item"}]
 }

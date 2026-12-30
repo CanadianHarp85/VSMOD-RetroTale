@@ -153,6 +153,13 @@
 
 ## 0.14.0
 
-- Canaglia's recipe (8 charcoal, 4 obsidian, 4 iron ingots) and its 40 minute visit are provisional: the user's text gives neither. Both are in destinations.json.
+- Canaglia's recipe is the user's (0.15.0): 6 charcoal, 2 basalt, 2 obsidian, 4 iron, 2 meteoric iron. Its 40 minute visit is provisional.
 - Pillars must stay crossable: the deck, islands and pillars were checked with jumps of at most three empty blocks and one block up.
 - The Embergloss's ingot chances are provisional.
+
+## 0.15.0
+
+- Shifted's recipe (8 gravel, 4 ferns, 4 sticks) and 40 minute visit are provisional.
+- The user's text names "the voidbramble" but no such block existed, so it is a new block mixed with the Void Tangle's Tanglewood.
+- "Unless you use range" is read as any projectile hit. The Lycuv splits into five, and the last of the five to die drops the Mutant Factor.
+- The Mutant Factor never becomes a Terrorist or Fearmonger Factor, since those are the crafted top of the Terror line.

@@ -247,5 +247,16 @@
   "entity-embergloss": "Embergloss",
   "entity-retrotale:embergloss": "Embergloss",
   "item-creature-embergloss": "Embergloss",
-  "block-magma": "Magma"
+  "block-magma": "Magma",
+  "entity-lycuv": "Lycuv",
+  "entity-retrotale:lycuv": "Lycuv",
+  "item-creature-lycuv": "Lycuv",
+  "block-voidbramble": "Voidbramble",
+  "blockdesc-voidbramble": "Thorny canes from the Void. They slow and scratch anything that pushes through.",
+  "item-mutant-factor": "Mutant Factor",
+  "itemdesc-mutant-factor": "It watches you kill, in your hand or in a weapon. After 6 to 14 kills it settles into another Factor.",
+  "mutant-factor-progress": "Kills watched: {0}",
+  "mutant-factor-settled": "The Mutant Factor has settled. It is now a {0}.",
+  "factor-mutant-normal": "Mutant Factor: becomes another Factor after 6 to 14 kills with this weapon",
+  "factor-mutant-husk": "Mutant Factor: becomes another Factor after 6 to 14 kills with this weapon"
 }

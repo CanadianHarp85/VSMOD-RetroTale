@@ -1,0 +1,110 @@
+{
+ "code": "lycuv",
+ "class": "RetroTaleLycuv",
+ "tags": [
+  "habitat-land"
+ ],
+ "weight": 300,
+ "hitboxSize": {
+  "x": 1,
+  "y": 0.9
+ },
+ "deadHitboxSize": {
+  "x": 1,
+  "y": 0.6
+ },
+ "eyeHeight": 0.7,
+ "drops": [
+  {
+   "type": "item",
+   "code": "retrotale:mutant-factor",
+   "quantity": {
+    "avg": 1,
+    "var": 0
+   }
+  }
+ ],
+ "client": {
+  "renderer": "Shape",
+  "size": 1,
+  "shape": {
+   "base": "retrotale:entity/creature/lycuv"
+  },
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 2.1
+   },
+   {
+    "code": "interpolateposition"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "blendMode": "Average",
+    "weight": 1,
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   },
+   {
+    "code": "walk",
+    "animation": "walk",
+    "blendMode": "Average",
+    "weight": 2
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "blendMode": "Average",
+    "weight": 12,
+    "triggeredBy": {
+     "onControls": [
+      "dead"
+     ]
+    }
+   },
+   {
+    "code": "frenzy",
+    "animation": "frenzy",
+    "blendMode": "Average",
+    "weight": 4
+   },
+   {
+    "code": "lash",
+    "animation": "lash",
+    "blendMode": "Average",
+    "weight": 14
+   }
+  ]
+ },
+ "server": {
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 2.1
+   },
+   {
+    "code": "health",
+    "currenthealth": 90,
+    "maxhealth": 90
+   },
+   {
+    "code": "deaddecay",
+    "hoursToDecay": 24
+   }
+  ]
+ },
+ "sounds": {
+  "hurt": "game:block/glass",
+  "death": "game:block/glass"
+ }
+}

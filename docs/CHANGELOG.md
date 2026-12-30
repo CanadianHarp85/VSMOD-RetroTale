@@ -1,5 +1,14 @@
 # RetroTale changelog
 
+## 0.15.0
+
+- Add Shifted, rolling gravel hills with no grass, buried under ferns, reeds, bamboo and fern trees, with large thickets of Voidbramble. Dial it with 8 gravel, 4 ferns and 4 sticks. A visit lasts 40 minutes and ore is 50% more common.
+- Add Voidbramble, a tangle of thorny canes that slows and scratches anything pushing through it. Fungal creatures and Lycuvs pass unharmed.
+- Add the Lycuv, a chain of bright shifting cubes smaller than a block. Hurt it and it doubles in size every second for three seconds, up to nearly 16 blocks long. It gives up at 16 blocks. A ranged hit splits it into five smaller ones that chase for 70 blocks.
+- Add the Mutant Factor. It counts kills in the hand or in a Hephaestus Technique weapon, and settles into another Factor after 6 to 14 of them.
+- Dial Canaglia with 6 charcoal, 2 basalt, 2 obsidian, 4 iron ingots and 2 meteoric iron ingots.
+- Fix Sods, Fwicks, Orelets and Spiny Tiollics walking at a fraction of their intended speed.
+
 ## 0.14.0
 
 - Add Canaglia, a lake of lava crossed by jumping between basalt and obsidian pillars, with lavafalls, magma and burnt ruins full of ember blocks. Three links in four are underground and one is on the surface. Ore is 50% more common than usual.

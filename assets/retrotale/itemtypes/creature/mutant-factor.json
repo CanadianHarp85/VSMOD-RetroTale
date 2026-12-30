@@ -1,0 +1,23 @@
+{
+ "code": "mutant-factor",
+ "maxstacksize": 1,
+ "texture": {
+  "base": "retrotale:item/creature/mutant-factor"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "items": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "class": "RetroTaleMutantFactor",
+ "attributes": {
+  "hephtechFactor": "mutant",
+  "hephtechFactorText": "retrotale:factor-mutant"
+ }
+}
