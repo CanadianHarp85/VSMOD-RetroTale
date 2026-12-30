@@ -1,0 +1,21 @@
+{
+ "ingredientPattern": "U,L",
+ "width": 1,
+ "height": 2,
+ "shapeless": true,
+ "ingredients": {
+  "U": {
+   "type": "item",
+   "code": "retrotale:terror-factor-upper"
+  },
+  "L": {
+   "type": "item",
+   "code": "retrotale:terror-factor-lower"
+  }
+ },
+ "output": {
+  "type": "item",
+  "code": "retrotale:terror-factor",
+  "quantity": 1
+ }
+}

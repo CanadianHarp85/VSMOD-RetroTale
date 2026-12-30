@@ -1,0 +1,22 @@
+{
+ "code": "terrorer-factor",
+ "maxstacksize": 1,
+ "texture": {
+  "base": "retrotale:item/creature/terrorer-factor"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "items": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "attributes": {
+  "hephtechFactor": "terrorer",
+  "hephtechFactorText": "retrotale:factor-terrorer"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "ingredientPattern": "FF",
+ "width": 2,
+ "height": 1,
+ "shapeless": true,
+ "ingredients": {
+  "F": {
+   "type": "item",
+   "code": "retrotale:terrorer-factor"
+  }
+ },
+ "output": {
+  "type": "item",
+  "code": "retrotale:terrorist-factor",
+  "quantity": 1
+ }
+}

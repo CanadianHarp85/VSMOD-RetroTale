@@ -107,6 +107,8 @@ public sealed class RetroSystem : ModSystem
         core.RegisterEntity("RetroTaleRitualFist", typeof(EntityRitualFist));
         core.RegisterEntity("RetroTaleKuleyda", typeof(EntityKuleyda));
         core.RegisterEntity("RetroTaleOozek", typeof(EntityOozek));
+        core.RegisterEntity("RetroTalePonder", typeof(EntityPonder));
+        core.RegisterEntity("RetroTaleGiantBat", typeof(EntityGiantBat));
     }
 
     private void ConfigureClientAtlas()
@@ -240,6 +242,7 @@ public sealed class RetroSystem : ModSystem
         {
             mycodomSpawns.Load();
             mycodomSpawns.Start(DestinationFor);
+            new DiscSpawns(api, DestinationFor).Start();
             encounters.Start();
             foreach (var instance in instances.Values) instanceRegistry.Register(instance);
             api.Event.RegisterGameTickListener(_ => instanceRegistry.RepairMycodomPools(), 2000);

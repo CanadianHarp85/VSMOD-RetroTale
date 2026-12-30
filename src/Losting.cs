@@ -88,6 +88,15 @@ internal sealed class Losting(int seed) : IWorldgenStrategy
             oozek.Pos.Dimension = dimension;
             world.SpawnEntity(oozek);
         }
+        void Place(string code, int x, int z, int lift = 0)
+        {
+            var kind = world.GetEntityType(new AssetLocation(code)) ?? throw new InvalidOperationException($"Missing {code}.");
+            DiscSpawns.Spawn(world, kind, new BlockPos(Township.X + x, Surface(x, z) + 1 + lift, Township.Z + z, dimension));
+        }
+        // Halfway between the trees, which stand every 8 blocks.
+        Place("retrotale:ponder", 40, -32);
+        Place("retrotale:ponder", -40, 32);
+        for (int i = 0; i < 4; i++) Place("retrotale:giantbat", i < 2 ? 32 : -32, i % 2 == 0 ? 24 : -24, 5);
     }
 }
 

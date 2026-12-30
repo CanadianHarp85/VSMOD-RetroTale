@@ -1,0 +1,4 @@
+[
+  { "file": "game:recipes/cooking/meatystew.json", "op": "add", "path": "/ingredients/0/validStacks/-",
+    "value": { "type": "item", "code": "retrotale:batmeat-raw", "shapeElement": "bowl/meat stew/*", "textureMapping": ["meat", "group5"] } }
+]

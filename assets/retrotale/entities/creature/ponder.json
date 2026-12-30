@@ -1,0 +1,173 @@
+{
+ "code": "ponder",
+ "class": "RetroTalePonder",
+ "tags": [
+  "habitat-land"
+ ],
+ "weight": 900,
+ "hitboxSize": {
+  "x": 0.98,
+  "y": 6.95
+ },
+ "deadHitboxSize": {
+  "x": 0.98,
+  "y": 0.6
+ },
+ "eyeHeight": 5.9,
+ "drops": [
+  {
+   "type": "item",
+   "code": "retrotale:terror-factor-lower",
+   "quantity": {
+    "avg": 1,
+    "var": 0
+   }
+  }
+ ],
+ "client": {
+  "renderer": "Shape",
+  "size": 1,
+  "shape": {
+   "base": "retrotale:entity/creature/ponder"
+  },
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1251
+   },
+   {
+    "code": "interpolateposition"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "blendMode": "Average",
+    "weight": 1,
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   },
+   {
+    "code": "walk",
+    "animation": "walk",
+    "blendMode": "Average",
+    "weight": 2
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "blendMode": "Average",
+    "weight": 12,
+    "triggeredBy": {
+     "onControls": [
+      "dead"
+     ]
+    }
+   },
+   {
+    "code": "slash",
+    "animation": "slash",
+    "blendMode": "Average",
+    "weight": 12
+   },
+   {
+    "code": "inhale",
+    "animation": "inhale",
+    "blendMode": "Average",
+    "weight": 12
+   }
+  ]
+ },
+ "server": {
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1251
+   },
+   {
+    "code": "health",
+    "currenthealth": 140,
+    "maxhealth": 140
+   },
+   {
+    "code": "deaddecay",
+    "hoursToDecay": 36
+   },
+   {
+    "code": "despawn",
+    "minPlayerDistance": 64,
+    "minSeconds": 240
+   },
+   {
+    "code": "taskai",
+    "aiCreatureType": "LandCreature",
+    "aitasks": [
+     {
+      "code": "eidolonmeleeattack",
+      "entityCodes": [
+       "player"
+      ],
+      "priority": 3,
+      "damage": 12,
+      "damageTier": 3,
+      "damageType": "SlashingAttack",
+      "knockbackStrength": 3,
+      "mincooldown": 1500,
+      "maxcooldown": 3000,
+      "damagePlayerAtMs": 1250,
+      "attackDurationMs": 1850,
+      "attackAngleRangeDeg": 360,
+      "animation": "slash",
+      "animationSpeed": 1,
+      "sound": "game:creature/drifter-hit",
+      "soundStartMs": 400,
+      "minDist": 4,
+      "minVerDist": 4
+     },
+     {
+      "code": "seekentity",
+      "entityCodes": [
+       "player"
+      ],
+      "priority": 1.5,
+      "seekingRange": 26,
+      "movespeed": 0.009,
+      "maxFollowTime": 120,
+      "animation": "walk"
+     },
+     {
+      "code": "wander",
+      "priority": 1,
+      "movespeed": 0.006,
+      "animation": "walk"
+     },
+     {
+      "code": "idle",
+      "priority": 0.9,
+      "minduration": 2000,
+      "maxduration": 6000,
+      "mincooldown": 5000,
+      "maxcooldown": 15000,
+      "animation": "idle"
+     },
+     {
+      "code": "lookaround",
+      "priority": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "hurt": "game:creature/eidolon/hit",
+  "death": "game:creature/eidolon/death"
+ }
+}

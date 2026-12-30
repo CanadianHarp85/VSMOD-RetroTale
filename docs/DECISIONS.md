@@ -1,5 +1,13 @@
 # RetroTale development decisions
 
+## 0.11.0
+
+- A held Factor or an ordinary socketed weapon uses half the Huskblade's starting radius (5 blocks), runs for 3 seconds and needs 10 seconds between uses. The designer set the Huskblade at 10 blocks with no cooldown and 2 more blocks per tier.
+- A player's Factor does not move other players or bosses. A Ponder's Soulsuck moves players but never another Ponder.
+- Each client moves its own player during a Soulsuck, because the server does not control player motion.
+- The Ponder lets go of its Soulsuck when a player comes within 3 blocks, then strikes. It has 140 health and waits 9 seconds between breaths (provisional).
+- Factor items carry `hephtechFactor` and `hephtechFactorText`, so Hephaestus Technique 0.4.1 can socket them without knowing them.
+
 ## 0.10.22
 
 - Count actual health lost to Oozek after its twenty-second delay. Use one damage per second, ten seconds of retreat after escape and a two-damage bite for the grown form. Store the upper half and Black Ooze as RetroTale items pending the other ingredients.

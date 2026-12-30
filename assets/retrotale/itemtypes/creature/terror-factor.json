@@ -1,0 +1,22 @@
+{
+ "code": "terror-factor",
+ "maxstacksize": 1,
+ "texture": {
+  "base": "retrotale:item/creature/terror-factor"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "items": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "attributes": {
+  "hephtechFactor": "terror",
+  "hephtechFactorText": "retrotale:factor-terror"
+ }
+}

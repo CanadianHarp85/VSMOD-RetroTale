@@ -1,0 +1,18 @@
+{
+ "code": "terror-factor-lower",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "retrotale:item/creature/terror-factor-lower"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "items": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ }
+}

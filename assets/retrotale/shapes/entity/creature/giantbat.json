@@ -1,0 +1,1637 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "fur": "retrotale:entity/creature/bat-fur",
+  "face": "retrotale:entity/creature/bat-face",
+  "skin": "retrotale:entity/creature/bat-skin",
+  "ear": "retrotale:entity/creature/bat-ear"
+ },
+ "elements": [
+  {
+   "name": "body",
+   "from": [
+    1,
+    8,
+    4.2
+   ],
+   "to": [
+    19,
+    15.6,
+    11.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#fur",
+     "uv": [
+      0,
+      0,
+      16,
+      7.6
+     ]
+    },
+    "south": {
+     "texture": "#fur",
+     "uv": [
+      0,
+      0,
+      16,
+      7.6
+     ]
+    },
+    "east": {
+     "texture": "#fur",
+     "uv": [
+      0,
+      0,
+      7.6,
+      7.6
+     ]
+    },
+    "west": {
+     "texture": "#fur",
+     "uv": [
+      0,
+      0,
+      7.6,
+      7.6
+     ]
+    },
+    "up": {
+     "texture": "#fur",
+     "uv": [
+      0,
+      0,
+      16,
+      7.6
+     ]
+    },
+    "down": {
+     "texture": "#fur",
+     "uv": [
+      0,
+      0,
+      16,
+      7.6
+     ]
+    }
+   },
+   "rotationOrigin": [
+    10,
+    11.8,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "ruff",
+     "from": [
+      -2,
+      0.2,
+      -0.7
+     ],
+     "to": [
+      4,
+      8.4,
+      8.3
+     ],
+     "faces": {
+      "north": {
+       "texture": "#fur",
+       "uv": [
+        0,
+        0,
+        6,
+        8.2
+       ]
+      },
+      "south": {
+       "texture": "#fur",
+       "uv": [
+        0,
+        0,
+        6,
+        8.2
+       ]
+      },
+      "east": {
+       "texture": "#fur",
+       "uv": [
+        0,
+        0,
+        9,
+        8.2
+       ]
+      },
+      "west": {
+       "texture": "#fur",
+       "uv": [
+        0,
+        0,
+        9,
+        8.2
+       ]
+      },
+      "up": {
+       "texture": "#fur",
+       "uv": [
+        0,
+        0,
+        6,
+        9
+       ]
+      },
+      "down": {
+       "texture": "#fur",
+       "uv": [
+        0,
+        0,
+        6,
+        9
+       ]
+      }
+     },
+     "rotationOrigin": [
+      1.0,
+      0.2,
+      3.8
+     ]
+    },
+    {
+     "name": "wingR",
+     "from": [
+      1,
+      6,
+      -20
+     ],
+     "to": [
+      13,
+      6.8,
+      0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        12,
+        0.8
+       ]
+      },
+      "south": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        12,
+        0.8
+       ]
+      },
+      "east": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        16,
+        0.8
+       ]
+      },
+      "west": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        16,
+        0.8
+       ]
+      },
+      "up": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        12,
+        16
+       ]
+      },
+      "down": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        12,
+        16
+       ]
+      }
+     },
+     "rotationOrigin": [
+      6,
+      6.4,
+      0
+     ],
+     "children": [
+      {
+       "name": "armR",
+       "from": [
+        -0.6,
+        -0.2,
+        0
+       ],
+       "to": [
+        0.8,
+        1.1,
+        20
+       ],
+       "faces": {
+        "north": {
+         "texture": "#fur",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.3
+         ]
+        },
+        "south": {
+         "texture": "#fur",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.3
+         ]
+        },
+        "east": {
+         "texture": "#fur",
+         "uv": [
+          0,
+          0,
+          16,
+          1.3
+         ]
+        },
+        "west": {
+         "texture": "#fur",
+         "uv": [
+          0,
+          0,
+          16,
+          1.3
+         ]
+        },
+        "up": {
+         "texture": "#fur",
+         "uv": [
+          0,
+          0,
+          1.4,
+          16
+         ]
+        },
+        "down": {
+         "texture": "#fur",
+         "uv": [
+          0,
+          0,
+          1.4,
+          16
+         ]
+        }
+       },
+       "rotationOrigin": [
+        0.1,
+        -0.2,
+        10.0
+       ]
+      },
+      {
+       "name": "tipR",
+       "from": [
+        0,
+        0.1,
+        -19
+       ],
+       "to": [
+        9.5,
+        0.7,
+        0.5
+       ],
+       "faces": {
+        "north": {
+         "texture": "#skin",
+         "uv": [
+          0,
+          0,
+          9.5,
+          0.6
+         ]
+        },
+        "south": {
+         "texture": "#skin",
+         "uv": [
+          0,
+          0,
+          9.5,
+          0.6
+         ]
+        },
+        "east": {
+         "texture": "#skin",
+         "uv": [
+          0,
+          0,
+          16,
+          0.6
+         ]
+        },
+        "west": {
+         "texture": "#skin",
+         "uv": [
+          0,
+          0,
+          16,
+          0.6
+         ]
+        },
+        "up": {
+         "texture": "#skin",
+         "uv": [
+          0,
+          0,
+          9.5,
+          16
+         ]
+        },
+        "down": {
+         "texture": "#skin",
+         "uv": [
+          0,
+          0,
+          9.5,
+          16
+         ]
+        }
+       },
+       "rotationOrigin": [
+        4,
+        0.4,
+        0.5
+       ],
+       "children": [
+        {
+         "name": "fingerR",
+         "from": [
+          -0.5,
+          -0.2,
+          0
+         ],
+         "to": [
+          0.6,
+          0.8,
+          19.5
+         ],
+         "faces": {
+          "north": {
+           "texture": "#fur",
+           "uv": [
+            0,
+            0,
+            1.1,
+            1
+           ]
+          },
+          "south": {
+           "texture": "#fur",
+           "uv": [
+            0,
+            0,
+            1.1,
+            1
+           ]
+          },
+          "east": {
+           "texture": "#fur",
+           "uv": [
+            0,
+            0,
+            16,
+            1
+           ]
+          },
+          "west": {
+           "texture": "#fur",
+           "uv": [
+            0,
+            0,
+            16,
+            1
+           ]
+          },
+          "up": {
+           "texture": "#fur",
+           "uv": [
+            0,
+            0,
+            1.1,
+            16
+           ]
+          },
+          "down": {
+           "texture": "#fur",
+           "uv": [
+            0,
+            0,
+            1.1,
+            16
+           ]
+          }
+         },
+         "rotationOrigin": [
+          0.05,
+          -0.2,
+          9.75
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "wingL",
+     "from": [
+      1,
+      6,
+      7.5
+     ],
+     "to": [
+      13,
+      6.8,
+      27.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        12,
+        0.8
+       ]
+      },
+      "south": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        12,
+        0.8
+       ]
+      },
+      "east": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        16,
+        0.8
+       ]
+      },
+      "west": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        16,
+        0.8
+       ]
+      },
+      "up": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        12,
+        16
+       ]
+      },
+      "down": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        12,
+        16
+       ]
+      }
+     },
+     "rotationOrigin": [
+      6,
+      6.4,
+      7.5
+     ],
+     "children": [
+      {
+       "name": "armL",
+       "from": [
+        -0.6,
+        -0.2,
+        0
+       ],
+       "to": [
+        0.8,
+        1.1,
+        20
+       ],
+       "faces": {
+        "north": {
+         "texture": "#fur",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.3
+         ]
+        },
+        "south": {
+         "texture": "#fur",
+         "uv": [
+          0,
+          0,
+          1.4,
+          1.3
+         ]
+        },
+        "east": {
+         "texture": "#fur",
+         "uv": [
+          0,
+          0,
+          16,
+          1.3
+         ]
+        },
+        "west": {
+         "texture": "#fur",
+         "uv": [
+          0,
+          0,
+          16,
+          1.3
+         ]
+        },
+        "up": {
+         "texture": "#fur",
+         "uv": [
+          0,
+          0,
+          1.4,
+          16
+         ]
+        },
+        "down": {
+         "texture": "#fur",
+         "uv": [
+          0,
+          0,
+          1.4,
+          16
+         ]
+        }
+       },
+       "rotationOrigin": [
+        0.1,
+        -0.2,
+        10.0
+       ]
+      },
+      {
+       "name": "tipL",
+       "from": [
+        0,
+        0.1,
+        19.5
+       ],
+       "to": [
+        9.5,
+        0.7,
+        39.0
+       ],
+       "faces": {
+        "north": {
+         "texture": "#skin",
+         "uv": [
+          0,
+          0,
+          9.5,
+          0.6
+         ]
+        },
+        "south": {
+         "texture": "#skin",
+         "uv": [
+          0,
+          0,
+          9.5,
+          0.6
+         ]
+        },
+        "east": {
+         "texture": "#skin",
+         "uv": [
+          0,
+          0,
+          16,
+          0.6
+         ]
+        },
+        "west": {
+         "texture": "#skin",
+         "uv": [
+          0,
+          0,
+          16,
+          0.6
+         ]
+        },
+        "up": {
+         "texture": "#skin",
+         "uv": [
+          0,
+          0,
+          9.5,
+          16
+         ]
+        },
+        "down": {
+         "texture": "#skin",
+         "uv": [
+          0,
+          0,
+          9.5,
+          16
+         ]
+        }
+       },
+       "rotationOrigin": [
+        4,
+        0.4,
+        19.5
+       ],
+       "children": [
+        {
+         "name": "fingerL",
+         "from": [
+          -0.5,
+          -0.2,
+          0
+         ],
+         "to": [
+          0.6,
+          0.8,
+          19.5
+         ],
+         "faces": {
+          "north": {
+           "texture": "#fur",
+           "uv": [
+            0,
+            0,
+            1.1,
+            1
+           ]
+          },
+          "south": {
+           "texture": "#fur",
+           "uv": [
+            0,
+            0,
+            1.1,
+            1
+           ]
+          },
+          "east": {
+           "texture": "#fur",
+           "uv": [
+            0,
+            0,
+            16,
+            1
+           ]
+          },
+          "west": {
+           "texture": "#fur",
+           "uv": [
+            0,
+            0,
+            16,
+            1
+           ]
+          },
+          "up": {
+           "texture": "#fur",
+           "uv": [
+            0,
+            0,
+            1.1,
+            16
+           ]
+          },
+          "down": {
+           "texture": "#fur",
+           "uv": [
+            0,
+            0,
+            1.1,
+            16
+           ]
+          }
+         },
+         "rotationOrigin": [
+          0.05,
+          -0.2,
+          9.75
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "from": [
+      -8.5,
+      1.4,
+      -0.1
+     ],
+     "to": [
+      -0.7,
+      8.8,
+      7.7
+     ],
+     "faces": {
+      "north": {
+       "texture": "#fur",
+       "uv": [
+        0,
+        0,
+        7.8,
+        7.4
+       ]
+      },
+      "south": {
+       "texture": "#fur",
+       "uv": [
+        0,
+        0,
+        7.8,
+        7.4
+       ]
+      },
+      "east": {
+       "texture": "#fur",
+       "uv": [
+        0,
+        0,
+        7.8,
+        7.4
+       ]
+      },
+      "west": {
+       "texture": "#face",
+       "uv": [
+        0,
+        0,
+        16,
+        16
+       ]
+      },
+      "up": {
+       "texture": "#fur",
+       "uv": [
+        0,
+        0,
+        7.8,
+        7.8
+       ]
+      },
+      "down": {
+       "texture": "#fur",
+       "uv": [
+        0,
+        0,
+        7.8,
+        7.8
+       ]
+      }
+     },
+     "rotationOrigin": [
+      -0.7,
+      5.1,
+      3.8
+     ],
+     "children": [
+      {
+       "name": "snout",
+       "from": [
+        -1.8,
+        0.4,
+        2.2
+       ],
+       "to": [
+        0.4,
+        3.4,
+        5.6
+       ],
+       "faces": {
+        "north": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          2.2,
+          3
+         ]
+        },
+        "south": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          2.2,
+          3
+         ]
+        },
+        "east": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          3.4,
+          3
+         ]
+        },
+        "west": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          3.4,
+          3
+         ]
+        },
+        "up": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          2.2,
+          3.4
+         ]
+        },
+        "down": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          2.2,
+          3.4
+         ]
+        }
+       },
+       "rotationOrigin": [
+        -0.7,
+        0.4,
+        3.9
+       ]
+      },
+      {
+       "name": "earR",
+       "from": [
+        3.6,
+        6.4,
+        -0.6
+       ],
+       "to": [
+        5.0,
+        13.4,
+        2.8
+       ],
+       "faces": {
+        "north": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          1.4,
+          7
+         ]
+        },
+        "south": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          1.4,
+          7
+         ]
+        },
+        "east": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          3.4,
+          7
+         ]
+        },
+        "west": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          3.4,
+          7
+         ]
+        },
+        "up": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          1.4,
+          3.4
+         ]
+        },
+        "down": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          1.4,
+          3.4
+         ]
+        }
+       },
+       "rotationOrigin": [
+        4.3,
+        6.4,
+        1.1
+       ],
+       "rotationX": -14
+      },
+      {
+       "name": "earL",
+       "from": [
+        3.6,
+        6.4,
+        5
+       ],
+       "to": [
+        5.0,
+        13.4,
+        8.4
+       ],
+       "faces": {
+        "north": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          1.4,
+          7
+         ]
+        },
+        "south": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          1.4,
+          7
+         ]
+        },
+        "east": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          3.4,
+          7
+         ]
+        },
+        "west": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          3.4,
+          7
+         ]
+        },
+        "up": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          1.4,
+          3.4
+         ]
+        },
+        "down": {
+         "texture": "#ear",
+         "uv": [
+          0,
+          0,
+          1.4,
+          3.4
+         ]
+        }
+       },
+       "rotationOrigin": [
+        4.3,
+        6.4,
+        6.7
+       ],
+       "rotationX": 14
+      }
+     ]
+    },
+    {
+     "name": "footR",
+     "from": [
+      16,
+      -3,
+      0.8
+     ],
+     "to": [
+      17.6,
+      2,
+      2.4
+     ],
+     "faces": {
+      "north": {
+       "texture": "#ear",
+       "uv": [
+        0,
+        0,
+        1.6,
+        5
+       ]
+      },
+      "south": {
+       "texture": "#ear",
+       "uv": [
+        0,
+        0,
+        1.6,
+        5
+       ]
+      },
+      "east": {
+       "texture": "#ear",
+       "uv": [
+        0,
+        0,
+        1.6,
+        5
+       ]
+      },
+      "west": {
+       "texture": "#ear",
+       "uv": [
+        0,
+        0,
+        1.6,
+        5
+       ]
+      },
+      "up": {
+       "texture": "#ear",
+       "uv": [
+        0,
+        0,
+        1.6,
+        1.6
+       ]
+      },
+      "down": {
+       "texture": "#ear",
+       "uv": [
+        0,
+        0,
+        1.6,
+        1.6
+       ]
+      }
+     },
+     "rotationOrigin": [
+      16.8,
+      2,
+      1.6
+     ],
+     "rotationZ": 40
+    },
+    {
+     "name": "footL",
+     "from": [
+      16,
+      -3,
+      5.2
+     ],
+     "to": [
+      17.6,
+      2,
+      6.8
+     ],
+     "faces": {
+      "north": {
+       "texture": "#ear",
+       "uv": [
+        0,
+        0,
+        1.6,
+        5
+       ]
+      },
+      "south": {
+       "texture": "#ear",
+       "uv": [
+        0,
+        0,
+        1.6,
+        5
+       ]
+      },
+      "east": {
+       "texture": "#ear",
+       "uv": [
+        0,
+        0,
+        1.6,
+        5
+       ]
+      },
+      "west": {
+       "texture": "#ear",
+       "uv": [
+        0,
+        0,
+        1.6,
+        5
+       ]
+      },
+      "up": {
+       "texture": "#ear",
+       "uv": [
+        0,
+        0,
+        1.6,
+        1.6
+       ]
+      },
+      "down": {
+       "texture": "#ear",
+       "uv": [
+        0,
+        0,
+        1.6,
+        1.6
+       ]
+      }
+     },
+     "rotationOrigin": [
+      16.8,
+      2,
+      6.0
+     ],
+     "rotationZ": 40
+    }
+   ],
+   "attachmentpoints": [
+    {
+     "code": "Center",
+     "posX": 9,
+     "posY": 3.8,
+     "posZ": 3.8,
+     "rotationX": 0,
+     "rotationY": 0,
+     "rotationZ": 0
+    }
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "name": "idle",
+   "code": "idle",
+   "quantityframes": 24,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "wingR": {
+       "rotationX": 32,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "wingL": {
+       "rotationX": -32,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipR": {
+       "rotationX": 14,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipL": {
+       "rotationX": -14,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "body": {
+       "offsetY": -0.6,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 8,
+     "elements": {
+      "wingR": {
+       "rotationX": -4,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "wingL": {
+       "rotationX": 4,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipR": {
+       "rotationX": -14,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipL": {
+       "rotationX": 14,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "body": {
+       "offsetY": 0.4,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 14,
+     "elements": {
+      "wingR": {
+       "rotationX": -30,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "wingL": {
+       "rotationX": 30,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipR": {
+       "rotationX": -26,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipL": {
+       "rotationX": 26,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "body": {
+       "offsetY": 1,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 19,
+     "elements": {
+      "wingR": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "wingL": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipR": {
+       "rotationX": 30,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipL": {
+       "rotationX": -30,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "body": {
+       "offsetY": 0.2,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "walk",
+   "code": "walk",
+   "quantityframes": 16,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "wingR": {
+       "rotationX": 42,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "wingL": {
+       "rotationX": -42,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipR": {
+       "rotationX": 16,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipL": {
+       "rotationX": -16,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "body": {
+       "offsetY": -1,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 5,
+     "elements": {
+      "wingR": {
+       "rotationX": -4,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "wingL": {
+       "rotationX": 4,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipR": {
+       "rotationX": -18,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipL": {
+       "rotationX": 18,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "body": {
+       "offsetY": 0.6,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 9,
+     "elements": {
+      "wingR": {
+       "rotationX": -36,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "wingL": {
+       "rotationX": 36,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipR": {
+       "rotationX": -30,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipL": {
+       "rotationX": 30,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "body": {
+       "offsetY": 1.4,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 13,
+     "elements": {
+      "wingR": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "wingL": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipR": {
+       "rotationX": 36,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipL": {
+       "rotationX": -36,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "body": {
+       "offsetY": 0.2,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "attack",
+   "code": "attack",
+   "quantityframes": 18,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Stop",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "head": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "footR": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "footL": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "head": {
+       "rotationZ": -34,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "footR": {
+       "rotationZ": 50,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "footL": {
+       "rotationZ": 50,
+       "rotationX": 0,
+       "rotationY": 0
+      }
+     }
+    },
+    {
+     "frame": 11,
+     "elements": {
+      "head": {
+       "rotationZ": 24,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "footR": {
+       "rotationZ": -30,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "footL": {
+       "rotationZ": -30,
+       "rotationX": 0,
+       "rotationY": 0
+      }
+     }
+    },
+    {
+     "frame": 17,
+     "elements": {
+      "head": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "footR": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "footL": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "die",
+   "code": "die",
+   "quantityframes": 20,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Hold",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "body": {
+       "rotationX": 0,
+       "offsetY": 0,
+       "rotationY": 0,
+       "rotationZ": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "wingR": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "wingL": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      }
+     }
+    },
+    {
+     "frame": 19,
+     "elements": {
+      "body": {
+       "rotationX": 172,
+       "offsetY": -7,
+       "rotationY": 0,
+       "rotationZ": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "wingR": {
+       "rotationX": 8,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "wingL": {
+       "rotationX": -8,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipR": {
+       "rotationX": 10,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "tipL": {
+       "rotationX": -10,
+       "rotationY": 0,
+       "rotationZ": 0
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

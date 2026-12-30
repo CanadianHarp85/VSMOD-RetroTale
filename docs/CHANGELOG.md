@@ -1,5 +1,12 @@
 # RetroTale changelog
 
+## 0.11.0
+
+- Add the Ponder to Losting: 7 blocks tall, very slow, with the Eidolon's first-fight sweep and a Soulsuck that inhales items, creatures and players within 20 blocks. Terrain blocks the pull. It drops the lower half of a Terror Factor.
+- Add player-sized Giant Bats to Losting. They leave a carcass with bat meat and fat.
+- Craft the two halves into a Terror Factor, then combine pairs into the Terrorer, Terrorist and Fearmonger Factors. Each step reaches 2 blocks further. A Factor works in the hand and, with Hephaestus Technique 0.4.1, in a weapon's Factor socket.
+- Keep Losting populated around its visitors through `config/disc-spawns.json`.
+
 ## 0.10.25
 
 - Rebuild the Kuleyda after the Losting sketch: a hunched, furry insectoid with six red eyes, a toothed maw, a drooping tail and four long thin legs. The old model's head, horns, eyes and shins floated blocks away from its body. The Nihlium Kuleyda shares the model.
