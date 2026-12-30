@@ -12,7 +12,7 @@ SniperGecko wrote the quoted text. Anything outside quotation marks is a note. D
 ## Terra (2026-12-30)
 
 - "Has bauxite, chalk, limestone and clayverns- large caverns made entirely of clay blocks of all colors, high spawn rate of coal and tin. No copper, no iron, no silver, no gold"
-- Open: dialing recipe, time limit, creatures.
+- Provisional: 4 bauxite, 4 chalk, 4 limestone and 4 clay, no time limit, no creatures.
 
 ## Losting
 

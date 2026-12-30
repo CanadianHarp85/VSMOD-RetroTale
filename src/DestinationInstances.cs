@@ -52,6 +52,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             "lava" => new Canaglia(link.Seed),
             "gravel" => new Shifted(link.Seed),
             "flowers" => new Flos(link.Seed),
+            "clayverns" => new Terra(link.Seed),
             _ when OverworldPocket.Supports(definition.Id) => new OverworldPocket(link.Seed, definition.Id),
             "fungal" => new Mycodom(link.Seed, definition),
             "void" => new VoidPocket(link.Seed, definition),

@@ -1,0 +1,48 @@
+{
+ "code": "cavernclay",
+ "variantgroups": [
+  {
+   "code": "color",
+   "states": [
+    "white",
+    "cream",
+    "yellow",
+    "orange",
+    "tan",
+    "pink",
+    "violet",
+    "green",
+    "gray",
+    "black"
+   ]
+  }
+ ],
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "construction": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "blockmaterial": "Soil",
+ "drawtype": "Cube",
+ "resistance": 2,
+ "replaceable": 700,
+ "lightAbsorption": 99,
+ "materialDensity": 1500,
+ "textures": {
+  "all": {
+   "base": "retrotale:block/terra/{color}"
+  }
+ },
+ "sounds": {
+  "walk": "game:walk/grass",
+  "place": "game:block/dirt",
+  "break": "game:block/dirt",
+  "hit": "game:block/dirt"
+ }
+}

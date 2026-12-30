@@ -270,5 +270,15 @@
   "block-giantstem": "Giant flower stem",
   "block-giantleaf": "Giant leaf",
   "block-giantpollen": "Giant pollen",
-  "blockdesc-giantstem": "Rough enough to climb."
+  "blockdesc-giantstem": "Rough enough to climb.",
+  "block-cavernclay-white": "White clay",
+  "block-cavernclay-cream": "Cream clay",
+  "block-cavernclay-yellow": "Yellow clay",
+  "block-cavernclay-orange": "Orange clay",
+  "block-cavernclay-tan": "Tan clay",
+  "block-cavernclay-pink": "Pink clay",
+  "block-cavernclay-violet": "Violet clay",
+  "block-cavernclay-green": "Green clay",
+  "block-cavernclay-gray": "Gray clay",
+  "block-cavernclay-black": "Black clay"
 }

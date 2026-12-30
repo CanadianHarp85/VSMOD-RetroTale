@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.17.0
+
+- Add Terra, bare hills of bauxite, chalk and limestone over clayverns: wide caverns made of clay in every color, joined by passages, with ways up to daylight and some open roofs. Coal and tin are plentiful. There is no copper, iron, silver or gold.
+- Add clay blocks in ten colors that the game doesn't have.
+
 ## 0.16.0
 
 - Add Flos, an endless meadow under flowers up to 30 blocks tall: daisies, poppies, tulips, bells, dahlias and alliums in eight colors. Wild beehives hang under most blooms, and skeps and hollow logs stand between them. The soil is medium fertility, sometimes high fertility and rarely terra preta. Dial it with 8 flowers, 4 honeycomb and 4 terra preta. There is no time limit.

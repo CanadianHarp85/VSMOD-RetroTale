@@ -446,5 +446,19 @@
       "terra-preta": 4
     },
     "kind": "flowers"
+  },
+  {
+    "id": "terra",
+    "implemented": true,
+    "name": "Terra",
+    "color": "#c98a5a",
+    "visitMinutes": null,
+    "focus": {
+      "bauxite": 4,
+      "chalk": 4,
+      "limestone": 4,
+      "clay": 4
+    },
+    "kind": "clayverns"
   }
 ]

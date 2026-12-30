@@ -41,5 +41,8 @@
   "stick": [{"code": "game:stick", "class": "item"}],
   "flower": [{"code": "game:flower-*-free", "class": "block"}, {"code": "game:flower-croton-*", "class": "block"}, {"code": "game:flower-rafflesia-*", "class": "block"}],
   "honeycomb": [{"code": "game:honeycomb", "class": "item"}],
-  "terra-preta": [{"code": "game:soil-high-*", "class": "block"}]
+  "terra-preta": [{"code": "game:soil-high-*", "class": "block"}],
+  "bauxite": [{"code": "game:stone-bauxite", "class": "item"}, {"code": "game:rock-bauxite", "class": "block"}],
+  "chalk": [{"code": "game:stone-chalk", "class": "item"}, {"code": "game:rock-chalk", "class": "block"}],
+  "limestone": [{"code": "game:stone-limestone", "class": "item"}, {"code": "game:rock-limestone", "class": "block"}]
 }
