@@ -1,0 +1,16 @@
+{
+ "code": "creature-viore",
+ "class": "ItemCreature",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "retrotale:entity/creature/viore-face"
+ },
+ "creativeinventory": {
+  "creatures": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ }
+}

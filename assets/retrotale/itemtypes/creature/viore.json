@@ -1,0 +1,84 @@
+{
+ "code": "viore",
+ "maxstacksize": 16,
+ "texture": {
+  "base": "retrotale:entity/creature/viore-face"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "items": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "retrotale:entity/creature/viore"
+ },
+ "behaviors": [
+  {
+   "name": "Throwable",
+   "properties": {
+    "damage": 2,
+    "thrownProjectileCode": "retrotale:thrownviore",
+    "damageType": "PiercingAttack",
+    "randomThrowYaw": true
+   }
+  }
+ ],
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": 160,
+   "y": 62,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.3,
+   "z": 0.5
+  },
+  "scale": 3
+ },
+ "fpHandTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "scale": 1.6
+ },
+ "tpHandTransform": {
+  "translation": {
+   "x": -0.6,
+   "y": -0.2,
+   "z": -0.5
+  },
+  "rotation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "scale": 0.9
+ },
+ "groundTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0,
+   "z": 0.5
+  },
+  "scale": 2.5
+ }
+}

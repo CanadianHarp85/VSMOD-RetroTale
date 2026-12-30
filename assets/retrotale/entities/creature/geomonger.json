@@ -1,0 +1,199 @@
+{
+ "code": "geomonger",
+ "class": "RetroTaleGeomonger",
+ "tags": [
+  "habitat-land"
+ ],
+ "weight": 4000,
+ "hitboxSize": {
+  "x": 3.6,
+  "y": 3
+ },
+ "deadHitboxSize": {
+  "x": 3.6,
+  "y": 0.6
+ },
+ "eyeHeight": 1.9,
+ "drops": [
+  {
+   "type": "item",
+   "code": "game:stone-basalt",
+   "quantity": {
+    "avg": 12,
+    "var": 4
+   }
+  },
+  {
+   "type": "item",
+   "code": "game:stone-obsidian",
+   "quantity": {
+    "avg": 6,
+    "var": 3
+   }
+  },
+  {
+   "type": "item",
+   "code": "game:ore-medium-nativecopper-basalt",
+   "quantity": {
+    "avg": 4,
+    "var": 2
+   }
+  },
+  {
+   "type": "item",
+   "code": "game:ore-medium-cassiterite-basalt",
+   "quantity": {
+    "avg": 3,
+    "var": 2
+   }
+  },
+  {
+   "type": "item",
+   "code": "game:ore-medium-quartz_nativegold-basalt",
+   "quantity": {
+    "avg": 1.5,
+    "var": 1
+   }
+  }
+ ],
+ "client": {
+  "renderer": "Shape",
+  "size": 1,
+  "shape": {
+   "base": "retrotale:entity/creature/geomonger"
+  },
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1
+   },
+   {
+    "code": "interpolateposition"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "blendMode": "Average",
+    "weight": 1,
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   },
+   {
+    "code": "walk",
+    "animation": "walk",
+    "blendMode": "Average",
+    "weight": 2
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "blendMode": "Average",
+    "weight": 12,
+    "triggeredBy": {
+     "onControls": [
+      "dead"
+     ]
+    }
+   },
+   {
+    "code": "attack",
+    "animation": "attack",
+    "blendMode": "Average",
+    "weight": 12
+   },
+   {
+    "code": "heave",
+    "animation": "heave",
+    "blendMode": "Average",
+    "weight": 12
+   }
+  ],
+  "textures": {
+   "copper": {
+    "base": "game:block/stone/rock/basalt1",
+    "overlays": [
+     "game:block/stone/ore/nativecopper1"
+    ]
+   },
+   "gold": {
+    "base": "game:block/stone/rock/basalt1",
+    "overlays": [
+     "game:block/stone/ore/quartz_nativegold1"
+    ]
+   },
+   "tin": {
+    "base": "game:block/stone/rock/basalt1",
+    "overlays": [
+     "game:block/stone/ore/cassiterite1"
+    ]
+   }
+  }
+ },
+ "server": {
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1
+   },
+   {
+    "code": "health",
+    "currenthealth": 300,
+    "maxhealth": 300
+   },
+   {
+    "code": "deaddecay",
+    "hoursToDecay": 24
+   },
+   {
+    "code": "despawn",
+    "minPlayerDistance": 64,
+    "minSeconds": 240
+   },
+   {
+    "code": "taskai",
+    "aiCreatureType": "LandCreature",
+    "aitasks": [
+     {
+      "code": "wander",
+      "priority": 1,
+      "movespeed": 0.003,
+      "animation": "walk",
+      "animationSpeed": 0.8
+     },
+     {
+      "code": "idle",
+      "priority": 0.9,
+      "minduration": 2000,
+      "maxduration": 5000,
+      "mincooldown": 4000,
+      "maxcooldown": 14000,
+      "animation": "idle"
+     },
+     {
+      "code": "lookaround",
+      "priority": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "hurt": "game:block/rock-hit-pickaxe",
+  "death": "game:block/rock-break-pickaxe"
+ },
+ "attributes": {
+  "retrotaleDiet": [
+   "gelorid",
+   "orelet-*"
+  ]
+ }
+}

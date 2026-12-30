@@ -1,0 +1,323 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "stone": "retrotale:entity/creature/geomonger",
+  "rock": "game:block/stone/rock/basalt1"
+ },
+ "elements": [
+  {
+   "name": "boulder",
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    14,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rock",
+     "uv": [
+      0,
+      0,
+      14,
+      14
+     ]
+    },
+    "south": {
+     "texture": "#rock",
+     "uv": [
+      0,
+      0,
+      14,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#rock",
+     "uv": [
+      0,
+      0,
+      14,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#rock",
+     "uv": [
+      0,
+      0,
+      14,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#rock",
+     "uv": [
+      0,
+      0,
+      14,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#rock",
+     "uv": [
+      0,
+      0,
+      14,
+      14
+     ]
+    }
+   },
+   "rotationOrigin": [
+    8,
+    7,
+    8
+   ],
+   "children": [
+    {
+     "name": "a",
+     "from": [
+      -2,
+      3,
+      2
+     ],
+     "to": [
+      16,
+      11,
+      12
+     ],
+     "faces": {
+      "north": {
+       "texture": "#stone",
+       "uv": [
+        0,
+        0,
+        16,
+        8
+       ]
+      },
+      "south": {
+       "texture": "#stone",
+       "uv": [
+        0,
+        0,
+        16,
+        8
+       ]
+      },
+      "east": {
+       "texture": "#stone",
+       "uv": [
+        0,
+        0,
+        10,
+        8
+       ]
+      },
+      "west": {
+       "texture": "#stone",
+       "uv": [
+        0,
+        0,
+        10,
+        8
+       ]
+      },
+      "up": {
+       "texture": "#stone",
+       "uv": [
+        0,
+        0,
+        16,
+        10
+       ]
+      },
+      "down": {
+       "texture": "#stone",
+       "uv": [
+        0,
+        0,
+        16,
+        10
+       ]
+      }
+     },
+     "rotationOrigin": [
+      7.0,
+      3,
+      7.0
+     ],
+     "rotationY": 12
+    },
+    {
+     "name": "b",
+     "from": [
+      3,
+      -1.6,
+      2
+     ],
+     "to": [
+      11,
+      15.4,
+      12
+     ],
+     "faces": {
+      "north": {
+       "texture": "#stone",
+       "uv": [
+        0,
+        0,
+        8,
+        16
+       ]
+      },
+      "south": {
+       "texture": "#stone",
+       "uv": [
+        0,
+        0,
+        8,
+        16
+       ]
+      },
+      "east": {
+       "texture": "#stone",
+       "uv": [
+        0,
+        0,
+        10,
+        16
+       ]
+      },
+      "west": {
+       "texture": "#stone",
+       "uv": [
+        0,
+        0,
+        10,
+        16
+       ]
+      },
+      "up": {
+       "texture": "#stone",
+       "uv": [
+        0,
+        0,
+        8,
+        10
+       ]
+      },
+      "down": {
+       "texture": "#stone",
+       "uv": [
+        0,
+        0,
+        8,
+        10
+       ]
+      }
+     },
+     "rotationOrigin": [
+      7.0,
+      -1.6,
+      7.0
+     ],
+     "rotationX": 8
+    },
+    {
+     "name": "c",
+     "from": [
+      2,
+      3,
+      -2
+     ],
+     "to": [
+      12,
+      11,
+      16
+     ],
+     "faces": {
+      "north": {
+       "texture": "#rock",
+       "uv": [
+        0,
+        0,
+        10,
+        8
+       ]
+      },
+      "south": {
+       "texture": "#rock",
+       "uv": [
+        0,
+        0,
+        10,
+        8
+       ]
+      },
+      "east": {
+       "texture": "#rock",
+       "uv": [
+        0,
+        0,
+        16,
+        8
+       ]
+      },
+      "west": {
+       "texture": "#rock",
+       "uv": [
+        0,
+        0,
+        16,
+        8
+       ]
+      },
+      "up": {
+       "texture": "#rock",
+       "uv": [
+        0,
+        0,
+        10,
+        16
+       ]
+      },
+      "down": {
+       "texture": "#rock",
+       "uv": [
+        0,
+        0,
+        10,
+        16
+       ]
+      }
+     },
+     "rotationOrigin": [
+      7.0,
+      3,
+      7.0
+     ],
+     "rotationY": -9
+    }
+   ],
+   "attachmentpoints": [
+    {
+     "code": "Center",
+     "posX": 0,
+     "posY": 0,
+     "posZ": 0,
+     "rotationX": 0,
+     "rotationY": 0,
+     "rotationZ": 0
+    }
+   ]
+  }
+ ],
+ "animations": []
+}

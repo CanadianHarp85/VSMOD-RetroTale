@@ -1,0 +1,16 @@
+{
+ "code": "creature-gelorid",
+ "class": "ItemCreature",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "retrotale:entity/creature/gelorid"
+ },
+ "creativeinventory": {
+  "creatures": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ }
+}

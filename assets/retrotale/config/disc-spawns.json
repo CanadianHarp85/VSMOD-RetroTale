@@ -4,5 +4,16 @@
     { "code": "retrotale:kuleyda", "weight": 3, "cap": 8 },
     { "code": "retrotale:giantbat", "weight": 4, "cap": 6, "min": 1, "max": 3, "air": true },
     { "code": "retrotale:ponder", "weight": 1, "cap": 2 }
+  ],
+  "rikstenyta": [
+    { "code": "retrotale:viore", "weight": 9, "cap": 14, "min": 2, "max": 4 },
+    { "code": "retrotale:gelorid", "weight": 6, "cap": 8, "min": 1, "max": 2 },
+    { "code": "retrotale:geomonger", "weight": 1, "cap": 1 },
+    { "code": "retrotale:orelet-nativecopper", "weight": 2, "cap": 2 },
+    { "code": "retrotale:orelet-cassiterite", "weight": 2, "cap": 2 },
+    { "code": "retrotale:orelet-bismuthinite", "weight": 1, "cap": 1 },
+    { "code": "retrotale:orelet-limonite", "weight": 2, "cap": 2 },
+    { "code": "retrotale:orelet-quartz_nativegold", "weight": 1, "cap": 1 },
+    { "code": "retrotale:orelet-quartz_nativesilver", "weight": 1, "cap": 1 }
   ]
 }

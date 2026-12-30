@@ -48,6 +48,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             _ when definition.Id == "skytedel" => new Skytedel(link.Seed),
             _ when definition.Id == "nihlium" => new Nihlium(link.Seed),
             "losting" => new Losting(link.Seed),
+            "geode" => new Rikstenyta(link.Seed),
             _ when OverworldPocket.Supports(definition.Id) => new OverworldPocket(link.Seed, definition.Id),
             "fungal" => new Mycodom(link.Seed, definition),
             "void" => new VoidPocket(link.Seed, definition),
@@ -136,6 +137,8 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             impactField.SpawnEncounters(endpoint.dimension);
         if (Strategy(instance.Link.Id) is Losting forest)
             forest.SpawnEncounters(endpoint.dimension);
+        if (Strategy(instance.Link.Id) is DiscTerrain terrain)
+            terrain.SpawnEncounters(endpoint.dimension);
         if (Strategy(instance.Link.Id) is ResolutePocket resolute)
             resolute.SpawnEncounters(endpoint.dimension, api.ModLoader.GetModSystem<ResoluteGuardians>());
         if (Strategy(instance.Link.Id) is Mycodom cavern)

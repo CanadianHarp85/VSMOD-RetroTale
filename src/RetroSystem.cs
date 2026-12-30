@@ -114,6 +114,13 @@ public sealed class RetroSystem : ModSystem
         core.RegisterEntity("RetroTaleReishin", typeof(EntityReishin));
         core.RegisterEntity("RetroTaleSpinyTiollic", typeof(EntitySpinyTiollic));
         core.RegisterEntity("RetroTaleGiantBat", typeof(EntityGiantBat));
+        core.RegisterEntity("RetroTaleViore", typeof(EntityViore));
+        core.RegisterEntity("RetroTaleThrownViore", typeof(EntityThrownViore));
+        core.RegisterEntity("RetroTaleOrelet", typeof(EntityOrelet));
+        core.RegisterEntity("RetroTaleGeomonger", typeof(EntityGeomonger));
+        core.RegisterEntity("RetroTaleCrysomar", typeof(EntityCrysomar));
+        core.RegisterEntity("RetroTaleCrystalGrowth", typeof(CrystalGrowth));
+        core.RegisterItemClass("RetroTaleDirtySlime", typeof(DirtySlime));
     }
 
     private void ConfigureClientAtlas()
@@ -190,6 +197,8 @@ public sealed class RetroSystem : ModSystem
         voidEncounters = encounters;
         instanceRegistry = new DestinationInstances(sapi, manifold, Destinations, encounters);
         var worldgen = new Township();
+        var discLight = new DiscLight(api);
+        api.Event.RegisterGameTickListener(_ => discLight.Resend(), 400);
         manifold.Registry.ColumnGenerated += (_, column) =>
         {
             if (column.Dimension.Code == TownshipCode) worldgen.StockChest(column);
@@ -205,6 +214,10 @@ public sealed class RetroSystem : ModSystem
                     case RustPocket rust: rust.Furnish(column); break;
                     case Skytedel city: city.InitializeGardens(column); break;
                     case ResolutePocket pocket: pocket.Furnish(column); break;
+                    case DiscTerrain terrain:
+                        terrain.Furnish(column);
+                        discLight.Light(column.ChunkX, column.ChunkZ, column.Dimension.InternalId);
+                        break;
                 }
             }
         };

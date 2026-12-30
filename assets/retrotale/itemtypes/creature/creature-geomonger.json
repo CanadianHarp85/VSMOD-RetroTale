@@ -1,0 +1,16 @@
+{
+ "code": "creature-geomonger",
+ "class": "ItemCreature",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "retrotale:entity/creature/geomonger-face"
+ },
+ "creativeinventory": {
+  "creatures": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ }
+}

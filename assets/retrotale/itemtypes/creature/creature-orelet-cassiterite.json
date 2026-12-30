@@ -1,0 +1,19 @@
+{
+ "code": "creature-orelet-cassiterite",
+ "class": "ItemCreature",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "game:block/stone/rock/basalt1",
+  "overlays": [
+   "game:block/stone/ore/cassiterite1"
+  ]
+ },
+ "creativeinventory": {
+  "creatures": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ }
+}

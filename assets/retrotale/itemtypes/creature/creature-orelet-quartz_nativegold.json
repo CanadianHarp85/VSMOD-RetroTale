@@ -1,0 +1,19 @@
+{
+ "code": "creature-orelet-quartz_nativegold",
+ "class": "ItemCreature",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "game:block/stone/rock/basalt1",
+  "overlays": [
+   "game:block/stone/ore/quartz_nativegold1"
+  ]
+ },
+ "creativeinventory": {
+  "creatures": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ }
+}

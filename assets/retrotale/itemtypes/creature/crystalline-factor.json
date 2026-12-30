@@ -1,0 +1,22 @@
+{
+ "code": "crystalline-factor",
+ "maxstacksize": 1,
+ "texture": {
+  "base": "retrotale:item/creature/crystalline-factor"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "items": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "attributes": {
+  "hephtechFactor": "crystalline",
+  "hephtechFactorText": "retrotale:factor-crystalline"
+ }
+}

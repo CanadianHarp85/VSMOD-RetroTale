@@ -1,5 +1,13 @@
 # RetroTale changelog
 
+## 0.13.0
+
+- Add Rik'stenyta, an endless disc of basalt and obsidian with walk-in geodes 30 to 50 blocks across. Each link is an underground, surface or combined world, and a quarter of them are magmatic. Dial it with 8 basalt, 4 obsidian and 4 quartz.
+- Add its creatures: Gelorids, Viore, six kinds of Orelet, the Geomonger and the Crysomar. Pick up a Viore with an empty hand and throw it to shatter it. After 30 to 70 of them the Crysomar comes, and it drops 100 to 250 gems and the Crystalline Factor.
+- Add the Crystalline Factor: a glowing line of crystals 9 blocks long that deals 6 damage and lasts 4 seconds. It works in the hand or in a Hephaestus Technique weapon.
+- Craft Green Ooze and Black Ooze into Dirty Slime. Eating it costs 2 health and 25% temporal stability and outlines every ore within 15 blocks through solid rock.
+- Stand Resolute 1.3.0's giant hand carries visitors out of Evergrowth and the Cathedral when time runs out, a Temporal Field tears the disc, or the link is closed. Older versions behave as before.
+
 ## 0.12.0
 
 - Add the Reishin to the Mycodoms: 3 blocks wide and 4 tall, with a bite, a stomp and a cloud of noxious gas. It eats Glirts, Rumpets and Tiollics, fights rust creatures, seeks out Eidolons from 40 blocks and runs from Locusts.

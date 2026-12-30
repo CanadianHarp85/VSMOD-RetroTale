@@ -1,0 +1,21 @@
+{
+ "ingredientPattern": "GB",
+ "width": 2,
+ "height": 1,
+ "shapeless": true,
+ "ingredients": {
+  "G": {
+   "type": "item",
+   "code": "retrotale:green-ooze"
+  },
+  "B": {
+   "type": "item",
+   "code": "retrotale:black-ooze"
+  }
+ },
+ "output": {
+  "type": "item",
+  "code": "retrotale:dirty-slime",
+  "quantity": 1
+ }
+}

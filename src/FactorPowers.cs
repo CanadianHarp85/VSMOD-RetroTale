@@ -61,7 +61,7 @@ public sealed class FactorPowers : ModSystem
     {
         var (id, socketed, husk) = Find(hand, server.World);
         float radius = TerrorRadius(id, husk);
-        bool held = radius > 0 && player.Alive && player.Controls.RightMouseDown && (!socketed || player.Controls.CtrlKey);
+        bool held = (radius > 0 || id == "crystalline") && player.Alive && player.Controls.RightMouseDown && (!socketed || player.Controls.CtrlKey);
         if (!uses.TryGetValue(uid, out var use))
         {
             if (!held) return;
@@ -70,6 +70,14 @@ public sealed class FactorPowers : ModSystem
         long now = server.World.ElapsedMilliseconds;
         bool pressed = held && !use.Held;
         use.Held = held;
+        if (id == "crystalline")
+        {
+            soulsuck.Set(player, 0);
+            if (!pressed || now < use.ReadyAt || !player.OnGround || CrystalGrowth.Line(player, 6) == 0) return;
+            // A Huskblade can use it again as soon as the last line has crumbled.
+            use.ReadyAt = now + (husk ? 4000 : 10000);
+            return;
+        }
         if (husk && held)
         {
             if (pressed) Sound(player);

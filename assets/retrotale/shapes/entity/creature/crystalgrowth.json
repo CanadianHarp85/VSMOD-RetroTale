@@ -1,0 +1,654 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "core": "retrotale:entity/creature/viore-core",
+  "shard": "retrotale:entity/creature/viore"
+ },
+ "elements": [
+  {
+   "name": "root",
+   "from": [
+    6.5,
+    -0.5,
+    6.5
+   ],
+   "to": [
+    9.5,
+    7.5,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#shard",
+     "uv": [
+      0,
+      0,
+      3,
+      8
+     ],
+     "glow": 200
+    },
+    "south": {
+     "texture": "#shard",
+     "uv": [
+      0,
+      0,
+      3,
+      8
+     ],
+     "glow": 200
+    },
+    "east": {
+     "texture": "#shard",
+     "uv": [
+      0,
+      0,
+      3,
+      8
+     ],
+     "glow": 200
+    },
+    "west": {
+     "texture": "#shard",
+     "uv": [
+      0,
+      0,
+      3,
+      8
+     ],
+     "glow": 200
+    },
+    "up": {
+     "texture": "#shard",
+     "uv": [
+      0,
+      0,
+      3,
+      3
+     ],
+     "glow": 200
+    },
+    "down": {
+     "texture": "#shard",
+     "uv": [
+      0,
+      0,
+      3,
+      3
+     ],
+     "glow": 200
+    }
+   },
+   "rotationOrigin": [
+    8.0,
+    -0.5,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "spire",
+     "from": [
+      0.4,
+      7.5,
+      0.4
+     ],
+     "to": [
+      2.6,
+      13.5,
+      2.6
+     ],
+     "faces": {
+      "north": {
+       "texture": "#core",
+       "uv": [
+        0,
+        0,
+        2.2,
+        6
+       ],
+       "glow": 200
+      },
+      "south": {
+       "texture": "#core",
+       "uv": [
+        0,
+        0,
+        2.2,
+        6
+       ],
+       "glow": 200
+      },
+      "east": {
+       "texture": "#core",
+       "uv": [
+        0,
+        0,
+        2.2,
+        6
+       ],
+       "glow": 200
+      },
+      "west": {
+       "texture": "#core",
+       "uv": [
+        0,
+        0,
+        2.2,
+        6
+       ],
+       "glow": 200
+      },
+      "up": {
+       "texture": "#core",
+       "uv": [
+        0,
+        0,
+        2.2,
+        2.2
+       ],
+       "glow": 200
+      },
+      "down": {
+       "texture": "#core",
+       "uv": [
+        0,
+        0,
+        2.2,
+        2.2
+       ],
+       "glow": 200
+      }
+     },
+     "rotationOrigin": [
+      1.5,
+      7.5,
+      1.5
+     ],
+     "children": [
+      {
+       "name": "tip",
+       "from": [
+        0.5,
+        6,
+        0.5
+       ],
+       "to": [
+        1.7,
+        9,
+        1.7
+       ],
+       "faces": {
+        "north": {
+         "texture": "#core",
+         "uv": [
+          0,
+          0,
+          1.2,
+          3
+         ],
+         "glow": 200
+        },
+        "south": {
+         "texture": "#core",
+         "uv": [
+          0,
+          0,
+          1.2,
+          3
+         ],
+         "glow": 200
+        },
+        "east": {
+         "texture": "#core",
+         "uv": [
+          0,
+          0,
+          1.2,
+          3
+         ],
+         "glow": 200
+        },
+        "west": {
+         "texture": "#core",
+         "uv": [
+          0,
+          0,
+          1.2,
+          3
+         ],
+         "glow": 200
+        },
+        "up": {
+         "texture": "#core",
+         "uv": [
+          0,
+          0,
+          1.2,
+          1.2
+         ],
+         "glow": 200
+        },
+        "down": {
+         "texture": "#core",
+         "uv": [
+          0,
+          0,
+          1.2,
+          1.2
+         ],
+         "glow": 200
+        }
+       },
+       "rotationOrigin": [
+        1.1,
+        6,
+        1.1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "a",
+     "from": [
+      2,
+      0.2,
+      -1.4
+     ],
+     "to": [
+      4.4,
+      9.2,
+      1.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.4,
+        9
+       ],
+       "glow": 200
+      },
+      "south": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.4,
+        9
+       ],
+       "glow": 200
+      },
+      "east": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.4,
+        9
+       ],
+       "glow": 200
+      },
+      "west": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.4,
+        9
+       ],
+       "glow": 200
+      },
+      "up": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.4,
+        2.4
+       ],
+       "glow": 200
+      },
+      "down": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.4,
+        2.4
+       ],
+       "glow": 200
+      }
+     },
+     "rotationOrigin": [
+      3.2,
+      0.2,
+      -0.2
+     ],
+     "rotationX": -24,
+     "rotationZ": -18
+    },
+    {
+     "name": "b",
+     "from": [
+      2,
+      0.2,
+      2.2
+     ],
+     "to": [
+      4.2,
+      7.2,
+      4.4
+     ],
+     "faces": {
+      "north": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.2,
+        7
+       ],
+       "glow": 200
+      },
+      "south": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.2,
+        7
+       ],
+       "glow": 200
+      },
+      "east": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.2,
+        7
+       ],
+       "glow": 200
+      },
+      "west": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.2,
+        7
+       ],
+       "glow": 200
+      },
+      "up": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.2,
+        2.2
+       ],
+       "glow": 200
+      },
+      "down": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.2,
+        2.2
+       ],
+       "glow": 200
+      }
+     },
+     "rotationOrigin": [
+      3.1,
+      0.2,
+      3.3
+     ],
+     "rotationX": 26,
+     "rotationZ": -20
+    },
+    {
+     "name": "c",
+     "from": [
+      -1.6,
+      0.2,
+      2.2
+     ],
+     "to": [
+      0.6,
+      8.2,
+      4.4
+     ],
+     "faces": {
+      "north": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.2,
+        8
+       ],
+       "glow": 200
+      },
+      "south": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.2,
+        8
+       ],
+       "glow": 200
+      },
+      "east": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.2,
+        8
+       ],
+       "glow": 200
+      },
+      "west": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.2,
+        8
+       ],
+       "glow": 200
+      },
+      "up": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.2,
+        2.2
+       ],
+       "glow": 200
+      },
+      "down": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2.2,
+        2.2
+       ],
+       "glow": 200
+      }
+     },
+     "rotationOrigin": [
+      -0.5,
+      0.2,
+      3.3
+     ],
+     "rotationX": 24,
+     "rotationZ": 22
+    },
+    {
+     "name": "d",
+     "from": [
+      -1.4,
+      0.2,
+      -1.6
+     ],
+     "to": [
+      0.6,
+      6.2,
+      0.4
+     ],
+     "faces": {
+      "north": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2,
+        6
+       ],
+       "glow": 200
+      },
+      "south": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2,
+        6
+       ],
+       "glow": 200
+      },
+      "east": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2,
+        6
+       ],
+       "glow": 200
+      },
+      "west": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2,
+        6
+       ],
+       "glow": 200
+      },
+      "up": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2,
+        2
+       ],
+       "glow": 200
+      },
+      "down": {
+       "texture": "#shard",
+       "uv": [
+        0,
+        0,
+        2,
+        2
+       ],
+       "glow": 200
+      }
+     },
+     "rotationOrigin": [
+      -0.4,
+      0.2,
+      -0.6
+     ],
+     "rotationX": -28,
+     "rotationZ": 24
+    }
+   ],
+   "attachmentpoints": [
+    {
+     "code": "Center",
+     "posX": 1.5,
+     "posY": 3,
+     "posZ": 1.5,
+     "rotationX": 0,
+     "rotationY": 0,
+     "rotationZ": 0
+    }
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "name": "idle",
+   "code": "idle",
+   "quantityframes": 200,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Hold",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "root": {
+       "offsetY": -15,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 5,
+     "elements": {
+      "root": {
+       "offsetY": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 112,
+     "elements": {
+      "root": {
+       "offsetY": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 122,
+     "elements": {
+      "root": {
+       "offsetY": -16,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 199,
+     "elements": {
+      "root": {
+       "offsetY": -16,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

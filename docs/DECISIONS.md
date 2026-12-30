@@ -1,5 +1,16 @@
 # RetroTale development decisions
 
+## 0.13.0
+
+- The three Rik'stenyta locations share one destination and one dialing recipe. The link's seed picks among them. The recipe and the lack of a time limit are provisional.
+- A geode's outside is hidden under lumpy rock, and one mouth of each of the nearest geodes faces the deck. One crystal in seven glows so an underground geode can be seen without a torch (not in the spec).
+- A drifter's thrown stone does 1 damage at every tier in 1.22.8, so the Geomonger's stones do 1 and its boulder 3. It throws one to three stones at a time.
+- An Orelet keeps about 3 blocks away: it backs off from a player who comes closer and follows one who walks off.
+- Gelorids are weakly hostile. Their health, and the Crysomar's 350 health and 12 damage, are provisional.
+- Shattered Viore are counted for the whole world and the count survives restarts. If there is no room for the Crysomar, the next Viore tries again.
+- Dirty Slime's ore sight lasts 45 seconds (provisional) and is drawn only for the player who ate it.
+- DiscTerrain writes chunk data directly and DiscLight computes sunlight and lamp light for each new column, because Manifold 0.6.1 lights nothing itself.
+
 ## 0.11.0
 
 - A held Factor or an ordinary socketed weapon uses half the Huskblade's starting radius (5 blocks), runs for 3 seconds and needs 10 seconds between uses. The designer set the Huskblade at 10 blocks with no cooldown and 2 more blocks per tier.

@@ -1,0 +1,29 @@
+{
+ "code": "dirty-slime",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "retrotale:item/creature/dirty-slime"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "items": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "attributes": {
+  "foodTags": [
+   "retrotale-slime"
+  ]
+ },
+ "class": "RetroTaleDirtySlime",
+ "nutritionProps": {
+  "satiety": 40,
+  "health": -2,
+  "foodcategory": "NoNutrition"
+ }
+}

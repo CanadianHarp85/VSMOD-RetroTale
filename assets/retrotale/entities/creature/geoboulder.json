@@ -1,0 +1,46 @@
+{
+ "code": "geoboulder",
+ "class": "EntityThrownStone",
+ "tags": [
+  "inanimate",
+  "projectile"
+ ],
+ "attributes": {
+  "isProjectile": true,
+  "physics": {
+   "groundDragFactor": 1,
+   "airDragFactor": 0.2
+  }
+ },
+ "hitboxSize": {
+  "x": 0.9,
+  "y": 0.9
+ },
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "retrotale:entity/creature/geoboulder"
+  },
+  "size": 1,
+  "behaviors": [
+   {
+    "code": "passivephysics"
+   },
+   {
+    "code": "interpolateposition"
+   }
+  ]
+ },
+ "server": {
+  "behaviors": [
+   {
+    "code": "passivephysics"
+   },
+   {
+    "code": "despawn",
+    "minSeconds": 60
+   }
+  ]
+ },
+ "sounds": {}
+}

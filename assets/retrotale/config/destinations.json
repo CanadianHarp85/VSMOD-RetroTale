@@ -392,5 +392,18 @@
       "rot": 4
     },
     "kind": "losting"
+  },
+  {
+    "id": "rikstenyta",
+    "implemented": true,
+    "name": "Rik'stenyta",
+    "color": "#7d5fa6",
+    "visitMinutes": null,
+    "focus": {
+      "basalt": 8,
+      "obsidian": 4,
+      "quartz": 4
+    },
+    "kind": "geode"
   }
 ]

@@ -1,0 +1,884 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "slime": "retrotale:entity/creature/gelorid",
+  "deep": "retrotale:entity/creature/gelorid-deep"
+ },
+ "elements": [
+  {
+   "name": "pool",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    16,
+    1.6,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#deep",
+     "uv": [
+      0,
+      0,
+      16,
+      1.6
+     ]
+    },
+    "south": {
+     "texture": "#deep",
+     "uv": [
+      0,
+      0,
+      16,
+      1.6
+     ]
+    },
+    "east": {
+     "texture": "#deep",
+     "uv": [
+      0,
+      0,
+      14,
+      1.6
+     ]
+    },
+    "west": {
+     "texture": "#deep",
+     "uv": [
+      0,
+      0,
+      14,
+      1.6
+     ]
+    },
+    "up": {
+     "texture": "#deep",
+     "uv": [
+      0,
+      0,
+      16,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#deep",
+     "uv": [
+      0,
+      0,
+      16,
+      14
+     ]
+    }
+   },
+   "rotationOrigin": [
+    8,
+    0,
+    8
+   ],
+   "children": [
+    {
+     "name": "rimA",
+     "from": [
+      -2,
+      0,
+      2
+     ],
+     "to": [
+      1,
+      1.1,
+      11
+     ],
+     "faces": {
+      "north": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        3,
+        1.1
+       ]
+      },
+      "south": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        3,
+        1.1
+       ]
+      },
+      "east": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        9,
+        1.1
+       ]
+      },
+      "west": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        9,
+        1.1
+       ]
+      },
+      "up": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        3,
+        9
+       ]
+      },
+      "down": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        3,
+        9
+       ]
+      }
+     },
+     "rotationOrigin": [
+      -0.5,
+      0,
+      6.5
+     ]
+    },
+    {
+     "name": "rimB",
+     "from": [
+      15,
+      0,
+      3
+     ],
+     "to": [
+      18,
+      1,
+      11
+     ],
+     "faces": {
+      "north": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        3,
+        1
+       ]
+      },
+      "south": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        3,
+        1
+       ]
+      },
+      "east": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        8,
+        1
+       ]
+      },
+      "west": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        8,
+        1
+       ]
+      },
+      "up": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        3,
+        8
+       ]
+      },
+      "down": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        3,
+        8
+       ]
+      }
+     },
+     "rotationOrigin": [
+      16.5,
+      0,
+      7.0
+     ]
+    },
+    {
+     "name": "rimC",
+     "from": [
+      3,
+      0,
+      -2.5
+     ],
+     "to": [
+      12,
+      1.2,
+      0.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        9,
+        1.2
+       ]
+      },
+      "south": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        9,
+        1.2
+       ]
+      },
+      "east": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        3,
+        1.2
+       ]
+      },
+      "west": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        3,
+        1.2
+       ]
+      },
+      "up": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        9,
+        3
+       ]
+      },
+      "down": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        9,
+        3
+       ]
+      }
+     },
+     "rotationOrigin": [
+      7.5,
+      0,
+      -1.0
+     ]
+    },
+    {
+     "name": "rimD",
+     "from": [
+      4,
+      0,
+      13.5
+     ],
+     "to": [
+      12,
+      1,
+      16.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        8,
+        1
+       ]
+      },
+      "south": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        8,
+        1
+       ]
+      },
+      "east": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        3,
+        1
+       ]
+      },
+      "west": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        3,
+        1
+       ]
+      },
+      "up": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        8,
+        3
+       ]
+      },
+      "down": {
+       "texture": "#deep",
+       "uv": [
+        0,
+        0,
+        8,
+        3
+       ]
+      }
+     },
+     "rotationOrigin": [
+      8.0,
+      0,
+      15.0
+     ]
+    },
+    {
+     "name": "dome",
+     "from": [
+      2,
+      1.4,
+      2
+     ],
+     "to": [
+      13.5,
+      3.0,
+      12
+     ],
+     "faces": {
+      "north": {
+       "texture": "#slime",
+       "uv": [
+        0,
+        0,
+        11.5,
+        1.6
+       ]
+      },
+      "south": {
+       "texture": "#slime",
+       "uv": [
+        0,
+        0,
+        11.5,
+        1.6
+       ]
+      },
+      "east": {
+       "texture": "#slime",
+       "uv": [
+        0,
+        0,
+        10,
+        1.6
+       ]
+      },
+      "west": {
+       "texture": "#slime",
+       "uv": [
+        0,
+        0,
+        10,
+        1.6
+       ]
+      },
+      "up": {
+       "texture": "#slime",
+       "uv": [
+        0,
+        0,
+        11.5,
+        10
+       ]
+      },
+      "down": {
+       "texture": "#slime",
+       "uv": [
+        0,
+        0,
+        11.5,
+        10
+       ]
+      }
+     },
+     "rotationOrigin": [
+      7.7,
+      1.4,
+      7
+     ],
+     "children": [
+      {
+       "name": "hump",
+       "from": [
+        1.4,
+        1.4,
+        2
+       ],
+       "to": [
+        8.4,
+        3.2,
+        8
+       ],
+       "faces": {
+        "north": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          7,
+          1.8
+         ]
+        },
+        "south": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          7,
+          1.8
+         ]
+        },
+        "east": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          6,
+          1.8
+         ]
+        },
+        "west": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          6,
+          1.8
+         ]
+        },
+        "up": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          7,
+          6
+         ]
+        },
+        "down": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          7,
+          6
+         ]
+        }
+       },
+       "rotationOrigin": [
+        4.9,
+        1.4,
+        5
+       ]
+      },
+      {
+       "name": "blobA",
+       "from": [
+        8.4,
+        1.2,
+        1
+       ],
+       "to": [
+        10.6,
+        2.5,
+        3.2
+       ],
+       "faces": {
+        "north": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          2.2,
+          1.3
+         ]
+        },
+        "south": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          2.2,
+          1.3
+         ]
+        },
+        "east": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          2.2,
+          1.3
+         ]
+        },
+        "west": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          2.2,
+          1.3
+         ]
+        },
+        "up": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          2.2,
+          2.2
+         ]
+        },
+        "down": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          2.2,
+          2.2
+         ]
+        }
+       },
+       "rotationOrigin": [
+        9.5,
+        1.2,
+        2.1
+       ]
+      },
+      {
+       "name": "blobB",
+       "from": [
+        0.6,
+        1.2,
+        7.4
+       ],
+       "to": [
+        2.2,
+        2.2,
+        9.0
+       ],
+       "faces": {
+        "north": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          1.6,
+          1
+         ]
+        },
+        "south": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          1.6,
+          1
+         ]
+        },
+        "east": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          1.6,
+          1
+         ]
+        },
+        "west": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          1.6,
+          1
+         ]
+        },
+        "up": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          1.6,
+          1.6
+         ]
+        },
+        "down": {
+         "texture": "#slime",
+         "uv": [
+          0,
+          0,
+          1.6,
+          1.6
+         ]
+        }
+       },
+       "rotationOrigin": [
+        1.4,
+        1.2,
+        8.2
+       ]
+      }
+     ]
+    }
+   ],
+   "attachmentpoints": [
+    {
+     "code": "Center",
+     "posX": 8,
+     "posY": 1,
+     "posZ": 7,
+     "rotationX": 0,
+     "rotationY": 0,
+     "rotationZ": 0
+    }
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "name": "idle",
+   "code": "idle",
+   "quantityframes": 70,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "dome": {
+       "offsetY": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "hump": {
+       "offsetX": -0.5,
+       "offsetY": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 35,
+     "elements": {
+      "dome": {
+       "offsetY": -0.5,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "hump": {
+       "offsetX": 0.8,
+       "offsetY": -0.4,
+       "offsetZ": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "walk",
+   "code": "walk",
+   "quantityframes": 40,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "dome": {
+       "offsetX": 1.4,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "hump": {
+       "offsetX": 1.6,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "rimA": {
+       "offsetX": 1.4,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "rimB": {
+       "offsetX": -1.4,
+       "offsetY": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 20,
+     "elements": {
+      "dome": {
+       "offsetX": -1.6,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "hump": {
+       "offsetX": -1.4,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "rimA": {
+       "offsetX": -1.4,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "rimB": {
+       "offsetX": 0.8,
+       "offsetY": 0,
+       "offsetZ": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "attack",
+   "code": "attack",
+   "quantityframes": 22,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Stop",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "dome": {
+       "offsetY": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "hump": {
+       "offsetY": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 9,
+     "elements": {
+      "dome": {
+       "offsetY": 1,
+       "offsetX": -1.4,
+       "offsetZ": 0
+      },
+      "hump": {
+       "offsetY": 1.6,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 21,
+     "elements": {
+      "dome": {
+       "offsetY": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "hump": {
+       "offsetY": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "die",
+   "code": "die",
+   "quantityframes": 24,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Hold",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "dome": {
+       "offsetY": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "hump": {
+       "offsetY": 0,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    },
+    {
+     "frame": 23,
+     "elements": {
+      "dome": {
+       "offsetY": -1.5,
+       "offsetX": 0,
+       "offsetZ": 0
+      },
+      "hump": {
+       "offsetY": -1.7,
+       "offsetX": 0,
+       "offsetZ": 0
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

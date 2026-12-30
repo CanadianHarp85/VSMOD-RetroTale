@@ -33,5 +33,6 @@
   "sand": [{ "code": "game:sand-*", "class": "block" }],
   "copper-ingot": [{ "code": "game:ingot-copper", "class": "item" }],
   "meteoric-iron-ingot": [{ "code": "game:ingot-meteoriciron", "class": "item" }],
-  "basalt": [{ "code": "game:rock-basalt", "class": "block" }]
+  "basalt": [{ "code": "game:rock-basalt", "class": "block" }],
+  "obsidian": [{ "code": "game:rock-obsidian", "class": "block" }, { "code": "game:stone-obsidian", "class": "item" }]
 }

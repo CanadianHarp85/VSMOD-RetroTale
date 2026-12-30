@@ -1,0 +1,18 @@
+{
+ "code": "green-ooze",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "retrotale:item/creature/green-ooze"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "items": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ }
+}

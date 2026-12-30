@@ -1,0 +1,34 @@
+{
+ "code": "crystalgrowth",
+ "class": "RetroTaleCrystalGrowth",
+ "tags": [
+  "inanimate"
+ ],
+ "hitboxSize": {
+  "x": 1,
+  "y": 1.1
+ },
+ "client": {
+  "renderer": "Shape",
+  "shape": {
+   "base": "retrotale:entity/creature/crystalgrowth"
+  },
+  "size": 1,
+  "behaviors": [],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "blendMode": "Average",
+    "weight": 1,
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   }
+  ]
+ },
+ "server": {
+  "behaviors": []
+ },
+ "sounds": {}
+}
