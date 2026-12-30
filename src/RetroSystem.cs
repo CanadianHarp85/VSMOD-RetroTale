@@ -31,6 +31,7 @@ public sealed partial class RetroSystem : ModSystem
     private VoidGravity? voidGravity;
     private VoidEncounters? voidEncounters;
     private VoidVisuals? voidVisuals;
+    private MazeMap? mazeMap;
     private ClocheLights? clocheLights;
     private readonly Dictionary<string, (long Sync, long Trace)> lastClock = new();
     private readonly Dictionary<string, (object Ticket, long Deadline)> loadingReturn = new();
@@ -143,6 +144,7 @@ public sealed partial class RetroSystem : ModSystem
     public override void StartClientSide(ICoreClientAPI capi)
     {
         voidVisuals = new VoidVisuals(capi);
+        mazeMap = new MazeMap(capi, Destinations);
         violetSky = new VioletSkyRenderer(capi, Mod.Logger);
         clocheLights = new ClocheLights(capi);
         var channel = capi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>()
@@ -318,6 +320,7 @@ public sealed partial class RetroSystem : ModSystem
         voidGravity?.Dispose();
         voidEncounters?.Dispose();
         voidVisuals?.Dispose();
+        mazeMap?.Dispose();
         clocheLights?.Dispose();
         arcticKingHarvest?.Dispose();
         brigandTraders?.Dispose();

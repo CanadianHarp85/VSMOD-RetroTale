@@ -179,3 +179,4 @@
 
 - Chart reads "chart:scanTopY" from a dimension's metadata and looks for ground from there down. DestinationInstances.MapTop sets it for roofed discs. A new roofed disc needs its own height there, inside the room and under the roof.
 - The world map has thirteen colors. A block picks one with the attribute mapColorCode. Blocks that let rain through are skipped, so giant petals no longer do.
+- Dungeon maps stay hidden until explored (user, 0.18.2). src/MazeMap.cs patches Chart's TrySamplePixel by name and keeps the explored cells on the client under ModData/RetroTale/explored.

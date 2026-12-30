@@ -1,8 +1,12 @@
 # RetroTale changelog
 
+## 0.18.2
+
+- With Chart, the maps of the Buried Labyrinth, Shattered Depths and Jonas' Workshop stay blank until you walk there. The map fills in nine steps around you and never through a wall. It is remembered for each dungeon.
+
 ## 0.18.1
 
-- Shrines let Lost Relics 1.6.0's Book of Rituals work on them.
+- Shrines let Lost Relics 1.6.0's Tome of Rituals work on them.
 
 ## 0.18.0
 
