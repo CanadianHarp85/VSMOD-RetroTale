@@ -16,7 +16,6 @@
  "resistance": 0.7,
  "replaceable": 400,
  "lightAbsorption": 1,
- "rainPermeable": true,
  "materialDensity": 300,
  "combustibleProps": {
   "burnTemperature": 600,
@@ -46,6 +45,32 @@
  "textures": {
   "all": {
    "base": "retrotale:block/flos/petal-{color}"
+  }
+ },
+ "attributesByType": {
+  "*-red": {
+   "mapColorCode": "road"
+  },
+  "*-orange": {
+   "mapColorCode": "desert"
+  },
+  "*-yellow": {
+   "mapColorCode": "desert"
+  },
+  "*-pink": {
+   "mapColorCode": "glacier"
+  },
+  "*-magenta": {
+   "mapColorCode": "road"
+  },
+  "*-violet": {
+   "mapColorCode": "devastation"
+  },
+  "*-blue": {
+   "mapColorCode": "lake"
+  },
+  "*-white": {
+   "mapColorCode": "glacier"
   }
  }
 }

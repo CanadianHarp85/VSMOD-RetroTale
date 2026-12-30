@@ -16,7 +16,6 @@
  "resistance": 0.7,
  "replaceable": 400,
  "lightAbsorption": 1,
- "rainPermeable": true,
  "materialDensity": 300,
  "combustibleProps": {
   "burnTemperature": 600,
@@ -32,5 +31,8 @@
   "all": {
    "base": "retrotale:block/flos/leaf"
   }
+ },
+ "attributes": {
+  "mapColorCode": "plant"
  }
 }

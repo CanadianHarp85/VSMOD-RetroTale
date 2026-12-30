@@ -75,6 +75,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
                     "skytedel" or "evergrowth" or "cathedral-of-eternity" => 2, _ => 1 })
                 .WithRespawnBehavior(RespawnBehavior.Overworld);
             if (definition.Kind is "void" or "haunted" or "losting") builder.WithDarkSky(104);
+            if (MapTop(definition) is int top) builder.WithMetadata("chart:scanTopY", top);
             builder.Create();
         }
         catch
@@ -83,6 +84,22 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             throw;
         }
     }
+
+    /// <summary>
+    /// Where the Chart mod starts looking for ground when it draws the map. Roofed discs need this, or their map is only the roof.
+    /// Open discs return null.
+    /// </summary>
+    internal static int? MapTop(DestinationDefinition definition) => definition switch
+    {
+        { Id: "void-monarchium" } => Township.Floor + 8,
+        { Id: "hollow-of-rust" } => Township.Floor + 7,
+        { Kind: "dungeon" } => Township.Floor + 6,
+        { Kind: "fungal" } => Township.Floor + 20,
+        { Kind: "lava" } => Township.Floor + 7,
+        // One below the dark sky.
+        { Kind: "void" or "haunted" or "losting" } => 103,
+        _ => null
+    };
 
     /// <summary>Corrects each existing Mycodom's pools once, the first time its cavern is loaded.</summary>
     internal void RepairMycodomPools()

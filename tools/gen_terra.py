@@ -22,6 +22,8 @@ def smears(c):
 for i, (name, c) in enumerate(CLAYS.items()):
     tex(name, c, 3, 500 + i, smears(c), folder="terra", kind="block")
 dump({"code": "cavernclay", "variantgroups": [{"code": "color", "states": list(CLAYS)}], "creativeinventory": {"general": ["*"], "construction": ["*"], "almostmods": ["*"]},
+      "attributesByType": {"*-black": {"mapColorCode": "devastation"}, "*-white": {"mapColorCode": "glacier"}, "*-cream": {"mapColorCode": "glacier"}, "*-yellow": {"mapColorCode": "desert"},
+                           "*-orange": {"mapColorCode": "road"}, "*-green": {"mapColorCode": "plant"}, "*": {"mapColorCode": "settlement"}},
       "blockmaterial": "Soil", "drawtype": "Cube", "resistance": 2, "replaceable": 700, "lightAbsorption": 99, "materialDensity": 1500,
       "textures": {"all": {"base": "retrotale:block/terra/{color}"}},
       "sounds": {"walk": "game:walk/grass", "place": "game:block/dirt", "break": "game:block/dirt", "hit": "game:block/dirt"}}, "blocktypes", "cavernclay.json")

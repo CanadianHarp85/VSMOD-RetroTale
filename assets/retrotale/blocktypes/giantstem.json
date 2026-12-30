@@ -16,7 +16,6 @@
  "resistance": 2,
  "replaceable": 400,
  "lightAbsorption": 1,
- "rainPermeable": true,
  "materialDensity": 300,
  "combustibleProps": {
   "burnTemperature": 600,
@@ -34,6 +33,9 @@
   }
  },
  "climbable": true,
+ "attributes": {
+  "mapColorCode": "plant"
+ },
  "drops": [
   {
    "type": "item",

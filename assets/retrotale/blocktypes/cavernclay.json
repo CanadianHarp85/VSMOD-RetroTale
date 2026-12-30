@@ -28,6 +28,29 @@
    "*"
   ]
  },
+ "attributesByType": {
+  "*-black": {
+   "mapColorCode": "devastation"
+  },
+  "*-white": {
+   "mapColorCode": "glacier"
+  },
+  "*-cream": {
+   "mapColorCode": "glacier"
+  },
+  "*-yellow": {
+   "mapColorCode": "desert"
+  },
+  "*-orange": {
+   "mapColorCode": "road"
+  },
+  "*-green": {
+   "mapColorCode": "plant"
+  },
+  "*": {
+   "mapColorCode": "settlement"
+  }
+ },
  "blockmaterial": "Soil",
  "drawtype": "Cube",
  "resistance": 2,

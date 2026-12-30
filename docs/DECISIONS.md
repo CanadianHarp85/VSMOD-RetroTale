@@ -174,3 +174,8 @@
 - Terra's recipe (4 each of bauxite, chalk, limestone and clay) and its unlimited visit are provisional. It has no creatures, since none were described.
 - The game only allows tin in hard rock, so Terra's cassiterite sits in knots of granite.
 - Clayverns mix the game's four hardened clays with cavernclay in ten more colors. Pockets of blue, fire and red raw clay can be dug for pottery.
+
+## 0.18.0
+
+- Chart reads "chart:scanTopY" from a dimension's metadata and looks for ground from there down. DestinationInstances.MapTop sets it for roofed discs. A new roofed disc needs its own height there, inside the room and under the roof.
+- The world map has thirteen colors. A block picks one with the attribute mapColorCode. Blocks that let rain through are skipped, so giant petals no longer do.

@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.18.0
+
+- With the Chart mod, every disc now has a usable world map. Thirteen roofed or dark-skied discs used to show only their roof: the three dungeons, Hollow of Rust, the three void discs, the three Mycodoms, Losting, Canaglia and the unfinished haunted disc.
+- Giant flowers and colored clay show in fitting colors on the map.
+
 ## 0.17.0
 
 - Add Terra, bare hills of bauxite, chalk and limestone over clayverns: wide caverns made of clay in every color, joined by passages, with ways up to daylight and some open roofs. Coal and tin are plentiful. There is no copper, iron, silver or gold.

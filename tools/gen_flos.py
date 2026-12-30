@@ -5,6 +5,9 @@ from creature_lib import *
 PETALS = {"red": (206, 34, 40), "orange": (246, 126, 28), "yellow": (250, 208, 48), "pink": (246, 142, 184), "magenta": (208, 44, 142),
           "violet": (138, 74, 206), "blue": (74, 110, 224), "white": (240, 238, 228)}
 
+# The closest colors the world map has.
+MAP = {"red": "road", "orange": "desert", "yellow": "desert", "pink": "glacier", "magenta": "road", "violet": "devastation", "blue": "lake", "white": "glacier"}
+
 
 def veins(c, dark=.84, light=1.1):
     """Soft streaks that run along the petal."""
@@ -19,7 +22,7 @@ def veins(c, dark=.84, light=1.1):
 
 def block(code, material, texture, resistance, **more):
     dump({"code": code, "creativeinventory": {"general": ["*"], "flora": ["*"], "almostmods": ["*"]}, "blockmaterial": material, "drawtype": "Cube", "resistance": resistance,
-          "replaceable": 400, "lightAbsorption": 1, "rainPermeable": True, "materialDensity": 300,
+          "replaceable": 400, "lightAbsorption": 1, "materialDensity": 300,
           "combustibleProps": {"burnTemperature": 600, "burnDuration": 8},
           "sounds": {"walk": "game:walk/grass", "place": "game:block/plant", "break": "game:block/plant", "hit": "game:block/plant"}, **texture, **more}, "blocktypes", code + ".json")
 
@@ -39,8 +42,9 @@ def leaf(im, r):
 
 tex("leaf", (70, 132, 52), 5, 421, leaf, folder="flos", kind="block")
 tex("pollen", (232, 172, 40), 22, 422, specks((255, 232, 120), 46), folder="flos", kind="block")
-block("giantpetal", "Leaves", {"variantgroups": [{"code": "color", "states": list(PETALS)}], "textures": {"all": {"base": "retrotale:block/flos/petal-{color}"}}}, .7)
-block("giantstem", "Wood", {"textures": {"all": {"base": "retrotale:block/flos/stem"}}}, 2, climbable=True,
+block("giantpetal", "Leaves", {"variantgroups": [{"code": "color", "states": list(PETALS)}], "textures": {"all": {"base": "retrotale:block/flos/petal-{color}"}},
+      "attributesByType": {"*-" + c: {"mapColorCode": m} for c, m in MAP.items()}}, .7)
+block("giantstem", "Wood", {"textures": {"all": {"base": "retrotale:block/flos/stem"}}}, 2, climbable=True, attributes={"mapColorCode": "plant"},
       drops=[{"type": "item", "code": "game:drygrass", "quantity": {"avg": 3, "var": 1}}])
-block("giantleaf", "Leaves", {"textures": {"all": {"base": "retrotale:block/flos/leaf"}}}, .7)
-block("giantpollen", "Leaves", {"textures": {"all": {"base": "retrotale:block/flos/pollen"}}}, .8, lightHsv=[8, 4, 7], vertexFlags={"glowLevel": 60})
+block("giantleaf", "Leaves", {"textures": {"all": {"base": "retrotale:block/flos/leaf"}}}, .7, attributes={"mapColorCode": "plant"})
+block("giantpollen", "Leaves", {"textures": {"all": {"base": "retrotale:block/flos/pollen"}}}, .8, attributes={"mapColorCode": "desert"}, lightHsv=[8, 4, 7], vertexFlags={"glowLevel": 60})
