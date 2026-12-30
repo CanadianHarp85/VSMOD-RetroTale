@@ -385,7 +385,7 @@
     "implemented": true,
     "name": "Losting",
     "color": "#483b51",
-    "visitMinutes": null,
+    "visitMinutes": 108,
     "focus": {
       "charcoal": 8,
       "bone": 4,
@@ -398,7 +398,7 @@
     "implemented": true,
     "name": "Rik'stenyta",
     "color": "#7d5fa6",
-    "visitMinutes": null,
+    "visitMinutes": 37,
     "focus": {
       "basalt": 8,
       "obsidian": 4,
@@ -411,7 +411,7 @@
     "implemented": true,
     "name": "Canaglia",
     "color": "#c9501e",
-    "visitMinutes": 40,
+    "visitMinutes": 52,
     "focus": {
       "charcoal": 6,
       "basalt": 2,
@@ -426,12 +426,25 @@
     "implemented": true,
     "name": "Shifted",
     "color": "#7f8f78",
-    "visitMinutes": 40,
+    "visitMinutes": 23,
     "focus": {
       "gravel": 8,
       "fern": 4,
       "stick": 4
     },
     "kind": "gravel"
+  },
+  {
+    "id": "flos",
+    "implemented": true,
+    "name": "Flos",
+    "color": "#e58fb8",
+    "visitMinutes": null,
+    "focus": {
+      "flower": 8,
+      "honeycomb": 4,
+      "terra-preta": 4
+    },
+    "kind": "flowers"
   }
 ]

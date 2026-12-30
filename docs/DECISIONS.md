@@ -2,7 +2,7 @@
 
 ## 0.13.0
 
-- The three Rik'stenyta locations share one destination and one dialing recipe. The link's seed picks among them. The recipe and the lack of a time limit are provisional.
+- The three Rik'stenyta locations share one destination and one dialing recipe. The link's seed picks among them. The recipe is provisional.
 - A geode's outside is hidden under lumpy rock, and one mouth of each of the nearest geodes faces the deck. One crystal in seven glows so an underground geode can be seen without a torch (not in the spec).
 - A drifter's thrown stone does 1 damage at every tier in 1.22.8, so the Geomonger's stones do 1 and its boulder 3. It throws one to three stones at a time.
 - An Orelet keeps about 3 blocks away: it backs off from a player who comes closer and follows one who walks off.
@@ -153,13 +153,18 @@
 
 ## 0.14.0
 
-- Canaglia's recipe is the user's (0.15.0): 6 charcoal, 2 basalt, 2 obsidian, 4 iron, 2 meteoric iron. Its 40 minute visit is provisional.
+- Canaglia's recipe is the user's (0.15.0): 6 charcoal, 2 basalt, 2 obsidian, 4 iron, 2 meteoric iron. 
 - Pillars must stay crossable: the deck, islands and pillars were checked with jumps of at most three empty blocks and one block up.
 - The Embergloss's ingot chances are provisional.
 
 ## 0.15.0
 
-- Shifted's recipe (8 gravel, 4 ferns, 4 sticks) and 40 minute visit are provisional.
+- Shifted's recipe (8 gravel, 4 ferns, 4 sticks) is provisional.
 - The user's text names "the voidbramble" but no such block existed, so it is a new block mixed with the Void Tangle's Tanglewood.
 - "Unless you use range" is read as any projectile hit. The Lycuv splits into five, and the last of the five to die drops the Mutant Factor.
 - The Mutant Factor never becomes a Terrorist or Fearmonger Factor, since those are the crafted top of the Terror line.
+
+## 0.16.0
+
+- "Vanilla flowers" accepts any flower block from the game. Flos has no creatures or dangers besides the bees, since none were described.
+- High fertility soil is the game's soil-compost and terra preta is its soil-high.

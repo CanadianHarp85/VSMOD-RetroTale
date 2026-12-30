@@ -174,8 +174,8 @@ internal sealed class Rikstenyta(int seed) : DiscTerrain(seed)
     {
         double glass = Noise(x, y, z, 15, 51) + .3 * Noise(x, y, z, 5, 52);
         if (glass > (hot ? .05 : .38)) return obsidian;
-        // This is an untimed world, so it carries a tenth more ore than usual.
-        return Vein(x, y, z, ores, .2 * 1.1) is var vein and not 0 ? vein : basalt;
+        // A timed world carries half as much ore again.
+        return Vein(x, y, z, ores, .2 * 1.5) is var vein and not 0 ? vein : basalt;
     }
 
     /// <summary>Plants crystals on every inner face of a geode. They always point away from the rock that holds them.</summary>

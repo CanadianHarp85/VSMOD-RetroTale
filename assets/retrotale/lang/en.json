@@ -258,5 +258,17 @@
   "mutant-factor-progress": "Kills watched: {0}",
   "mutant-factor-settled": "The Mutant Factor has settled. It is now a {0}.",
   "factor-mutant-normal": "Mutant Factor: becomes another Factor after 6 to 14 kills with this weapon",
-  "factor-mutant-husk": "Mutant Factor: becomes another Factor after 6 to 14 kills with this weapon"
+  "factor-mutant-husk": "Mutant Factor: becomes another Factor after 6 to 14 kills with this weapon",
+  "block-giantpetal-red": "Giant red petal",
+  "block-giantpetal-orange": "Giant orange petal",
+  "block-giantpetal-yellow": "Giant yellow petal",
+  "block-giantpetal-pink": "Giant pink petal",
+  "block-giantpetal-magenta": "Giant magenta petal",
+  "block-giantpetal-violet": "Giant violet petal",
+  "block-giantpetal-blue": "Giant blue petal",
+  "block-giantpetal-white": "Giant white petal",
+  "block-giantstem": "Giant flower stem",
+  "block-giantleaf": "Giant leaf",
+  "block-giantpollen": "Giant pollen",
+  "blockdesc-giantstem": "Rough enough to climb."
 }

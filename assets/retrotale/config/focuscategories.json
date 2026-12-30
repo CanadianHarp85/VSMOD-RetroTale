@@ -38,5 +38,8 @@
   "iron-ingot": [{ "code": "game:ingot-iron", "class": "item" }],
   "gravel": [{"code": "game:gravel-*", "class": "block"}],
   "fern": [{"code": "game:fern-*", "class": "block"}, {"code": "game:tallfern", "class": "block"}],
-  "stick": [{"code": "game:stick", "class": "item"}]
+  "stick": [{"code": "game:stick", "class": "item"}],
+  "flower": [{"code": "game:flower-*-free", "class": "block"}, {"code": "game:flower-croton-*", "class": "block"}, {"code": "game:flower-rafflesia-*", "class": "block"}],
+  "honeycomb": [{"code": "game:honeycomb", "class": "item"}],
+  "terra-preta": [{"code": "game:soil-high-*", "class": "block"}]
 }

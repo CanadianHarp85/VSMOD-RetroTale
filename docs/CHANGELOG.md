@@ -1,5 +1,11 @@
 # RetroTale changelog
 
+## 0.16.0
+
+- Add Flos, an endless meadow under flowers up to 30 blocks tall: daisies, poppies, tulips, bells, dahlias and alliums in eight colors. Wild beehives hang under most blooms, and skeps and hollow logs stand between them. The soil is medium fertility, sometimes high fertility and rarely terra preta. Dial it with 8 flowers, 4 honeycomb and 4 terra preta. There is no time limit.
+- Add giant petals, leaves, pollen and climbable stems as blocks. Pollen glows.
+- Set visit times: Losting 108 minutes, Canaglia 52, Rik'stenyta 37 and Shifted 23. Rik'stenyta carries 50% more ore now that it is timed.
+
 ## 0.15.0
 
 - Add Shifted, rolling gravel hills with no grass, buried under ferns, reeds, bamboo and fern trees, with large thickets of Voidbramble. Dial it with 8 gravel, 4 ferns and 4 sticks. A visit lasts 40 minutes and ore is 50% more common.

@@ -58,3 +58,7 @@ SniperGecko wrote the quoted text. Anything outside quotation marks is a note. D
 
 - "At least one creature from every disc should have a factor drop."
 - Untimed worlds generate 10% more ore, timed worlds 50% more.
+
+## Visit times
+
+The designer's list (2026-12-30) gives 22 times: Forgotten Township 11, Brigand Spire 35, Chieftain's Hold 20, Silent Archive 6, Buried Labyrinth 220, Shattered Depths 115, Twisted Spire 32, Hollow of Rust 130, Arctic King's Valley 75, Jonas' Workshop 20, Deserted Valley 18, Skytedel 56, Discus 27, Evergrowth 43, Nihlium 9. Unlimited: Void Tangle, Cathedral of Eternity, the three Mycodoms, Voidspires, Void Monarchium and Flos. Added later that day: Losting 108, Canaglia 52, Rik'stenyta 37, Shifted 23.

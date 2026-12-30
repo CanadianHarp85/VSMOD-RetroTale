@@ -1,0 +1,36 @@
+{
+ "code": "giantleaf",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "flora": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "blockmaterial": "Leaves",
+ "drawtype": "Cube",
+ "resistance": 0.7,
+ "replaceable": 400,
+ "lightAbsorption": 1,
+ "rainPermeable": true,
+ "materialDensity": 300,
+ "combustibleProps": {
+  "burnTemperature": 600,
+  "burnDuration": 8
+ },
+ "sounds": {
+  "walk": "game:walk/grass",
+  "place": "game:block/plant",
+  "break": "game:block/plant",
+  "hit": "game:block/plant"
+ },
+ "textures": {
+  "all": {
+   "base": "retrotale:block/flos/leaf"
+  }
+ }
+}
