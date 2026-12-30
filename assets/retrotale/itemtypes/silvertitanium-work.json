@@ -1,0 +1,61 @@
+{
+ "code": "workitem",
+ "class": "ItemWorkItem",
+ "maxstacksize": 1,
+ "storageFlags": 5,
+ "materialDensity": 7500,
+ "variantgroups": [
+  {
+   "code": "metal",
+   "states": [
+    "silvertitanium"
+   ]
+  }
+ ],
+ "texture": {
+  "base": "game:block/metal/ingot/silvertitanium"
+ },
+ "combustibleProps": {
+  "meltingPoint": 1668,
+  "meltingDuration": 30,
+  "smeltedRatio": 1
+ },
+ "attributes": {
+  "workableTemperature": 800,
+  "requiresAnvilTier": 3,
+  "baseMaterialDomain": "retrotale",
+  "handbook": {
+   "exclude": true
+  },
+  "onTongTransform": {
+   "translation": {
+    "x": -0.9,
+    "y": -0.74,
+    "z": -0.39
+   },
+   "rotation": {
+    "x": -102,
+    "y": -109,
+    "z": 16
+   }
+  },
+  "onMetalTongTransform": {
+   "translation": {
+    "x": -1.2,
+    "y": -0.74,
+    "z": -0.59
+   },
+   "rotation": {
+    "x": -90,
+    "y": -102,
+    "z": -92
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.6,
+    "z": 0.5
+   },
+   "scale": 0.93
+  }
+ }
+}

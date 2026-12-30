@@ -1,0 +1,10 @@
+[
+ {
+  "file": "game:blocktypes/legacy/ingotpile.json",
+  "op": "add",
+  "path": "/textures/silvertitanium",
+  "value": {
+   "base": "game:block/metal/ingot/silvertitanium"
+  }
+ }
+]

@@ -199,3 +199,8 @@
 - The permanent forge is one place for the whole world, not one per player or per Transplanar. Any Transplanar can be set to it with both relics.
 - The red bloomeries, their chimneys and the Molten Furnace can't be broken in survival. They never drop, so a slip would have cost one for good.
 - The recipe sits in destinations.json as "vulcan-forge" with implemented false, which keeps it out of the scrolls and the ordinary link code. src/VulcanForge.cs does the travel.
+
+## 0.22.0
+
+- Mirror Shield: chances and shares are the user's (2026-12-30), and so is "the holder still takes the full hit". No older design for it was found in any mod, branch or note. Block values, durability 900, 40 to 60 percent alloy, three ingots and the look are provisional.
+- The alloy is retrotale:ingot-silvertitanium. The Molten Furnace went from 1600 to 1700 degrees so that it can melt titanium.

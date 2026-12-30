@@ -301,7 +301,8 @@ public sealed class BlockMoltenFurnace : Block
 
 public sealed class MoltenFurnace : BlockEntityFirepit
 {
-    internal const int Heat = 1600;
+    // Titanium melts at 1668 degrees. No ordinary fire gets that hot.
+    internal const int Heat = 1700;
     public override string DialogTitle => Lang.Get("retrotale:block-moltenfurnace");
     internal bool Untouched => inputSlot.Empty && outputSlot.Empty && !given;
     private bool given;

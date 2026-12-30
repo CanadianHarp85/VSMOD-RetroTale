@@ -16,6 +16,13 @@ One lasting place per world, `retrotale:vulcan_forge`. It is not a disc: it has 
 - The bolt is thrown like a spear for 8 damage. Lightning then hits everything within 3 blocks for 10, except the thrower. It can be picked up and thrown again, 500 times.
 - The lightning is only drawn on the client. The game's own strike is never used, since that one starts fires.
 
+## The Mirror Shield (0.22.0)
+- The Molten Furnace holds 1700 degrees since 0.22.0. Titanium melts at 1668, so this is the only place where ilmenite becomes titanium and where the alloy can be made.
+- Melt silver and titanium in a crucible, 40 to 60 percent each. Cast it into ingots.
+- Heat three ingots to 800 degrees and hammer them into a Mirror Shield on an iron anvil or better.
+- User's numbers: every hit has a 70% chance to hurt the attacker as well, with 90% of lightning and fire damage, 10% of melee damage and 5% of thrown damage. The holder still takes the hit.
+- Claude's choices: it works while held in either hand, raised or not, from any side. The share is taken from the attack before armor. Fire or lightning that nobody caused has no attacker to go back to. Thrown fire or lightning counts as fire or lightning. Reflected damage is never reflected again.
+
 ## The permanent forge (0.21.0)
 - A repaired and supplied Dynamic Transplanar takes sixteen items: bloomery base, bloomery chimney, forge, steel anvil, steel hammer, steel tongs, and two ingots each of copper, any bronze, iron, meteoric iron and steel. Then right-click it with the Tongs of Lemnos and with the Hammer of Hephaestus Successor.
 - The first trip uses up the sixteen items and gives both relics back. If the trip fails, everything stays on the Transplanar.

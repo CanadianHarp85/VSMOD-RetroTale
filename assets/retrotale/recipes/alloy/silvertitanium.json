@@ -1,0 +1,20 @@
+{
+ "ingredients": [
+  {
+   "type": "item",
+   "code": "game:ingot-silver",
+   "minratio": 0.4,
+   "maxratio": 0.6
+  },
+  {
+   "type": "item",
+   "code": "game:ingot-titanium",
+   "minratio": 0.4,
+   "maxratio": 0.6
+  }
+ ],
+ "output": {
+  "type": "item",
+  "code": "retrotale:ingot-silvertitanium"
+ }
+}
