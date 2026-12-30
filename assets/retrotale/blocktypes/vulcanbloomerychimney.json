@@ -1,0 +1,61 @@
+{
+ "code": "vulcanbloomerychimney",
+ "class": "RetroTaleVulcanChimney",
+ "blockmaterial": "Ceramic",
+ "shape": {
+  "base": "game:block/clay/bloomery/chimney"
+ },
+ "textures": {
+  "inside": {
+   "base": "retrotale:block/vulcan/bloomery-inside"
+  },
+  "chimney": {
+   "base": "retrotale:block/vulcan/bloomery-chimney"
+  }
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "replaceable": 400,
+ "resistance": 8,
+ "maxstacksize": 1,
+ "lightAbsorption": 0,
+ "sounds": {
+  "walk": "game:walk/stone",
+  "place": "game:block/ceramicplace",
+  "byTool": {
+   "Pickaxe": {
+    "hit": "game:block/rock-hit-pickaxe",
+    "break": "game:block/rock-break-pickaxe"
+   }
+  }
+ },
+ "collisionbox": {
+  "x1": 0.0625,
+  "y1": 0,
+  "z1": 0.0625,
+  "x2": 0.9375,
+  "y2": 0.625,
+  "z2": 0.9375
+ },
+ "selectionbox": {
+  "x1": 0.0625,
+  "y1": 0,
+  "z1": 0.0625,
+  "x2": 0.9375,
+  "y2": 0.625,
+  "z2": 0.9375
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "drops": []
+}

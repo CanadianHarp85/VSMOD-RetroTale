@@ -180,3 +180,10 @@
 - Chart reads "chart:scanTopY" from a dimension's metadata and looks for ground from there down. DestinationInstances.MapTop sets it for roofed discs. A new roofed disc needs its own height there, inside the room and under the roof.
 - The world map has thirteen colors. A block picks one with the attribute mapColorCode. Blocks that let rain through are skipped, so giant petals no longer do.
 - Dungeon maps stay hidden until explored (user, 0.18.2). src/MazeMap.cs patches Chart's TrySamplePixel by name and keeps the explored cells on the client under ModData/RetroTale/explored.
+
+## 0.19.0
+
+- The Vulcan Forge is a place of its own, not a disc. See docs/VULCAN_FORGE.md. The user asked Claude to build it and will touch it up by hand.
+- A bloomery counts as full with six fuel and as much ore as that fuel can smelt.
+- The Molten Furnace holds 1600 degrees. The two forges get five coal again when somebody arrives and they are out.
+- The Tongs of Lemnos are in Lost Relics 1.7.0. The item only exists while RetroTale is installed.

@@ -36,7 +36,22 @@ void main()
         horizon = mix(vec3(0.74, 0.12, 0.03), vec3(1.0, 0.46, 0.12), haze);
         zenith = vec3(0.25, 0.01, 0.09);
     }
-    outColor = vec4(mix(horizon, zenith, height), 1.0);
+    vec3 color = mix(horizon, zenith, height);
+    if (skyMode == 5)
+    {
+        // A sunset that never ends. The glow gathers around the sun behind the smithing house.
+        float toward = max(0.0, dot(direction, normalize(vec3(0.3, 0.17, 0.94))));
+        horizon = mix(vec3(0.62, 0.24, 0.30), vec3(1.0, 0.55, 0.22), pow(toward, 2.0));
+        vec3 middle = mix(vec3(0.36, 0.17, 0.36), vec3(0.93, 0.36, 0.25), pow(toward, 3.0));
+        zenith = vec3(0.13, 0.11, 0.30);
+        color = mix(mix(horizon, middle, smoothstep(0.0, 0.28, direction.y)), zenith, smoothstep(0.2, 0.9, direction.y));
+        // Thin bands of lit cloud.
+        float band = sin(direction.y * 46.0 + 2.2 * sin(direction.x * 4.0 + direction.z * 3.0));
+        color += vec3(0.16, 0.07, 0.03) * smoothstep(0.55, 1.0, band) * smoothstep(0.02, 0.12, direction.y) * (1.0 - smoothstep(0.3, 0.55, direction.y));
+        color += vec3(1.0, 0.62, 0.25) * (0.35 * pow(toward, 18.0) + 0.5 * pow(toward, 160.0));
+        color = min(color, vec3(1.0));
+    }
+    outColor = vec4(color, 1.0);
     outGlow = vec4(0.0);
 #if SSAOLEVEL > 0
     outGNormal = vec4(0.0);

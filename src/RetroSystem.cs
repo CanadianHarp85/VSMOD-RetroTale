@@ -32,6 +32,8 @@ public sealed partial class RetroSystem : ModSystem
     private VoidEncounters? voidEncounters;
     private VoidVisuals? voidVisuals;
     private MazeMap? mazeMap;
+    private VulcanSunset? vulcanSunset;
+    internal VulcanForge? Vulcan { get; private set; }
     private ClocheLights? clocheLights;
     private readonly Dictionary<string, (long Sync, long Trace)> lastClock = new();
     private readonly Dictionary<string, (object Ticket, long Deadline)> loadingReturn = new();
@@ -125,6 +127,11 @@ public sealed partial class RetroSystem : ModSystem
         core.RegisterEntity("RetroTaleGeomonger", typeof(EntityGeomonger));
         core.RegisterEntity("RetroTaleCrysomar", typeof(EntityCrysomar));
         core.RegisterEntity("RetroTaleCrystalGrowth", typeof(CrystalGrowth));
+        core.RegisterBlockClass("RetroTaleVulcanBloomery", typeof(BlockVulcanBloomery));
+        core.RegisterBlockEntityClass("RetroTaleVulcanBloomery", typeof(VulcanBloomery));
+        core.RegisterBlockClass("RetroTaleVulcanChimney", typeof(BlockVulcanChimney));
+        core.RegisterBlockClass("RetroTaleMoltenFurnace", typeof(BlockMoltenFurnace));
+        core.RegisterBlockEntityClass("RetroTaleMoltenFurnace", typeof(MoltenFurnace));
         core.RegisterItemClass("RetroTaleDirtySlime", typeof(DirtySlime));
     }
 
@@ -145,6 +152,7 @@ public sealed partial class RetroSystem : ModSystem
     {
         voidVisuals = new VoidVisuals(capi);
         mazeMap = new MazeMap(capi, Destinations);
+        vulcanSunset = new VulcanSunset(capi);
         violetSky = new VioletSkyRenderer(capi, Mod.Logger);
         clocheLights = new ClocheLights(capi);
         var channel = capi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>()
@@ -203,12 +211,18 @@ public sealed partial class RetroSystem : ModSystem
         var encounters = new VoidEncounters(sapi, DestinationFor);
         voidEncounters = encounters;
         instanceRegistry = new DestinationInstances(sapi, manifold, Destinations, encounters);
+        Vulcan = new VulcanForge(sapi, manifold, IsDestination);
         var worldgen = new Township();
         var discLight = new DiscLight(api);
         api.Event.RegisterGameTickListener(_ => discLight.Resend(), 400);
         manifold.Registry.ColumnGenerated += (_, column) =>
         {
             if (column.Dimension.Code == TownshipCode) worldgen.StockChest(column);
+            else if (column.Dimension.Code == VulcanForge.Code)
+            {
+                Vulcan.Furnish(column);
+                discLight.Light(column.ChunkX, column.ChunkZ, column.Dimension.InternalId);
+            }
             else if (InstanceFor(column.Dimension.InternalId) is { } active)
             {
                 switch (instanceRegistry.Strategy(active.Link.Id))
@@ -231,7 +245,7 @@ public sealed partial class RetroSystem : ModSystem
         township = manifold.Registry.Define(TownshipCode).WithWorldgen(worldgen)
             .WithFixedSpawn(new BlockPos(Township.X, Township.Floor + 1, Township.Z, 0))
             .WithGenerationRadius(1).WithRespawnBehavior(RespawnBehavior.Overworld).RegisterStatic().InternalId;
-        death = new TownshipDeath((dimension, damage) => Destinations.RetainInventory &&
+        death = new TownshipDeath((dimension, damage) => Vulcan?.Holds(dimension) == true || Destinations.RetainInventory &&
             DestinationFor(dimension) is { } destination &&
             (destination.Kind != "void" || damage?.Source != EnumDamageSource.Void));
         var mycodomSpawns = new MycodomSpawns(api);
@@ -321,6 +335,8 @@ public sealed partial class RetroSystem : ModSystem
         voidEncounters?.Dispose();
         voidVisuals?.Dispose();
         mazeMap?.Dispose();
+        vulcanSunset?.Dispose();
+        Vulcan?.Dispose();
         clocheLights?.Dispose();
         arcticKingHarvest?.Dispose();
         brigandTraders?.Dispose();
@@ -379,7 +395,8 @@ public sealed partial class RetroSystem : ModSystem
         if (destination?.Kind != "resolute") player.Entity.WatchedAttributes.SetBool(InstabilityKey, false);
         int skyMode = destination?.Kind == "resolute"
             ? destination.Id == "evergrowth" ? 2 : 3
-            : isVoid ? 1 : 0;
+            : isVoid ? 1 : Vulcan?.Holds(dimension) == true ? VulcanSunset.SkyMode : 0;
+        watched.SetInt(VulcanForge.InsideKey, skyMode == VulcanSunset.SkyMode ? dimension : -1);
         player.Entity.WatchedAttributes.SetBool(VioletSkyRenderer.VoidSkyKey, isVoid);
         player.Entity.WatchedAttributes.SetInt(VioletSkyRenderer.SkyModeKey, skyMode);
         player.Entity.WatchedAttributes.SetInt(VoidGravity.ZeroStabilityDimension,

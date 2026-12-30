@@ -18,6 +18,7 @@ internal sealed class VioletSkyRenderer : IDisposable
     private readonly long ambientTick;
     private readonly AmbientModifier golden = Daylight([1f, .95f, .85f]);
     private readonly AmbientModifier teal = Daylight([.86f, .98f, 1f]);
+    private readonly AmbientModifier sunset = Daylight([1f, .78f, .6f]);
     private IShaderProgram? shader;
     private bool failed;
     private static VioletSkyRenderer? active;
@@ -97,7 +98,7 @@ internal sealed class VioletSkyRenderer : IDisposable
             : 0;
         if (mode is 2 or 3 && player!.WatchedAttributes.GetBool(RetroSystem.InstabilityKey))
             api.World?.AddCameraShake(.85f);
-        if (mode is 2 or 3) api.Ambient.CurrentModifiers[AmbientKey] = mode == 2 ? golden : teal;
+        if (mode is 2 or 3 or VulcanSunset.SkyMode) api.Ambient.CurrentModifiers[AmbientKey] = mode == 2 ? golden : mode == 3 ? teal : sunset;
         else api.Ambient.CurrentModifiers.Remove(AmbientKey);
     }
 

@@ -1,0 +1,39 @@
+{
+ "code": "vulcancloud",
+ "blockmaterial": "Other",
+ "drawtype": "Cube",
+ "renderpass": "Transparent",
+ "facecullmode": "Collapse",
+ "textures": {
+  "all": {
+   "base": "retrotale:block/vulcan/cloud"
+  }
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "replaceable": 5900,
+ "resistance": 0.1,
+ "lightAbsorption": 0,
+ "rainPermeable": true,
+ "sideopaque": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideao": {
+  "all": false
+ },
+ "collisionbox": null,
+ "selectionBoxes": [],
+ "drops": [],
+ "attributes": {
+  "mapColorCode": "glacier"
+ }
+}
