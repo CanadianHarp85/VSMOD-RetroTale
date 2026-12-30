@@ -1,5 +1,11 @@
 # RetroTale changelog
 
+## 0.10.24
+
+- Fill Mycodom pools to every bank. A pool used to stop partway across its basin and leave a wall of water beside dry ground.
+- Bank up the ground around Violet Mycodom's poison ponds when they lie in a deeper dip.
+- Correct the pools once in Mycodoms that already exist, the next time they load.
+
 ## 0.10.23
 
 - Merge the two development lines that split after 0.10.8. This version has the combat shrines and breakable shrines (0.10.18 and 0.10.19 below) together with Losting, Oozek, Temporal Smite, natural Void Holes, return safety, Sanzu placement and player-region rift spawning.

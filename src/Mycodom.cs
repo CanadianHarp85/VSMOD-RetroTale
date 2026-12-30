@@ -27,9 +27,11 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
         return (x + random.Next(-2, 3), z + random.Next(-2, 3), random.Next(2, 4));
     }
 
-    public void OnInitialize(IWorldgenInitContext context)
+    public void OnInitialize(IWorldgenInitContext context) => ResolveBlocks(context.Api.World);
+
+    private void ResolveBlocks(IWorldAccessor world)
     {
-        int Block(string code) => context.Api.World.GetBlock(new AssetLocation(code))?.Id
+        int Block(string code) => world.GetBlock(new AssetLocation(code))?.Id
             ?? throw new InvalidOperationException($"Missing Mycodom block {code}.");
         string palette = definition.FungalPalette switch
         {
@@ -222,8 +224,79 @@ internal sealed class Mycodom(int seed, DestinationDefinition definition) : IWor
     private int DryFloor(int x, int z)
     {
         int height = layout.Ground(x, z);
-        return VioletSky && !layout.Arrival(x, z) ? height + Math.Sign(height) : height;
+        if (!VioletSky || layout.Arrival(x, z)) return height;
+        height += Math.Sign(height);
+        // Bank up the ground around a pond that lies in a deeper dip, so its liquid is held in on every side.
+        return NearVioletPond(x, z, 1) ? Math.Max(height, 0) : NearVioletPond(x, z, 2) ? Math.Max(height, -1) : height;
     }
+
+    /// <summary>
+    /// Corrects pools in a cavern that an earlier version generated: water that covered only part of its
+    /// basin fills the rest, and poison ponds that stood above lower ground get a bank.
+    /// Returns null while part of the cavern is not loaded.
+    /// </summary>
+    internal int? RepairPools(IWorldAccessor world, IBlockAccessor accessor, int dimension)
+    {
+        // A cavern restored from the save has not run its generator, so its block ids are still unset.
+        if (earth == 0) ResolveBlocks(world);
+        var pos = new BlockPos(0, 0, 0, dimension);
+        BlockPos At(int x, int height, int z)
+        {
+            pos.Set(Township.X + x, Township.Floor + height, Township.Z + z);
+            return pos;
+        }
+        for (int x = -MycodomLayout.Radius; x <= MycodomLayout.Radius; x++)
+        for (int z = -MycodomLayout.Radius; z <= MycodomLayout.Radius; z++)
+            if (!layout.Wall(x, z) && (accessor.GetChunkAtBlockPos(At(x, 0, z)) == null ||
+                accessor.GetChunkAtBlockPos(At(x, -2, z)) == null)) return null;
+
+        int changed = 0;
+        int still = accessor.GetBlock(new AssetLocation("game:water-still-7")).Id;
+        foreach (var basin in layout.Basins())
+        {
+            if (!basin.Any(cell => accessor.GetBlock(At(cell.X, 0, cell.Z), BlockLayersAccess.Fluid).Id == still)) continue;
+            foreach (var (x, z) in basin)
+            for (int height = 0; height >= -2; height--)
+            {
+                var block = accessor.GetBlock(At(x, height, z), BlockLayersAccess.Solid);
+                if (IsGround(block)) break;
+                if (accessor.GetBlock(pos, BlockLayersAccess.Fluid).Id != 0) continue;
+                if (small.Contains(block.Id)) accessor.SetBlock(0, pos);
+                accessor.SetBlock(still, pos, BlockLayersAccess.Fluid);
+                changed++;
+            }
+        }
+        if (!VioletSky) return changed;
+
+        foreach (var (cx, cz, radius) in violetPonds)
+        {
+            // Versions before 0.6.1 had no poison ponds here.
+            if (accessor.GetBlock(At(cx, 0, cz), BlockLayersAccess.Fluid).Id != water) continue;
+            for (int x = cx - radius - 2; x <= cx + radius + 2; x++)
+            for (int z = cz - radius - 2; z <= cz + radius + 2; z++)
+            {
+                if (layout.Wall(x, z) || NearVioletPond(x, z, 0)) continue;
+                int bank = DryFloor(x, z);
+                if (bank is not (0 or -1) || !NearVioletPond(x, z, 2)) continue;
+                bool twig = false, raised = false;
+                for (int height = bank; height >= -2; height--)
+                {
+                    var block = accessor.GetBlock(At(x, height, z), BlockLayersAccess.Solid);
+                    if (IsGround(block)) break;
+                    if (block.EntityClass != null) continue;
+                    twig |= block.Id == twigPlant;
+                    accessor.SetBlock(earth, pos);
+                    raised = true;
+                    changed++;
+                }
+                if (twig && raised && accessor.GetBlock(At(x, bank + 1, z)).Id == 0) accessor.SetBlock(twigPlant, pos);
+            }
+        }
+        return changed;
+    }
+
+    private static bool IsGround(Block block) =>
+        block.Id != 0 && block.SideSolid[BlockFacing.UP.Index] && block.CollisionBoxes is { Length: > 0 };
 
     private bool NearVioletPond(int x, int z, int margin)
     {

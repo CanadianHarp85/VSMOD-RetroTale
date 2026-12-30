@@ -41,6 +41,26 @@ public sealed class MycodomLayoutTests
         Assert.False(layout.Pool(1, 1));
     }
 
+    [Fact]
+    public void PoolsFillTheirBasinToEveryBank()
+    {
+        int wet = 0;
+        foreach (int seed in Enumerable.Range(0, 40).Append(1620360828))
+        {
+            var layout = new MycodomLayout(seed);
+            for (int x = -MycodomLayout.Radius; x <= MycodomLayout.Radius; x++)
+            for (int z = -MycodomLayout.Radius; z <= MycodomLayout.Radius; z++)
+            {
+                if (!layout.Pool(x, z)) continue;
+                wet++;
+                foreach (var (nx, nz) in new[] { (x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1) })
+                    Assert.True(layout.Pool(nx, nz) || layout.Wall(nx, nz) || layout.Ground(nx, nz) >= 0,
+                        $"Seed {seed}: pool at {x},{z} is open at {nx},{nz}");
+            }
+        }
+        Assert.True(wet > 0);
+    }
+
     private static (int Ground, int Ceiling, bool Pool) Sample(MycodomLayout layout, int x, int z) =>
         (layout.Ground(x, z), layout.Ceiling(x, z), layout.Pool(x, z));
 }

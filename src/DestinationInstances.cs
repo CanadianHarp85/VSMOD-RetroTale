@@ -1,5 +1,6 @@
 using System.Buffers.Binary;
 using System.Security.Cryptography;
+using System.Text.Json;
 using Manifold.Api.Server;
 using Manifold.Api.Transitions;
 using Manifold.Api.Worldgen;
@@ -33,6 +34,8 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
     private readonly Dictionary<Guid, IWorldgenStrategy> strategies = new();
     private readonly Dictionary<AssetLocation, BlockPos> pendingRelights = new();
     private bool loadingRelight;
+    private const string PoolRepairKey = "retrotale-mycodom-pools-v1";
+    private HashSet<Guid>? repairedPools;
     internal void Register(DestinationInstance instance)
     {
         var link = instance.Link;
@@ -76,6 +79,37 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
         }
     }
 
+    /// <summary>Corrects each existing Mycodom's pools once, the first time its cavern is loaded.</summary>
+    internal void RepairMycodomPools()
+    {
+        var repaired = RepairedPools();
+        foreach (var (id, strategy) in strategies)
+        {
+            if (strategy is not Mycodom cavern || repaired.Contains(id)) continue;
+            var dimension = manifold.Registry.All.FirstOrDefault(candidate =>
+                candidate.Metadata.TryGetValue(InstanceMarker, out var marker) && Equals(marker, id.ToString("N")));
+            if (dimension == null) continue;
+            // Lighting is left alone: these caverns use their own stored block light.
+            var accessor = api.World.GetBlockAccessor(true, false, false);
+            if (cavern.RepairPools(api.World, accessor, dimension.InternalId) is not int changed) continue;
+            MarkPoolsRepaired(id);
+            if (changed > 0) api.Logger.Notification("[retrotale] Filled in {0} pool blocks in {1}.", changed, dimension.Code);
+        }
+    }
+
+    private HashSet<Guid> RepairedPools()
+    {
+        if (repairedPools != null) return repairedPools;
+        var data = api.WorldManager.SaveGame.GetData(PoolRepairKey);
+        return repairedPools = data == null ? [] : JsonSerializer.Deserialize<HashSet<Guid>>(data) ?? [];
+    }
+
+    private void MarkPoolsRepaired(Guid id)
+    {
+        RepairedPools().Add(id);
+        api.WorldManager.SaveGame.StoreData(PoolRepairKey, JsonSerializer.SerializeToUtf8Bytes(repairedPools));
+    }
+
     internal IWorldgenStrategy? Strategy(Guid link) => strategies.GetValueOrDefault(link);
 
     internal BlockPos? Endpoint(DestinationInstance instance)
@@ -106,6 +140,7 @@ internal sealed class DestinationInstances(ICoreServerAPI api, IManifoldServer m
             resolute.SpawnEncounters(endpoint.dimension, api.ModLoader.GetModSystem<ResoluteGuardians>());
         if (Strategy(instance.Link.Id) is Mycodom cavern)
         {
+            MarkPoolsRepaired(instance.Link.Id);
             cavern.TrackGeneratedLights(api.World.BlockAccessor);
             if (cavern.EmitsLight) RelightCavern(instance, endpoint);
             if (cavern.HasDimLighting)

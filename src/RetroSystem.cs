@@ -242,6 +242,7 @@ public sealed class RetroSystem : ModSystem
             mycodomSpawns.Start(DestinationFor);
             encounters.Start();
             foreach (var instance in instances.Values) instanceRegistry.Register(instance);
+            api.Event.RegisterGameTickListener(_ => instanceRegistry.RepairMycodomPools(), 2000);
             foreach (var (code, id) in instanceRegistry.OwnedDimensions().ToArray())
                 if (!instances.ContainsKey(id) && !visits.Values.Any(visit => visit.LinkId == id))
                     instanceRegistry.TryPurge(code, id);
