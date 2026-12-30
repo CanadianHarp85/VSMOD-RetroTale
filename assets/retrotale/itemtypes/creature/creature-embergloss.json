@@ -1,0 +1,16 @@
+{
+ "code": "creature-embergloss",
+ "class": "ItemCreature",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "retrotale:entity/creature/ember-face"
+ },
+ "creativeinventory": {
+  "creatures": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ }
+}

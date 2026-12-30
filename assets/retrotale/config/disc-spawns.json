@@ -15,5 +15,8 @@
     { "code": "retrotale:orelet-limonite", "weight": 2, "cap": 2 },
     { "code": "retrotale:orelet-quartz_nativegold", "weight": 1, "cap": 1 },
     { "code": "retrotale:orelet-quartz_nativesilver", "weight": 1, "cap": 1 }
+  ],
+  "canaglia": [
+    { "code": "retrotale:embergloss", "weight": 1, "cap": 9, "min": 1, "max": 2 }
   ]
 }

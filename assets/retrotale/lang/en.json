@@ -243,5 +243,9 @@
   "block-glowcrystal-milkyquartz-*": "Glowing Milky Quartz Crystal",
   "block-glowcrystal-olivine-*": "Glowing Olivine Crystal",
   "block-glowcrystal-rosequartz-*": "Glowing Rose Quartz Crystal",
-  "block-glowcrystal-smokyquartz-*": "Glowing Smoky Quartz Crystal"
+  "block-glowcrystal-smokyquartz-*": "Glowing Smoky Quartz Crystal",
+  "entity-embergloss": "Embergloss",
+  "entity-retrotale:embergloss": "Embergloss",
+  "item-creature-embergloss": "Embergloss",
+  "block-magma": "Magma"
 }

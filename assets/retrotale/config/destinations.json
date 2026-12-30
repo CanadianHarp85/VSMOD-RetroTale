@@ -405,5 +405,18 @@
       "quartz": 4
     },
     "kind": "geode"
+  },
+  {
+    "id": "canaglia",
+    "implemented": true,
+    "name": "Canaglia",
+    "color": "#c9501e",
+    "visitMinutes": 40,
+    "focus": {
+      "charcoal": 8,
+      "obsidian": 4,
+      "iron-ingot": 4
+    },
+    "kind": "lava"
   }
 ]

@@ -1,5 +1,13 @@
 # RetroTale changelog
 
+## 0.14.0
+
+- Add Canaglia, a lake of lava crossed by jumping between basalt and obsidian pillars, with lavafalls, magma and burnt ruins full of ember blocks. Three links in four are underground and one is on the surface. Ore is 50% more common than usual.
+- Dial Canaglia with 8 charcoal, 4 obsidian and 4 iron ingots. A visit lasts 40 minutes.
+- Add the Embergloss, a charred Seraph with glowing eyes that attacks Seraphs, Valkoyev, Archvalkoyev and rust creatures. It ignores fire and drops metal ingots, mostly iron. With Hephaestus Technique it always drops the Heatsink Factor.
+- Fix creatures in every disc failing to notice anything from a distance. The game's own target search stops working outside the normal world, so they never chased, fled, threw or hunted. They do now, in every disc.
+- Add magma, a glowing basalt block that gives off heat.
+
 ## 0.13.0
 
 - Add Rik'stenyta, an endless disc of basalt and obsidian with walk-in geodes 30 to 50 blocks across. Each link is an underground, surface or combined world, and a quarter of them are magmatic. Dial it with 8 basalt, 4 obsidian and 4 quartz.

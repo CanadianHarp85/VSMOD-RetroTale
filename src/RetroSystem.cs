@@ -115,6 +115,7 @@ public sealed partial class RetroSystem : ModSystem
         core.RegisterEntity("RetroTaleSpinyTiollic", typeof(EntitySpinyTiollic));
         core.RegisterEntity("RetroTaleGiantBat", typeof(EntityGiantBat));
         core.RegisterEntity("RetroTaleViore", typeof(EntityViore));
+        core.RegisterEntity("RetroTaleEmbergloss", typeof(EntityEmbergloss));
         core.RegisterEntity("RetroTaleThrownViore", typeof(EntityThrownViore));
         core.RegisterEntity("RetroTaleOrelet", typeof(EntityOrelet));
         core.RegisterEntity("RetroTaleGeomonger", typeof(EntityGeomonger));

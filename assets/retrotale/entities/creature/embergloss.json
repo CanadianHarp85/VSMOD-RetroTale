@@ -1,0 +1,234 @@
+{
+ "code": "embergloss",
+ "class": "RetroTaleEmbergloss",
+ "tags": [
+  "humanoid",
+  "habitat-land"
+ ],
+ "weight": 70,
+ "hitboxSize": {
+  "x": 0.62,
+  "y": 1.72
+ },
+ "deadHitboxSize": {
+  "x": 0.62,
+  "y": 0.6
+ },
+ "eyeHeight": 1.5,
+ "drops": [
+  {
+   "type": "item",
+   "code": "game:ingot-iron",
+   "quantity": {
+    "avg": 1.5,
+    "var": 0.5
+   }
+  },
+  {
+   "type": "item",
+   "code": "game:ingot-copper",
+   "quantity": {
+    "avg": 0.35,
+    "var": 0.35
+   }
+  },
+  {
+   "type": "item",
+   "code": "game:ingot-tinbronze",
+   "quantity": {
+    "avg": 0.25,
+    "var": 0.25
+   }
+  },
+  {
+   "type": "item",
+   "code": "game:ingot-silver",
+   "quantity": {
+    "avg": 0.12,
+    "var": 0.12
+   }
+  },
+  {
+   "type": "item",
+   "code": "game:ingot-gold",
+   "quantity": {
+    "avg": 0.08,
+    "var": 0.08
+   }
+  },
+  {
+   "type": "item",
+   "code": "game:ingot-steel",
+   "quantity": {
+    "avg": 0.06,
+    "var": 0.06
+   }
+  }
+ ],
+ "client": {
+  "renderer": "Shape",
+  "size": 0.57,
+  "shape": {
+   "base": "retrotale:entity/creature/embergloss"
+  },
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1251
+   },
+   {
+    "code": "interpolateposition"
+   }
+  ],
+  "animations": [
+   {
+    "code": "idle",
+    "animation": "idle",
+    "blendMode": "Average",
+    "weight": 1,
+    "triggeredBy": {
+     "defaultAnim": true
+    }
+   },
+   {
+    "code": "walk",
+    "animation": "walk",
+    "blendMode": "Average",
+    "weight": 2
+   },
+   {
+    "code": "die",
+    "animation": "die",
+    "blendMode": "Average",
+    "weight": 12,
+    "triggeredBy": {
+     "onControls": [
+      "dead"
+     ]
+    }
+   },
+   {
+    "code": "attack",
+    "animation": "attack",
+    "blendMode": "Average",
+    "weight": 12
+   }
+  ]
+ },
+ "server": {
+  "behaviors": [
+   {
+    "code": "repulseagents"
+   },
+   {
+    "code": "controlledphysics",
+    "stepHeight": 1.1251
+   },
+   {
+    "code": "health",
+    "currenthealth": 34,
+    "maxhealth": 34
+   },
+   {
+    "code": "deaddecay",
+    "hoursToDecay": 12
+   },
+   {
+    "code": "despawn",
+    "minPlayerDistance": 64,
+    "minSeconds": 240
+   },
+   {
+    "code": "taskai",
+    "aiCreatureType": "LandCreature",
+    "aitasks": [
+     {
+      "code": "meleeattack",
+      "entityCodes": [
+       "player",
+       "seraph-survivor",
+       "evergrowth-seraph",
+       "valkoyev*",
+       "archvalkoyev*",
+       "resolute-valkoyev*",
+       "drifter-*",
+       "shiver-*",
+       "bowtorn-*",
+       "bell-*",
+       "locust-*",
+       "eidolon*",
+       "bulk",
+       "tungster"
+      ],
+      "priority": 3,
+      "damage": 6,
+      "damageTier": 3,
+      "mincooldown": 700,
+      "maxcooldown": 1300,
+      "attackDurationMs": 740,
+      "damagePlayerAtMs": 360,
+      "attackRange": 2.4,
+      "minDist": 2.4,
+      "minVerDist": 1.8,
+      "animation": "attack",
+      "animationSpeed": 1,
+      "sound": "game:creature/drifter-hit"
+     },
+     {
+      "code": "seekentity",
+      "entityCodes": [
+       "player",
+       "seraph-survivor",
+       "evergrowth-seraph",
+       "valkoyev*",
+       "archvalkoyev*",
+       "resolute-valkoyev*",
+       "drifter-*",
+       "shiver-*",
+       "bowtorn-*",
+       "bell-*",
+       "locust-*",
+       "eidolon*",
+       "bulk",
+       "tungster"
+      ],
+      "priority": 2,
+      "movespeed": 0.03,
+      "seekingRange": 26,
+      "searchWaitMs": 1500,
+      "animation": "walk",
+      "animationSpeed": 1.5,
+      "maxFollowTime": 90
+     },
+     {
+      "code": "wander",
+      "priority": 1,
+      "movespeed": 0.012,
+      "animation": "walk",
+      "animationSpeed": 0.8
+     },
+     {
+      "code": "idle",
+      "priority": 0.9,
+      "minduration": 2000,
+      "maxduration": 6000,
+      "mincooldown": 5000,
+      "maxcooldown": 15000,
+      "animation": "idle"
+     },
+     {
+      "code": "lookaround",
+      "priority": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ "sounds": {
+  "hurt": "game:creature/drifter-hurt",
+  "death": "game:creature/drifter-death"
+ }
+}

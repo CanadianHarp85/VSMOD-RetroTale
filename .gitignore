@@ -6,3 +6,4 @@ TestResults/
 *.user
 *.zip
 pkg/
+__pycache__/

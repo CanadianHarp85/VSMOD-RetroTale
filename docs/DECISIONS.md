@@ -150,3 +150,9 @@
 - Respect Build or Break claims when checking whether a temporal gear can erase obstructions. A blocked attempt consumes no gear when any obstruction is protected.
 - Force activation repairs the path and opens the link before ordinary seated travel. A player who survives the clearance can sit again to travel.
 - Treat Iron Gear, Devoid Fuzz, and Resolute Quince focus entries as reserved for their respective later milestones. The installed vanilla assets have no Iron Gear and the current Stand Resolute release has no Resolute Quince.
+
+## 0.14.0
+
+- Canaglia's recipe (8 charcoal, 4 obsidian, 4 iron ingots) and its 40 minute visit are provisional: the user's text gives neither. Both are in destinations.json.
+- Pillars must stay crossable: the deck, islands and pillars were checked with jumps of at most three empty blocks and one block up.
+- The Embergloss's ingot chances are provisional.

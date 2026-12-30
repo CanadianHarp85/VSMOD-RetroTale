@@ -34,5 +34,6 @@
   "copper-ingot": [{ "code": "game:ingot-copper", "class": "item" }],
   "meteoric-iron-ingot": [{ "code": "game:ingot-meteoriciron", "class": "item" }],
   "basalt": [{ "code": "game:rock-basalt", "class": "block" }],
-  "obsidian": [{ "code": "game:rock-obsidian", "class": "block" }, { "code": "game:stone-obsidian", "class": "item" }]
+  "obsidian": [{ "code": "game:rock-obsidian", "class": "block" }, { "code": "game:stone-obsidian", "class": "item" }],
+  "iron-ingot": [{ "code": "game:ingot-iron", "class": "item" }]
 }
