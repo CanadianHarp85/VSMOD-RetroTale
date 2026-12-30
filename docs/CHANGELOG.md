@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.18.1
+
+- Shrines let Lost Relics 1.6.0's Book of Rituals work on them.
+
 ## 0.18.0
 
 - With the Chart mod, every disc now has a usable world map. Thirteen roofed or dark-skied discs used to show only their roof: the three dungeons, Hollow of Rust, the three void discs, the three Mycodoms, Losting, Canaglia and the unfinished haunted disc.

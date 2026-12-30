@@ -87,6 +87,8 @@ public sealed class CombatShrineBlock : Block
 
     public override bool OnBlockInteractStart(IWorldAccessor world, IPlayer player, BlockSelection selection)
     {
+        // Lost Relics' Book of Rituals acts on the shrine itself.
+        if (player.InventoryManager.ActiveHotbarSlot?.Itemstack?.Collectible.Code is { Domain: "lostrelics", Path: "book-thunderlord" }) return false;
         if (world.Side == EnumAppSide.Server && player is IServerPlayer server && selection?.Position is { } pos &&
             world.Claims.TryAccess(player, pos, EnumBlockAccessFlags.Use) &&
             world.BlockAccessor.GetBlockEntity(pos) is CombatShrineEntity shrine)
