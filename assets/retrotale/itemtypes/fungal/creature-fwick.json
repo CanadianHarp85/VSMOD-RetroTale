@@ -1,0 +1,19 @@
+{
+ "code": "creature-fwick",
+ "class": "ItemCreature",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "retrotale:entity/fungal/fwick-shell"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "creatures": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ }
+}

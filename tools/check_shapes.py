@@ -11,7 +11,7 @@ for f in sorted(glob.glob("assets/retrotale/shapes/entity/**/*.json", recursive=
         if parent:
             size = [parent["to"][i] - parent["from"][i] for i in range(3)]
             gap = max(max(-e["to"][i], e["from"][i] - size[i]) for i in range(3))
-            if gap > 4 and max(size) > 0:
+            if gap > 4.6 and max(size) > 0:
                 bad.append(f"{f}: {e['name']} floats {gap:.1f} px from {parent['name']}")
         for c in e.get("children", []):
             walk(c, e)

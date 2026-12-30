@@ -95,7 +95,10 @@ internal sealed class MycodomSpawns(ICoreServerAPI api)
                 var eligible = entries.Where(entry => population.GetValueOrDefault(entry.Code!) < entry.Cap).ToArray();
                 if (eligible.Length == 0) continue;
                 int roll = world.Rand.Next(eligible.Sum(entry => entry.Weight));
-                code = new AssetLocation(eligible.First(candidate => (roll -= candidate.Weight) < 0).Code!);
+                var chosen = eligible.First(candidate => (roll -= candidate.Weight) < 0);
+                // Odds make a species rarer than the lowest weight allows.
+                if (chosen.Odds > 1 && world.Rand.Next(chosen.Odds) != 0) continue;
+                code = new AssetLocation(chosen.Code!);
             }
             var players = group.ToArray();
             var anchor = players[world.Rand.Next(players.Length)].Entity.Pos;
@@ -134,17 +137,19 @@ internal sealed class MycodomSpawns(ICoreServerAPI api)
         }
         if (pos.Y <= Township.Floor - 4 || accessor.GetBlock(floor, BlockLayersAccess.Fluid).Id != 0)
             return false;
-        int clearance = code == Razorback ? 2 : 0;
+        var type = world.GetEntityType(code)!;
+        int clearance = code == Razorback ? 2 : (int)Math.Ceiling(type.CollisionBoxSize.X / 2 - .5);
+        int height = Math.Max(4, (int)Math.Ceiling(type.CollisionBoxSize.Y));
         for (int x = -clearance; x <= clearance; x++)
         for (int z = -clearance; z <= clearance; z++)
-        for (int y = 0; y < 4; y++)
+        for (int y = 0; y < height; y++)
         {
             var space = pos.AddCopy(x, y, z);
             if (accessor.GetChunkAtBlockPos(space) == null ||
                 accessor.GetBlock(space, BlockLayersAccess.Solid).CollisionBoxes is { Length: > 0 } ||
                 accessor.GetBlock(space, BlockLayersAccess.Fluid).IsLiquid()) return false;
         }
-        var creature = world.ClassRegistry.CreateEntity(world.GetEntityType(code));
+        var creature = world.ClassRegistry.CreateEntity(type);
         creature.Pos.SetPos(pos.X + .5, pos.Y + .02, pos.Z + .5);
         creature.Pos.Dimension = pos.dimension;
         creature.Pos.Yaw = (float)(world.Rand.NextDouble() * Math.Tau);
@@ -153,5 +158,5 @@ internal sealed class MycodomSpawns(ICoreServerAPI api)
     }
 
     private sealed record SpawnRules(int IntervalMilliseconds, int Cap, SpawnEntry[] Entries);
-    private sealed record SpawnEntry(string? Code, int Weight, int Cap);
+    private sealed record SpawnEntry(string? Code, int Weight, int Cap, int Odds = 1);
 }

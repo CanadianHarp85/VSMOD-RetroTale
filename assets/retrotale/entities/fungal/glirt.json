@@ -1,6 +1,6 @@
 {
  "code": "glirt",
- "class": "EntityAgent",
+ "class": "RetroTaleGlirt",
  "canClimb": true,
  "hitboxSize": {
   "x": 0.7,
@@ -39,10 +39,15 @@
   }
  ],
  "attributes": {
-  "retrotaleFungal": true
+  "retrotaleFungal": true,
+  "retrotaleDiet": [
+   "sod",
+   "rumpet"
+  ]
  },
  "client": {
   "renderer": "Shape",
+  "size": 1,
   "shape": {
    "base": "retrotale:entity/fungal/glirt"
   },
@@ -173,6 +178,39 @@
       "seekingRange": 18,
       "animation": "walk",
       "animationSpeed": 2
+     },
+     {
+      "code": "meleeattack",
+      "entityCodes": [
+       "sod",
+       "rumpet"
+      ],
+      "priority": 1.45,
+      "damage": 3,
+      "damageTier": 1,
+      "mincooldown": 800,
+      "maxcooldown": 1600,
+      "attackDurationMs": 800,
+      "damagePlayerAtMs": 350,
+      "animation": "attack",
+      "animationSpeed": 1.4,
+      "sound": "game:creature/drifter-hit"
+     },
+     {
+      "code": "seekentity",
+      "entityCodes": [
+       "sod",
+       "rumpet"
+      ],
+      "priority": 1.4,
+      "movespeed": 0.022,
+      "seekingRange": 14,
+      "animation": "walk",
+      "animationSpeed": 2,
+      "mincooldown": 45000,
+      "maxcooldown": 120000,
+      "initialMinCoolDown": 10000,
+      "initialMaxCoolDown": 60000
      },
      {
       "code": "wander",

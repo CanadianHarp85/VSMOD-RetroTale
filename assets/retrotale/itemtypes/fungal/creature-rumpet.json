@@ -1,0 +1,19 @@
+{
+ "code": "creature-rumpet",
+ "class": "ItemCreature",
+ "maxstacksize": 64,
+ "texture": {
+  "base": "retrotale:entity/fungal/rumpet-face"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "creatures": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ }
+}

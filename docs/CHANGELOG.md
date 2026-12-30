@@ -1,5 +1,16 @@
 # RetroTale changelog
 
+## 0.12.0
+
+- Add the Reishin to the Mycodoms: 3 blocks wide and 4 tall, with a bite, a stomp and a cloud of noxious gas. It eats Glirts, Rumpets and Tiollics, fights rust creatures, seeks out Eidolons from 40 blocks and runs from Locusts.
+- Add the Jelly Reishin at 170% of that size. With Hephaestus Technique it always drops the Fungus Factor.
+- Add the Blue Glirt, 1.5 times the size, faster and harder hitting.
+- Add Fwick, which live like hares and breed on rot, and Rumpets, which hunt in packs like hyenas.
+- Add the Spiny Tiollic. It creeps while nobody looks, then screams and charges once a player within 8 blocks looks away. It is in the creative inventory and will live in Shifted.
+- Glirts pick up sticks, stones and weapons and throw them. They eat Sods and Rumpets.
+- Tiollics headbutt, fight Drifters and eat Sods and Fwick.
+- Sods run at first, then circle a calm player and chirp. Sprinting or a blow scares them off again.
+
 ## 0.11.0
 
 - Add the Ponder to Losting: 7 blocks tall, very slow, with the Eidolon's first-fight sweep and a Soulsuck that inhales items, creatures and players within 20 blocks. Terrain blocks the pull. It drops the lower half of a Terror Factor.

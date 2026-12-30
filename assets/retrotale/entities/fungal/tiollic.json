@@ -47,10 +47,16 @@
   }
  ],
  "attributes": {
-  "retrotaleFungal": true
+  "retrotaleFungal": true,
+  "retrotaleDiet": [
+   "sod",
+   "fwick",
+   "fwick-baby"
+  ]
  },
  "client": {
   "renderer": "Shape",
+  "size": 1,
   "shape": {
    "base": "retrotale:entity/fungal/tiollic"
   },
@@ -101,6 +107,12 @@
     "animation": "attack",
     "blendMode": "Add",
     "weight": 10
+   },
+   {
+    "code": "headbutt",
+    "animation": "headbutt",
+    "blendMode": "Average",
+    "weight": 12
    }
   ]
  },
@@ -165,11 +177,12 @@
       "damageTier": 2,
       "mincooldown": 1200,
       "maxcooldown": 2200,
-      "attackDurationMs": 1200,
-      "damagePlayerAtMs": 600,
-      "animation": "attack",
+      "attackDurationMs": 1100,
+      "damagePlayerAtMs": 620,
+      "animation": "headbutt",
       "animationSpeed": 1,
-      "sound": "game:creature/drifter-hit"
+      "sound": "game:creature/drifter-hit",
+      "knockbackStrength": 1.5
      },
      {
       "code": "seekentity",
@@ -181,6 +194,71 @@
       "seekingRange": 24,
       "animation": "walk",
       "animationSpeed": 1
+     },
+     {
+      "code": "meleeattack",
+      "entityCodes": [
+       "drifter-normal",
+       "drifter-deep"
+      ],
+      "priority": 1.48,
+      "damage": 6,
+      "damageTier": 2,
+      "mincooldown": 1200,
+      "maxcooldown": 2200,
+      "attackDurationMs": 1100,
+      "damagePlayerAtMs": 620,
+      "animation": "headbutt",
+      "animationSpeed": 1,
+      "sound": "game:creature/drifter-hit",
+      "knockbackStrength": 1.5
+     },
+     {
+      "code": "seekentity",
+      "entityCodes": [
+       "drifter-normal",
+       "drifter-deep"
+      ],
+      "priority": 1.46,
+      "movespeed": 0.016,
+      "seekingRange": 16,
+      "animation": "walk",
+      "animationSpeed": 1
+     },
+     {
+      "code": "meleeattack",
+      "entityCodes": [
+       "sod",
+       "fwick",
+       "fwick-baby"
+      ],
+      "priority": 1.45,
+      "damage": 4,
+      "damageTier": 1,
+      "mincooldown": 800,
+      "maxcooldown": 1600,
+      "attackDurationMs": 800,
+      "damagePlayerAtMs": 350,
+      "animation": "headbutt",
+      "animationSpeed": 1.4,
+      "sound": "game:creature/drifter-hit"
+     },
+     {
+      "code": "seekentity",
+      "entityCodes": [
+       "sod",
+       "fwick",
+       "fwick-baby"
+      ],
+      "priority": 1.4,
+      "movespeed": 0.017,
+      "seekingRange": 14,
+      "animation": "walk",
+      "animationSpeed": 1.2,
+      "mincooldown": 45000,
+      "maxcooldown": 120000,
+      "initialMinCoolDown": 10000,
+      "initialMaxCoolDown": 60000
      },
      {
       "code": "wander",

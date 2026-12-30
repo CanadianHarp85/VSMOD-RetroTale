@@ -108,6 +108,11 @@ public sealed class RetroSystem : ModSystem
         core.RegisterEntity("RetroTaleKuleyda", typeof(EntityKuleyda));
         core.RegisterEntity("RetroTaleOozek", typeof(EntityOozek));
         core.RegisterEntity("RetroTalePonder", typeof(EntityPonder));
+        core.RegisterEntity("RetroTaleGlirt", typeof(EntityGlirt));
+        core.RegisterEntity("RetroTaleSod", typeof(EntitySod));
+        core.RegisterEntity("RetroTaleFwick", typeof(EntityFwick));
+        core.RegisterEntity("RetroTaleReishin", typeof(EntityReishin));
+        core.RegisterEntity("RetroTaleSpinyTiollic", typeof(EntitySpinyTiollic));
         core.RegisterEntity("RetroTaleGiantBat", typeof(EntityGiantBat));
     }
 

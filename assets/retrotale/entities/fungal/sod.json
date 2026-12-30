@@ -1,6 +1,6 @@
 {
  "code": "sod",
- "class": "EntityAgent",
+ "class": "RetroTaleSod",
  "canClimb": true,
  "hitboxSize": {
   "x": 0.5,
@@ -27,6 +27,7 @@
  },
  "client": {
   "renderer": "Shape",
+  "size": 1,
   "shape": {
    "base": "retrotale:entity/fungal/sod"
   },
@@ -128,12 +129,15 @@
      {
       "code": "fleeentity",
       "entityCodes": [
-       "player"
+       "glirt*",
+       "tiollic*",
+       "rumpet",
+       "reishin*"
       ],
       "priority": 2,
       "movespeed": 0.03,
-      "seekingRange": 6,
-      "fleeingDistance": 12,
+      "seekingRange": 5,
+      "fleeingDistance": 11,
       "animation": "walk",
       "animationSpeed": 2.5
      },

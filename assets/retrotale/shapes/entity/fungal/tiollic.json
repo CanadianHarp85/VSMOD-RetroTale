@@ -1345,6 +1345,164 @@
    ]
   },
   {
+   "name": "headbutt",
+   "code": "headbutt",
+   "quantityframes": 24,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Stop",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "stalk": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "neck": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      }
+     }
+    },
+    {
+     "frame": 8,
+     "elements": {
+      "stalk": {
+       "rotationZ": -16,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "neck": {
+       "rotationZ": -24,
+       "rotationX": 0,
+       "rotationY": 0
+      }
+     }
+    },
+    {
+     "frame": 14,
+     "elements": {
+      "stalk": {
+       "rotationZ": 38,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "neck": {
+       "rotationZ": 46,
+       "rotationX": 0,
+       "rotationY": 0
+      }
+     }
+    },
+    {
+     "frame": 23,
+     "elements": {
+      "stalk": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "neck": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "scream",
+   "code": "scream",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Stop",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "stalk": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "neck": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      }
+     }
+    },
+    {
+     "frame": 8,
+     "elements": {
+      "stalk": {
+       "rotationZ": -10,
+       "rotationX": 4,
+       "rotationY": 0
+      },
+      "neck": {
+       "rotationZ": -30,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "armR": {
+       "rotationX": 60,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "armL": {
+       "rotationX": -60,
+       "rotationY": 0,
+       "rotationZ": 0
+      }
+     }
+    },
+    {
+     "frame": 24,
+     "elements": {
+      "stalk": {
+       "rotationZ": -12,
+       "rotationX": -4,
+       "rotationY": 0
+      },
+      "neck": {
+       "rotationZ": -34,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "armR": {
+       "rotationX": 70,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "armL": {
+       "rotationX": -70,
+       "rotationY": 0,
+       "rotationZ": 0
+      }
+     }
+    },
+    {
+     "frame": 29,
+     "elements": {
+      "stalk": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      },
+      "neck": {
+       "rotationZ": 0,
+       "rotationX": 0,
+       "rotationY": 0
+      }
+     }
+    }
+   ]
+  },
+  {
    "name": "die",
    "code": "die",
    "quantityframes": 30,
