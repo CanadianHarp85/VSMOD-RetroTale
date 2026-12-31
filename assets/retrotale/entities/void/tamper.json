@@ -24,10 +24,10 @@
   "client": {
     "renderer": "Shape",
     "shape": {
-      "base": "game:entity/animal/mammal/hyena/spotted-male"
+      "base": "game:entity/animal/mammal/hyena/spotted-adult"
     },
     "texture": {
-      "base": "game:entity/animal/mammal/hyena/spotted-male1"
+      "base": "game:entity/animal/mammal/hyena/spotted-adult1"
     },
     "size": 0.5,
     "behaviors": [

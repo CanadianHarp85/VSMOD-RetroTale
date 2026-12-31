@@ -20,7 +20,7 @@ public sealed class EntityResoluteGuardian : EntityAgent
 
     public override bool ReceiveDamage(DamageSource source, float damage)
     {
-        if (source.Type is EnumDamageType.BluntAttack or EnumDamageType.SlashingAttack or EnumDamageType.PiercingAttack)
+        if (source.Type is EnumDamageType.BluntAttack or EnumDamageType.SlashingAttack or EnumDamageType.PiercingAttack or EnumDamageType.Tearing)
             damage *= Role switch { "tungster" => .8f, "seraph" => .85f, _ => 1f };
         return base.ReceiveDamage(source, damage);
     }

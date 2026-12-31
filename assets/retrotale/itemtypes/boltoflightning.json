@@ -55,6 +55,7 @@
  "heldTpIdleAnimation": "spearidle",
  "heldRightReadyAnimation": "spearidle",
  "heldTpHitAnimation": "spearhit",
+ "damageType": "PiercingAttack",
  "attackRange": 3.5,
  "attackpower": 5,
  "attributes": {

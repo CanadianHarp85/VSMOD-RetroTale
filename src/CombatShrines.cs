@@ -63,7 +63,7 @@ public sealed class CombatShrines : ModSystem
         ShrineGift gift = system.Get(attacker.PlayerUID);
         if (gift == ShrineGift.None) return;
         bool melee = projectile == null && __0.Source == EnumDamageSource.Player &&
-            __0.Type is EnumDamageType.BluntAttack or EnumDamageType.PiercingAttack or EnumDamageType.SlashingAttack;
+            __0.Type is EnumDamageType.BluntAttack or EnumDamageType.PiercingAttack or EnumDamageType.SlashingAttack or EnumDamageType.Tearing;
         var weapon = projectile?.ProjectileStack ?? (melee ? attacker.Player?.InventoryManager?.ActiveHotbarSlot?.Itemstack : null);
         var spear = weapon?.Collectible?.Code switch
         {

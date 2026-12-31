@@ -681,7 +681,7 @@ public sealed partial class RetroSystem : ModSystem
                     SaveVisits();
                     Trace(player, $"request [{At(landing.Dimension, landing.CenterX, landing.Y, landing.CenterZ)}] from [{At(live.Pos.Dimension, live.Pos.X, live.Pos.Y, live.Pos.Z)}]", pending);
                     if (live.Pos.Dimension == landing.Dimension)
-                        live.TeleportToDouble(landing.CenterX, landing.Y, landing.CenterZ);
+                        live.TeleportToDouble(landing.CenterX, landing.Y + (double)landing.Dimension * BlockPos.DimensionBoundary, landing.CenterZ);
                     else if (!manifold.Transitions.TryTeleportPlayer(player, Overworld,
                         new TransitionOptions { OverridePosition = new BlockPos(landing.X, landing.Y, landing.Z, landing.Dimension) }))
                         Trace(player, "Manifold rejected requested landing; retaining record for retry", pending);

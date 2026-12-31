@@ -1,6 +1,6 @@
 # RetroTale
 
-Development scaffold for Vintage Story 1.22.7 / .NET 10. **Not yet a playable mod.**
+Development scaffold for Vintage Story 1.23.0-rc.1 / .NET 10. **Not yet a playable mod.**
 
 Original idea and design: SniperGecko. Built in whole or in part by Claude (Anthropic) and/or ChatGPT (OpenAI).
 

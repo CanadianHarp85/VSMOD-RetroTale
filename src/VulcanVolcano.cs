@@ -206,7 +206,7 @@ internal sealed class VulcanVolcano() : DiscTerrain(1807)
         yield return (-3, 1, hz + Deep - 1, "game:forge");
         yield return (3, 1, hz + Deep - 1, "game:forge");
         yield return (0, 1, hz + Deep - 1, "retrotale:moltenfurnace");
-        yield return (0, 1, hz + 6, "game:anvil-steel");
+        yield return (0, 1, hz + 6, "game:anvil-singlehorn-steel");
         foreach (int v in new[] { 3, 8 })
         {
             yield return (-4, 5, hz + v, "game:lantern-large-down");

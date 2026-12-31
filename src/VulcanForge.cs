@@ -294,7 +294,7 @@ internal sealed class VulcanForge : IDisposable
             state.Visits.Remove(player.PlayerUID);
             Save();
             // Landings are whole blocks. On a Transplanar or a half block the feet belong a little higher.
-            if (visit.Y - pos.Y is > .01 and < 1) entity.TeleportToDouble(pos.X, visit.Y, pos.Z);
+            if (visit.Y - pos.Y is > .01 and < 1) entity.TeleportToDouble(pos.X, visit.Y + (double)pos.Dimension * BlockPos.DimensionBoundary, pos.Z);
             return;
         }
         if (now < hold.Retry) return;
@@ -308,7 +308,7 @@ internal sealed class VulcanForge : IDisposable
             // The way down was no fall, so the ground must not hurt.
             live.PositionBeforeFalling.Set(landing.X + .5, landing.Y, landing.Z + .5);
             live.Pos.Motion.Set(0, 0, 0);
-            if (live.Pos.Dimension == visit.Dimension) live.TeleportToDouble(landing.X + .5, landing.Y, landing.Z + .5);
+            if (live.Pos.Dimension == visit.Dimension) live.TeleportToDouble(landing.X + .5, landing.InternalY, landing.Z + .5);
             else manifold.Transitions.TryTeleportPlayer(player, target?.Code ?? new AssetLocation("manifold", "overworld"),
                 new TransitionOptions { OverridePosition = landing, Yaw = visit.Yaw });
         }

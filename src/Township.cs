@@ -53,7 +53,7 @@ internal sealed class Township : IWorldgenStrategy
             leaves = Block($"game:leaves-placed-{layout.Wood}");
             hay = Block("game:hay-aged-ud");
             barrel = Block("game:barrel");
-            anvil = Block("game:anvil-iron");
+            anvil = Block("game:anvil-singlehorn-iron");
             sign = Block("game:signpost");
             var asset = ctx.Api.Assets.Get(new AssetLocation("retrotale", "config/loot/township.json"));
             var raw = JsonSerializer.Deserialize<Dictionary<string, LootEntry[]>>(asset.ToText(),

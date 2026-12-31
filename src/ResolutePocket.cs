@@ -62,7 +62,7 @@ internal sealed class ResolutePocket(int seed, DestinationDefinition definition)
                 Add(valk, "valk", x, z);
             foreach (var (x, z) in new[] { (-17, -32), (17, -32), (0, -42) })
                 Add("retrotale:tungster", "tungster", x, z);
-            Add("game:semitameddeer-albinoelk-male-adult", "", -25, -16);
+            Add("game:tameddeer-albinoelk-male-adult", "", -25, -16);
             Add("game:deer-moose-adult-female", "", 24, -26);
         }
         else

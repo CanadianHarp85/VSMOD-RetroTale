@@ -52,9 +52,9 @@ public sealed class MirrorShield : ItemShield
     /// <summary>How much of a hit goes back. Lightning and fire count first, even when something thrown carried them.</summary>
     private static float Share(DamageSource source) => source.Type switch
     {
-        EnumDamageType.Electricity or EnumDamageType.Fire => Elements,
+        EnumDamageType.Electricity or EnumDamageType.Fire or EnumDamageType.Lava => Elements,
         _ when source.SourceEntity is IProjectile => Thrown,
-        EnumDamageType.BluntAttack or EnumDamageType.SlashingAttack or EnumDamageType.PiercingAttack => Melee,
+        EnumDamageType.BluntAttack or EnumDamageType.SlashingAttack or EnumDamageType.PiercingAttack or EnumDamageType.Tearing => Melee,
         _ => 0
     };
 

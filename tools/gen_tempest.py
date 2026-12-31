@@ -118,7 +118,7 @@ dump("itemtypes/boltoflightning.json", {
         "layout": "WallHalves", "wallOffY": 3, "ctrlKey": True, "selectionBox": {"x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": .1, "z2": 1},
         "collisionBox": {"x1": 0, "y1": 0, "z1": 0, "x2": 0, "y2": 0, "z2": 0}}}, {"name": "Buffable"}, {"name": "AnimationAuthoritative"}],
     "shape": {"base": "retrotale:item/boltoflightning"}, "lightHsv": [36, 2, 9],
-    "heldTpIdleAnimation": "spearidle", "heldRightReadyAnimation": "spearidle", "heldTpHitAnimation": "spearhit",
+    "heldTpIdleAnimation": "spearidle", "heldRightReadyAnimation": "spearidle", "heldTpHitAnimation": "spearhit", "damageType": "PiercingAttack",
     "attackRange": 3.5, "attackpower": 5,
     "attributes": {"damage": 8, "damageTier": 3, "spearEntityCode": "retrotale:boltoflightning", "heldItemPitchFollow": 1, "rangedWeaponsSpeedMul": .5,
                    "groundStorageTransform": {"translation": {"x": -.39, "y": .78, "z": .2}, "rotation": {"x": 16, "y": 1, "z": 90}, "scale": .85},

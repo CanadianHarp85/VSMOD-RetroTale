@@ -48,7 +48,7 @@
   "bloomery-base": [{"code": "game:bloomerybase-*", "class": "block"}],
   "bloomery-chimney": [{"code": "game:bloomerychimney", "class": "block"}],
   "forge": [{"code": "game:forge", "class": "block"}],
-  "steel-anvil": [{"code": "game:anvil-steel", "class": "block"}],
+  "steel-anvil": [{"code": "game:anvil-*-steel", "class": "block"}],
   "steel-hammer": [{"code": "game:hammer-steel", "class": "item"}],
   "steel-tongs": [{"code": "game:tongsmetal-*-steel", "class": "item"}],
   "steel-ingot": [{"code": "game:ingot-steel", "class": "item"}]

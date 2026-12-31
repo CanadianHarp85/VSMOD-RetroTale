@@ -201,7 +201,7 @@ public sealed class EntityEmbergloss : EntityAgent
     public override byte[]? LightHsv { get; set; } = [4, 7, 7];
 
     public override bool ShouldReceiveDamage(DamageSource damage, float amount) =>
-        damage.Type is not (EnumDamageType.Fire or EnumDamageType.Heat) && base.ShouldReceiveDamage(damage, amount);
+        damage.Type is not (EnumDamageType.Fire or EnumDamageType.Heat or EnumDamageType.Lava) && base.ShouldReceiveDamage(damage, amount);
 
     public override void OnGameTick(float dt)
     {
