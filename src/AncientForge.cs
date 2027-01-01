@@ -65,6 +65,12 @@ public sealed class AncientForgeSite : ModSystem
         int ground = middle.Y - 1;
         var start = new BlockPos(middle.X - ruin.SizeX / 2, Math.Max(1, ground - Ground), middle.Z - ruin.SizeZ / 2, 0);
         if (Rise(ground) > 0) Raise(api, blocks, new Cuboidi(start, start.AddCopy(ruin.SizeX, 0, ruin.SizeZ)));
+        // The ground here may hold a pond or an underground lake.
+        var wet = new BlockPos(0);
+        for (int x = Margin; x < ruin.SizeX - Margin; x++)
+        for (int z = Margin; z < ruin.SizeZ - Margin; z++)
+        for (int y = 0; y < ruin.SizeY; y++)
+            if (api.World.BlockAccessor.GetBlock(wet.Set(start.X + x, start.Y + y, start.Z + z), BlockLayersAccess.Fluid).Id != 0) blocks.SetBlock(0, wet, BlockLayersAccess.Fluid);
         ruin.Place(blocks, api.World, start);
         blocks.Commit();
         ruin.PlaceEntitiesAndBlockEntities(api.World.BlockAccessor, api.World, start, ruin.BlockCodes, ruin.ItemCodes, replaceBlockEntities: true);
