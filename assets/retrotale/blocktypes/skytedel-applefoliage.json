@@ -1,11 +1,13 @@
 {
   "code": "skytedel-applefoliage",
   "class": "RetroTaleAppleFoliage",
-  "shape": { "base": "game:block/basic/cube" },
+  "shape": { "base": "retrotale:block/skytedel-applefoliage" },
+  "climateColorMap": "climatePlantTint",
+  "seasonColorMap": "seasonalOak",
   "blockmaterial": "Leaves",
   "textures": {
-    "all": { "base": "game:block/plant/leaves/large/oak1",
-      "blendedOverlays": [{ "base": "retrotale:block/skytedel-apples", "blendMode": "Normal" }] }
+    "leaves": { "base": "game:block/plant/leaves/large/oak1" },
+    "apples": { "base": "retrotale:block/skytedel-apples" }
   },
   "renderpass": "OpaqueNoCull",
   "sideopaque": { "all": false },

@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.24.7
+
+- The leaves around the apples on Skytedel trees are green and change with the seasons like the oak leaves beside them. The apples stay red.
+
 ## 0.24.5
 
 - The Vulcan Forge has its low, never setting sun. The mod looked for the game's calendar in the wrong place, so it always followed the ordinary sun.
