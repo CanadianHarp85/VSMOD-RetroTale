@@ -1,0 +1,182 @@
+{
+ "code": "brokenvulcanbloomery",
+ "blockmaterial": "Ceramic",
+ "shapeByType": {
+  "*-cracked-north": {
+   "base": "retrotale:block/ancientforge/bloomery-cracked",
+   "rotateY": 0
+  },
+  "*-cracked-east": {
+   "base": "retrotale:block/ancientforge/bloomery-cracked",
+   "rotateY": 270
+  },
+  "*-cracked-south": {
+   "base": "retrotale:block/ancientforge/bloomery-cracked",
+   "rotateY": 180
+  },
+  "*-cracked-west": {
+   "base": "retrotale:block/ancientforge/bloomery-cracked",
+   "rotateY": 90
+  },
+  "*-broken-north": {
+   "base": "retrotale:block/ancientforge/bloomery-broken",
+   "rotateY": 0
+  },
+  "*-broken-east": {
+   "base": "retrotale:block/ancientforge/bloomery-broken",
+   "rotateY": 270
+  },
+  "*-broken-south": {
+   "base": "retrotale:block/ancientforge/bloomery-broken",
+   "rotateY": 180
+  },
+  "*-broken-west": {
+   "base": "retrotale:block/ancientforge/bloomery-broken",
+   "rotateY": 90
+  },
+  "*-collapsed-north": {
+   "base": "retrotale:block/ancientforge/bloomery-collapsed",
+   "rotateY": 0
+  },
+  "*-collapsed-east": {
+   "base": "retrotale:block/ancientforge/bloomery-collapsed",
+   "rotateY": 270
+  },
+  "*-collapsed-south": {
+   "base": "retrotale:block/ancientforge/bloomery-collapsed",
+   "rotateY": 180
+  },
+  "*-collapsed-west": {
+   "base": "retrotale:block/ancientforge/bloomery-collapsed",
+   "rotateY": 90
+  }
+ },
+ "textures": {
+  "base": {
+   "base": "retrotale:block/ancientforge/base"
+  },
+  "front": {
+   "base": "retrotale:block/ancientforge/front"
+  },
+  "inside": {
+   "base": "retrotale:block/ancientforge/inside"
+  }
+ },
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "almostmods": [
+   "*-north"
+  ]
+ },
+ "replaceable": 400,
+ "resistance": 3,
+ "lightAbsorption": 0,
+ "sounds": {
+  "walk": "game:walk/stone",
+  "place": "game:block/ceramicplace",
+  "byTool": {
+   "Pickaxe": {
+    "hit": "game:block/rock-hit-pickaxe",
+    "break": "game:block/rock-break-pickaxe"
+   }
+  }
+ },
+ "collisionbox": {
+  "x1": 0,
+  "y1": 0,
+  "z1": 0,
+  "x2": 1,
+  "y2": 0.25,
+  "z2": 1
+ },
+ "selectionbox": {
+  "x1": 0,
+  "y1": 0,
+  "z1": 0,
+  "x2": 1,
+  "y2": 0.25,
+  "z2": 1
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "attributes": {
+  "mapColorCode": "settlement"
+ },
+ "variantgroups": [
+  {
+   "code": "damage",
+   "states": [
+    "cracked",
+    "broken",
+    "collapsed"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable"
+  }
+ ],
+ "collisionboxByType": {
+  "*-cracked-*": {
+   "x1": 0,
+   "y1": 0,
+   "z1": 0,
+   "x2": 1,
+   "y2": 0.9,
+   "z2": 1
+  },
+  "*-broken-*": {
+   "x1": 0,
+   "y1": 0,
+   "z1": 0,
+   "x2": 1,
+   "y2": 0.6,
+   "z2": 1
+  },
+  "*-collapsed-*": {
+   "x1": 0,
+   "y1": 0,
+   "z1": 0,
+   "x2": 1,
+   "y2": 0.25,
+   "z2": 1
+  }
+ },
+ "selectionboxByType": {
+  "*-cracked-*": {
+   "x1": 0,
+   "y1": 0,
+   "z1": 0,
+   "x2": 1,
+   "y2": 0.9,
+   "z2": 1
+  },
+  "*-broken-*": {
+   "x1": 0,
+   "y1": 0,
+   "z1": 0,
+   "x2": 1,
+   "y2": 0.6,
+   "z2": 1
+  },
+  "*-collapsed-*": {
+   "x1": 0,
+   "y1": 0,
+   "z1": 0,
+   "x2": 1,
+   "y2": 0.25,
+   "z2": 1
+  }
+ }
+}

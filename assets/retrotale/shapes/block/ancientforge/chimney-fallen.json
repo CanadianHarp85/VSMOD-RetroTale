@@ -1,0 +1,1135 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {},
+ "elements": [
+  {
+   "name": "c2-0",
+   "from": [
+    2,
+    0,
+    3.0
+   ],
+   "to": [
+    5,
+    3,
+    12.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      13,
+      5,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      13,
+      5,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      3.0,
+      13,
+      12.8,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      3.0,
+      13,
+      12.8,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      3.0,
+      5,
+      12.8
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      3.0,
+      5,
+      12.8
+     ]
+    }
+   }
+  },
+  {
+   "name": "c2-3",
+   "from": [
+    2,
+    3,
+    3.7
+   ],
+   "to": [
+    5,
+    6,
+    11.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      10,
+      5,
+      13
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      10,
+      5,
+      13
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      3.7,
+      10,
+      11.7,
+      13
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      3.7,
+      10,
+      11.7,
+      13
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      3.7,
+      5,
+      11.7
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      3.7,
+      5,
+      11.7
+     ]
+    }
+   }
+  },
+  {
+   "name": "c2-6",
+   "from": [
+    2,
+    6,
+    3.1
+   ],
+   "to": [
+    5,
+    9,
+    10.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      7,
+      5,
+      10
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      7,
+      5,
+      10
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      3.1,
+      7,
+      10.9,
+      10
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      3.1,
+      7,
+      10.9,
+      10
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      3.1,
+      5,
+      10.9
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      3.1,
+      5,
+      10.9
+     ]
+    }
+   }
+  },
+  {
+   "name": "c2-9",
+   "from": [
+    2,
+    9,
+    3.7
+   ],
+   "to": [
+    5,
+    12,
+    13.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      4,
+      5,
+      7
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      4,
+      5,
+      7
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      3.7,
+      4,
+      13.900000000000002,
+      7
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      3.7,
+      4,
+      13.900000000000002,
+      7
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      3.7,
+      5,
+      13.900000000000002
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      3.7,
+      5,
+      13.900000000000002
+     ]
+    }
+   }
+  },
+  {
+   "name": "c5-0",
+   "from": [
+    5,
+    0,
+    1.4
+   ],
+   "to": [
+    8,
+    3,
+    10.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      13,
+      8,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      13,
+      8,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      1.4,
+      13,
+      10.9,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      1.4,
+      13,
+      10.9,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      1.4,
+      8,
+      10.9
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      1.4,
+      8,
+      10.9
+     ]
+    }
+   }
+  },
+  {
+   "name": "c5-9",
+   "from": [
+    5,
+    9,
+    2.9
+   ],
+   "to": [
+    8,
+    12,
+    13.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      4,
+      8,
+      7
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      4,
+      8,
+      7
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      2.9,
+      4,
+      13.9,
+      7
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      2.9,
+      4,
+      13.9,
+      7
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      2.9,
+      8,
+      13.9
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      2.9,
+      8,
+      13.9
+     ]
+    }
+   }
+  },
+  {
+   "name": "c8-0",
+   "from": [
+    8,
+    0,
+    1.8
+   ],
+   "to": [
+    11,
+    3,
+    12.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      13,
+      11,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      13,
+      11,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      1.8,
+      13,
+      12.8,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      1.8,
+      13,
+      12.8,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      1.8,
+      11,
+      12.8
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      1.8,
+      11,
+      12.8
+     ]
+    }
+   }
+  },
+  {
+   "name": "c8-9",
+   "from": [
+    8,
+    9,
+    1.0
+   ],
+   "to": [
+    11,
+    12,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      4,
+      11,
+      7
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      4,
+      11,
+      7
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      1.0,
+      4,
+      9.2,
+      7
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      1.0,
+      4,
+      9.2,
+      7
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      1.0,
+      11,
+      9.2
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      1.0,
+      11,
+      9.2
+     ]
+    }
+   }
+  },
+  {
+   "name": "c11-0",
+   "from": [
+    11,
+    0,
+    3.3
+   ],
+   "to": [
+    14,
+    3,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      13,
+      14,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      13,
+      14,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      3.3,
+      13,
+      9.599999999999998,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      3.3,
+      13,
+      9.599999999999998,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      3.3,
+      14,
+      9.599999999999998
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      3.3,
+      14,
+      9.599999999999998
+     ]
+    }
+   }
+  },
+  {
+   "name": "c11-3",
+   "from": [
+    11,
+    3,
+    3.3
+   ],
+   "to": [
+    14,
+    6,
+    11.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      10,
+      14,
+      13
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      10,
+      14,
+      13
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      3.3,
+      10,
+      11.8,
+      13
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      3.3,
+      10,
+      11.8,
+      13
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      3.3,
+      14,
+      11.8
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      3.3,
+      14,
+      11.8
+     ]
+    }
+   }
+  },
+  {
+   "name": "c11-6",
+   "from": [
+    11,
+    6,
+    2.4
+   ],
+   "to": [
+    14,
+    9,
+    11.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      7,
+      14,
+      10
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      7,
+      14,
+      10
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      2.4,
+      7,
+      11.0,
+      10
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      2.4,
+      7,
+      11.0,
+      10
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      2.4,
+      14,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      2.4,
+      14,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "c11-9",
+   "from": [
+    11,
+    9,
+    1.2
+   ],
+   "to": [
+    14,
+    12,
+    10.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      4,
+      14,
+      7
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      4,
+      14,
+      7
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      1.2,
+      4,
+      10.0,
+      7
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      1.2,
+      4,
+      10.0,
+      7
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      1.2,
+      14,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      1.2,
+      14,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "bit0",
+   "from": [
+    2.4,
+    0,
+    6.6
+   ],
+   "to": [
+    5.0,
+    1.6,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      2.4,
+      14.4,
+      5.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      2.4,
+      14.4,
+      5.0,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      6.6,
+      14.4,
+      9.6,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      6.6,
+      14.4,
+      9.6,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      2.4,
+      6.6,
+      5.0,
+      9.6
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      2.4,
+      6.6,
+      5.0,
+      9.6
+     ]
+    }
+   },
+   "rotationOrigin": [
+    2.4,
+    0,
+    6.6
+   ],
+   "rotationY": 22.5
+  },
+  {
+   "name": "bit1",
+   "from": [
+    12.0,
+    0,
+    9.4
+   ],
+   "to": [
+    14.9,
+    1.3,
+    11.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      12.0,
+      14.7,
+      14.899999999999999,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      12.0,
+      14.7,
+      14.899999999999999,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      9.4,
+      14.7,
+      10.999999999999998,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      9.4,
+      14.7,
+      10.999999999999998,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      12.0,
+      9.4,
+      14.899999999999999,
+      10.999999999999998
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      12.0,
+      9.4,
+      14.899999999999999,
+      10.999999999999998
+     ]
+    }
+   },
+   "rotationOrigin": [
+    12.0,
+    0,
+    9.4
+   ],
+   "rotationY": -22.5
+  },
+  {
+   "name": "bit2",
+   "from": [
+    14.2,
+    0,
+    1.8
+   ],
+   "to": [
+    15.8,
+    1.1,
+    4.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      14.2,
+      14.9,
+      15.8,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      14.2,
+      14.9,
+      15.8,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      1.8,
+      14.9,
+      4.8,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      1.8,
+      14.9,
+      4.8,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      14.2,
+      1.8,
+      15.8,
+      4.8
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      14.2,
+      1.8,
+      15.8,
+      4.8
+     ]
+    }
+   },
+   "rotationOrigin": [
+    14.2,
+    0,
+    1.8
+   ],
+   "rotationY": 22.5
+  },
+  {
+   "name": "bit3",
+   "from": [
+    10.1,
+    0,
+    7.7
+   ],
+   "to": [
+    11.9,
+    1.7,
+    10.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      10.1,
+      14.3,
+      11.9,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      10.1,
+      14.3,
+      11.9,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      7.7,
+      14.3,
+      10.2,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      7.7,
+      14.3,
+      10.2,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#chimney",
+     "uv": [
+      10.1,
+      7.7,
+      11.9,
+      10.2
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      10.1,
+      7.7,
+      11.9,
+      10.2
+     ]
+    }
+   },
+   "rotationOrigin": [
+    10.1,
+    0,
+    7.7
+   ],
+   "rotationY": -22.5
+  }
+ ]
+}

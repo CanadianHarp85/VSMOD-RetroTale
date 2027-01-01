@@ -1,0 +1,110 @@
+{
+ "code": "brokenvulcanchimney",
+ "blockmaterial": "Ceramic",
+ "shapeByType": {
+  "*-standing-north": {
+   "base": "retrotale:block/ancientforge/chimney-standing",
+   "rotateY": 0
+  },
+  "*-standing-east": {
+   "base": "retrotale:block/ancientforge/chimney-standing",
+   "rotateY": 270
+  },
+  "*-standing-south": {
+   "base": "retrotale:block/ancientforge/chimney-standing",
+   "rotateY": 180
+  },
+  "*-standing-west": {
+   "base": "retrotale:block/ancientforge/chimney-standing",
+   "rotateY": 90
+  },
+  "*-fallen-north": {
+   "base": "retrotale:block/ancientforge/chimney-fallen",
+   "rotateY": 0
+  },
+  "*-fallen-east": {
+   "base": "retrotale:block/ancientforge/chimney-fallen",
+   "rotateY": 270
+  },
+  "*-fallen-south": {
+   "base": "retrotale:block/ancientforge/chimney-fallen",
+   "rotateY": 180
+  },
+  "*-fallen-west": {
+   "base": "retrotale:block/ancientforge/chimney-fallen",
+   "rotateY": 90
+  }
+ },
+ "textures": {
+  "chimney": {
+   "base": "retrotale:block/ancientforge/chimney"
+  },
+  "inside": {
+   "base": "retrotale:block/ancientforge/inside"
+  }
+ },
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "almostmods": [
+   "*-north"
+  ]
+ },
+ "replaceable": 400,
+ "resistance": 3,
+ "lightAbsorption": 0,
+ "sounds": {
+  "walk": "game:walk/stone",
+  "place": "game:block/ceramicplace",
+  "byTool": {
+   "Pickaxe": {
+    "hit": "game:block/rock-hit-pickaxe",
+    "break": "game:block/rock-break-pickaxe"
+   }
+  }
+ },
+ "collisionbox": {
+  "x1": 0.1,
+  "y1": 0,
+  "z1": 0.1,
+  "x2": 0.9,
+  "y2": 0.6,
+  "z2": 0.9
+ },
+ "selectionbox": {
+  "x1": 0.1,
+  "y1": 0,
+  "z1": 0.1,
+  "x2": 0.9,
+  "y2": 0.6,
+  "z2": 0.9
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "attributes": {
+  "mapColorCode": "settlement"
+ },
+ "variantgroups": [
+  {
+   "code": "damage",
+   "states": [
+    "standing",
+    "fallen"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable"
+  }
+ ]
+}

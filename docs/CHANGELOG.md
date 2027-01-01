@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.23.0
+
+- The Ancient Forge: a rare ruin on the surface of the normal world. It is the smithing house of the Vulcan Forge, half collapsed, with broken red bloomeries, forges, anvil and Molten Furnace, and a lava pit where the middle of the floor was. A crushed strongbox holds some metal and sometimes a smithing manual. `/ancientforge` builds one in front of you.
+
 ## 0.18.2
 
 - With Chart, the maps of the Buried Labyrinth, Shattered Depths and Jonas' Workshop stay blank until you walk there. The map fills in nine steps around you and never through a wall. It is remembered for each dungeon.
