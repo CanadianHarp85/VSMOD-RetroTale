@@ -1,5 +1,10 @@
 # RetroTale changelog
 
+## 0.24.5
+
+- The Vulcan Forge has its low, never setting sun. The mod looked for the game's calendar in the wrong place, so it always followed the ordinary sun.
+- The dark parts of the Arctic King's head have their stone texture, and the apples on Skytedel trees are visible.
+
 ## 0.24.2
 
 - One Sawblade Locust guards each Ancient Forge, on the top floor inside the ruined house. Once killed it stays gone. Ruins that already stand get none.

@@ -3,7 +3,7 @@
 
   "textures": {
     "fur": { "base": "game:block/cloth/fur/white" },
-    "dark": { "base": "game:block/stone/rock/basalt" },
+    "dark": { "base": "game:block/stone/rock/basalt1" },
     "wood": { "base": "game:block/wood/planks/oak1" }
   },
   "creativeinventory": { "almostmods": ["*"] },
