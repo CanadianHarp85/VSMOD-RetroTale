@@ -458,7 +458,7 @@ internal sealed class VulcanSunset : IDisposable
     internal VulcanSunset(ICoreClientAPI api)
     {
         client = this.api = api;
-        if (AccessTools.DeclaredMethod(AccessTools.TypeByName("Vintagestory.Client.NoObf.ClientGameCalendar"), "Update") is { } update)
+        if (AccessTools.DeclaredMethod(AccessTools.TypeByName("Vintagestory.Common.ClientGameCalendar"), "Update") is { } update)
             patch.Patch(update, postfix: new HarmonyMethod(typeof(VulcanSunset), nameof(AfterCalendar)));
         else api.Logger.Warning("[retrotale] The Vulcan Forge will follow the ordinary sun: the calendar was not found.");
         tick = api.Event.RegisterGameTickListener(_ => Tick(), 150);
