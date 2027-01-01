@@ -16,7 +16,7 @@ Everything else below was chosen by Claude and is easy to change.
 - **Chests:** two strongboxes that turn into `lostrelics:ancientchest` when Lost Relics is installed. Their contents, the bombs included, are up to Lost Relics. Without it the strongboxes stay: break one for iron, perhaps copper, steel or meteoric iron, and with Hephaestus Technique perhaps a manual.
 - **Anvil stand:** can't be broken in survival. Look at it to see what is missing.
 - **Water:** the game's own water only lies on top of lava. So the stand's block entity (`AncientAnvilStandEntity`) turns magma to obsidian where water touches it, and then the rest of the surface within about ten seconds. The lower layer stays lava under the stone.
-- **Trip:** `src/AncientAnvil.cs`. The game tells the server nothing about a strike on an empty anvil, so the client reports it and the server checks it. The way back is the same as with the Tongs. An anvil with work on it is only an anvil. If nobody has opened the Vulcan Forge yet, this opens it.
+- **Trip:** `src/AncientAnvil.cs`. The game tells the server nothing about a strike on an empty anvil, so the client reports it and the server checks it. The way back is the same as with the Tongs. An anvil with work on it is only an anvil. It doesn't make the Vulcan Forge permanent: that still takes the first trip through the Dynamic Transplanar.
 - **Command:** `/ancientforge` (controlserver privilege) builds one in front of you. In a superflat world with too little ground it stands on a hill.
 
 ## Changing it
