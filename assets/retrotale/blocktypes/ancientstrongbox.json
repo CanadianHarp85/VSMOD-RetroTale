@@ -1,0 +1,132 @@
+{
+ "code": "ancientstrongbox",
+ "blockmaterial": "Metal",
+ "shapeByType": {
+  "*-north": {
+   "base": "game:block/wood/chest/collapsed1",
+   "rotateY": 0
+  },
+  "*-east": {
+   "base": "game:block/wood/chest/collapsed1",
+   "rotateY": 270
+  },
+  "*-south": {
+   "base": "game:block/wood/chest/collapsed1",
+   "rotateY": 180
+  },
+  "*-west": {
+   "base": "game:block/wood/chest/collapsed1",
+   "rotateY": 90
+  }
+ },
+ "textures": {
+  "corners": {
+   "base": "game:block/wood/chest/aged/corners"
+  },
+  "floor": {
+   "base": "game:block/wood/chest/aged/floor"
+  },
+  "lid": {
+   "base": "game:block/wood/chest/aged/lid"
+  },
+  "sides": {
+   "base": "game:block/wood/chest/aged/sides"
+  }
+ },
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "almostmods": [
+   "*-north"
+  ]
+ },
+ "replaceable": 400,
+ "resistance": 2,
+ "lightAbsorption": 0,
+ "sounds": {
+  "walk": "game:walk/stone",
+  "place": "game:block/ceramicplace",
+  "byTool": {
+   "Pickaxe": {
+    "hit": "game:block/rock-hit-pickaxe",
+    "break": "game:block/rock-break-pickaxe"
+   }
+  }
+ },
+ "collisionbox": {
+  "x1": 0.06,
+  "y1": 0,
+  "z1": 0.06,
+  "x2": 0.94,
+  "y2": 0.6,
+  "z2": 0.94
+ },
+ "selectionbox": {
+  "x1": 0.06,
+  "y1": 0,
+  "z1": 0.06,
+  "x2": 0.94,
+  "y2": 0.6,
+  "z2": 0.94
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "attributes": {
+  "mapColorCode": "settlement",
+  "loot": {
+   "metal": [
+    {
+     "code": "game:metalbit-iron",
+     "chance": 1,
+     "min": 6,
+     "max": 14
+    },
+    {
+     "code": "game:metalbit-copper",
+     "chance": 0.7,
+     "min": 5,
+     "max": 12
+    },
+    {
+     "code": "game:ingot-steel",
+     "chance": 0.2,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "code": "game:ingot-meteoriciron",
+     "chance": 0.15,
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "manualChance": 0.35,
+   "manuals": [
+    "hephtech:smithmanual-pommel",
+    "hephtech:smithmanual-curvedblades",
+    "hephtech:smithmanual-blocking",
+    "hephtech:smithmanual-minerologist",
+    "hephtech:smithmanual-spears",
+    "hephtech:smithmanual-greatsword",
+    "hephtech:smithmanual-greataxe"
+   ]
+  }
+ },
+ "class": "RetroTaleAncientStrongbox",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable"
+  }
+ ]
+}

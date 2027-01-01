@@ -1,0 +1,835 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {},
+ "elements": [
+  {
+   "name": "c2-2",
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    5,
+    7.9,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      8.1,
+      5,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#inside",
+     "uv": [
+      2,
+      8.1,
+      5,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#inside",
+     "uv": [
+      2,
+      8.1,
+      5,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      8.1,
+      5,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#inside",
+     "uv": [
+      2,
+      2,
+      5,
+      5
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      2,
+      5,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "name": "c2-5",
+   "from": [
+    2,
+    0,
+    5
+   ],
+   "to": [
+    5,
+    4.1,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      11.9,
+      5,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      11.9,
+      5,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#inside",
+     "uv": [
+      5,
+      11.9,
+      8,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      11.9,
+      8,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#inside",
+     "uv": [
+      2,
+      5,
+      5,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      5,
+      5,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "name": "c2-8",
+   "from": [
+    2,
+    0,
+    8
+   ],
+   "to": [
+    5,
+    6.3,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      9.7,
+      5,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      9.7,
+      5,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#inside",
+     "uv": [
+      8,
+      9.7,
+      11,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      9.7,
+      11,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#inside",
+     "uv": [
+      2,
+      8,
+      5,
+      11
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      8,
+      5,
+      11
+     ]
+    }
+   }
+  },
+  {
+   "name": "c2-11",
+   "from": [
+    2,
+    0,
+    11
+   ],
+   "to": [
+    5,
+    6.1,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inside",
+     "uv": [
+      2,
+      9.9,
+      5,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      9.9,
+      5,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#inside",
+     "uv": [
+      11,
+      9.9,
+      14,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      9.9,
+      14,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#inside",
+     "uv": [
+      2,
+      11,
+      5,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      11,
+      5,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "name": "c5-2",
+   "from": [
+    5,
+    0,
+    2
+   ],
+   "to": [
+    8,
+    9.4,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      6.6,
+      8,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#inside",
+     "uv": [
+      5,
+      6.6,
+      8,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      6.6,
+      5,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      6.6,
+      5,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#inside",
+     "uv": [
+      5,
+      2,
+      8,
+      5
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      2,
+      8,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "name": "c5-11",
+   "from": [
+    5,
+    0,
+    11
+   ],
+   "to": [
+    8,
+    6.0,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inside",
+     "uv": [
+      5,
+      10.0,
+      8,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      10.0,
+      8,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      10.0,
+      14,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      10.0,
+      14,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#inside",
+     "uv": [
+      5,
+      11,
+      8,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      11,
+      8,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "name": "c8-2",
+   "from": [
+    8,
+    0,
+    2
+   ],
+   "to": [
+    11,
+    10.0,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      6.0,
+      11,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#inside",
+     "uv": [
+      8,
+      6.0,
+      11,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      6.0,
+      5,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      6.0,
+      5,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#inside",
+     "uv": [
+      8,
+      2,
+      11,
+      5
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      2,
+      11,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "name": "c8-11",
+   "from": [
+    8,
+    0,
+    11
+   ],
+   "to": [
+    11,
+    5.4,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inside",
+     "uv": [
+      8,
+      10.6,
+      11,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      10.6,
+      11,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      10.6,
+      14,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      10.6,
+      14,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#inside",
+     "uv": [
+      8,
+      11,
+      11,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      11,
+      11,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "name": "c11-2",
+   "from": [
+    11,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    10.7,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      5.300000000000001,
+      14,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#inside",
+     "uv": [
+      11,
+      5.300000000000001,
+      14,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      2,
+      5.300000000000001,
+      5,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#inside",
+     "uv": [
+      2,
+      5.300000000000001,
+      5,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#inside",
+     "uv": [
+      11,
+      2,
+      14,
+      5
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      2,
+      14,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "name": "c11-5",
+   "from": [
+    11,
+    0,
+    5
+   ],
+   "to": [
+    14,
+    4.8,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      11.2,
+      14,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      11.2,
+      14,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      5,
+      11.2,
+      8,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#inside",
+     "uv": [
+      5,
+      11.2,
+      8,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#inside",
+     "uv": [
+      11,
+      5,
+      14,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      5,
+      14,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "name": "c11-8",
+   "from": [
+    11,
+    0,
+    8
+   ],
+   "to": [
+    14,
+    4.2,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      11.8,
+      14,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      11.8,
+      14,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      8,
+      11.8,
+      11,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#inside",
+     "uv": [
+      8,
+      11.8,
+      11,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#inside",
+     "uv": [
+      11,
+      8,
+      14,
+      11
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      8,
+      14,
+      11
+     ]
+    }
+   }
+  },
+  {
+   "name": "c11-11",
+   "from": [
+    11,
+    0,
+    11
+   ],
+   "to": [
+    14,
+    8.4,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#inside",
+     "uv": [
+      11,
+      7.6,
+      14,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      7.6,
+      14,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      7.6,
+      14,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#inside",
+     "uv": [
+      11,
+      7.6,
+      14,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#inside",
+     "uv": [
+      11,
+      11,
+      14,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#chimney",
+     "uv": [
+      11,
+      11,
+      14,
+      14
+     ]
+    }
+   }
+  }
+ ]
+}

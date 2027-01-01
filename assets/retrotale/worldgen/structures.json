@@ -1,0 +1,25 @@
+{
+ "chanceMultiplier": 1,
+ "rocktypeRemapGroups": {},
+ "schematicYOffsets": {},
+ "structures": [
+  {
+   "code": "ancientforge",
+   "name": "The Ancient Forge",
+   "group": "retrotale-ancientforge",
+   "chance": 0.08,
+   "minGroupDistance": 1000,
+   "schematics": [
+    "retrotale:surface/ancientforge/*"
+   ],
+   "placement": "surfaceruin",
+   "postPass": true,
+   "maxYDiff": 2,
+   "maxBelowSealevel": 0,
+   "offsetY": -5,
+   "suppressTrees": true,
+   "suppressWaterfalls": true,
+   "maxForest": 0.3
+  }
+ ]
+}
