@@ -1,5 +1,9 @@
 # RetroTale changelog
 
+## 0.24.2
+
+- One Sawblade Locust guards each Ancient Forge, on the top floor inside the ruined house. Once killed it stays gone. Ruins that already stand get none.
+
 ## 0.24.0
 
 - The Ancient Forge is now a ruined house on the surface. Two rusted metal doors in its floor lead down iron ladders to the forge in the basement, and the magma lies in a pit below that.

@@ -339,7 +339,8 @@ def ruin(seed, flip):
         cells = {(-u, y, v): "-".join(swap.get(p, p) for p in code.split("-")) for (u, y, v), code in cells.items()}
         extra = {(-u, GROUND + 1, v): door(-hinge) for (u, v), hinge in hatch.items()}
     # The stand turns wet magma to stone, which it can only do if the game gives it its block entity.
-    extra[0, 4, 6] = saved({})
+    # It also lets one Sawblade Locust into the house above, unless "guard" is 0.
+    extra[0, 4, 6] = saved({"guard": 1})
     return cells, extra
 
 

@@ -43,29 +43,61 @@ public sealed class AncientAnvilStand : Block
 }
 
 /// <summary>
-/// Turns the magma around the stand to stone where water reaches it. The game's own water only lies on top of lava, and hardens it just from the side.
+/// Looks after a ruin from its anvil stand: it lets the guard in once, and it turns the magma to stone where water reaches it. The game's own water only lies on top of lava, and hardens it just from the side.
 /// </summary>
 public sealed class AncientAnvilStandEntity : BlockEntity
 {
     private const int Reach = 5, Depth = 3;
-    private bool cooling;
+    /// <summary>Waits on the floor of the house above for the first visitor. Null leaves every ruin without a guard.</summary>
+    private const string? Guard = "game:locust-corrupt-sawblade";
+    private const int GuardHeight = 9, GuardReach = 3, GuardRange = 48;
+    private bool cooling, guarded;
 
     public override void ToTreeAttributes(ITreeAttribute tree)
     {
         base.ToTreeAttributes(tree);
         tree.SetBool("cooling", cooling);
+        tree.SetInt("guard", guarded ? 1 : 0);
     }
 
     public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor world)
     {
         base.FromTreeAttributes(tree, world);
         cooling = tree.GetBool("cooling");
+        guarded = tree.GetInt("guard") == 1;
     }
 
     public override void Initialize(ICoreAPI api)
     {
         base.Initialize(api);
-        if (api.Side == EnumAppSide.Server) RegisterGameTickListener(_ => Cool(), 700);
+        if (api.Side == EnumAppSide.Server) RegisterGameTickListener(_ => { Cool(); if (guarded) PostGuard(); }, 700);
+    }
+
+    /// <summary>Only the schematics say that there is a guard to come, so a stand that someone places has none, and a slain guard stays away.</summary>
+    private void PostGuard()
+    {
+        if (Guard == null || Api.World.GetEntityType(new AssetLocation(Guard)) is not { } type) { guarded = false; MarkDirty(); return; }
+        if (Api.World.NearestPlayer(Pos.X, Pos.InternalY, Pos.Z)?.Entity is not { } visitor || visitor.Pos.Dimension != Pos.dimension ||
+            visitor.Pos.SquareDistanceTo(Pos.ToVec3d()) > GuardRange * GuardRange) return;
+
+        var blocks = Api.World.BlockAccessor;
+        List<BlockPos> free = [];
+        for (int x = -GuardReach; x <= GuardReach; x++)
+        for (int z = -GuardReach; z <= GuardReach; z++)
+        {
+            var spot = Pos.AddCopy(x, GuardHeight, z);
+            if (blocks.GetBlock(spot).Id == 0 && blocks.GetBlock(spot.UpCopy()).Id == 0 && blocks.GetBlock(spot.DownCopy()) is { Id: not 0 } floor && floor.SideSolid[BlockFacing.UP.Index]) free.Add(spot);
+        }
+        if (free.Count == 0) return;
+        var guard = Api.World.ClassRegistry.CreateEntity(type);
+        guard.Pos.SetPos(free[Api.World.Rand.Next(free.Count)].ToVec3d().Add(.5, .01, .5));
+        guard.Pos.Dimension = Pos.dimension;
+        guard.Pos.Yaw = (float)Api.World.Rand.NextDouble() * GameMath.TWOPI;
+        // The game would take it away fifteen minutes after everyone has left, and it doesn't come twice.
+        guard.Attributes.SetInt("minsecondsToDespawn", int.MaxValue);
+        Api.World.SpawnEntity(guard);
+        guarded = false;
+        MarkDirty();
     }
 
     private void Cool()
