@@ -11,8 +11,9 @@ Everything else below was chosen by Claude and is easy to change.
 
 ## What it is
 
-- **Where:** on level, dry ground in the normal world, only in chunks that are generated after the update. About one for every 1,600 by 1,600 blocks on average, never two within 1,000 blocks. Nobody guards it.
+- **Where:** on level, dry ground in the normal world, only in chunks that are generated after the update. About one for every 1,600 by 1,600 blocks on average, never two within 1,000 blocks. 
 - **Layers:** ruined house on the ground, two rusted plate trapdoors in its floor, iron ladders (wood could burn), the broken forge in the basement, the magma pit below. Three ruins (one mirrored), each turned four ways.
+- **Guard:** the user (2027-01-01): "Maybe 1 Sawblade Locust", "put it in the top floor". The anvil stand lets one in on the floor of the house when a player first comes within 48 blocks. It doesn't despawn and doesn't return once killed. To have none, set `Guard` in `src/AncientAnvil.cs` to null.
 - **Chests:** two strongboxes that turn into `lostrelics:ancientchest` when Lost Relics is installed. Their contents, the bombs included, are up to Lost Relics. Without it the strongboxes stay: break one for iron, perhaps copper, steel or meteoric iron, and with Hephaestus Technique perhaps a manual.
 - **Anvil stand:** can't be broken in survival. Look at it to see what is missing.
 - **Water:** the game's own water only lies on top of lava. So the stand's block entity (`AncientAnvilStandEntity`) turns magma to obsidian where water touches it, and then the rest of the surface within about ten seconds. The lower layer stays lava under the stone.
