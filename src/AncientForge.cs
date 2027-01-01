@@ -3,15 +3,17 @@ using Vintagestory.API.Config;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
+using Vintagestory.GameContent;
 using Vintagestory.ServerMods;
 
 namespace RetroTale;
 
 /// <summary>
 /// Keeps The Ancient Forge on dry, level ground. The ruin itself is a schematic that the game places from worldgen/structures.json,
-/// and the game only looks at a few points of the ground under it. Water in the pit would turn the lava to stone.
+/// and the game only looks at a few points of the ground under it. Water in the cellars would turn the lava to stone.
 /// Once the trees have grown, it clears whatever reaches into the ruin and could catch fire from the lava,
 /// and only then lets in the lava and the air. Until that moment solid blocks stand in for them, so that no pond can settle in the pit.
+/// With Lost Relics installed, both strongboxes become Ancient Chests.
 /// </summary>
 public sealed class AncientForgeSite : ModSystem
 {
@@ -20,7 +22,7 @@ public sealed class AncientForgeSite : ModSystem
     private IWorldAccessor world = null!;
 
     // The measures of the schematics from tools/gen_ancient_forge.py. The game doesn't say which structure it asks about.
-    private const int Long = 25, High = 18, Short = 21, Floor = 4, Margin = 3, LavaReach = 6;
+    private const int Long = 25, High = 26, Short = 21, Ground = 12, Margin = 3, Leaves = 6;
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
@@ -44,12 +46,14 @@ public sealed class AncientForgeSite : ModSystem
                 var player = args.Caller.Entity.Pos;
                 if (player.Dimension != 0) return TextCommandResult.Error(Lang.Get("retrotale:ancientforge-overworld"));
                 // Far enough ahead that nobody ends up inside.
-                var middle = player.XYZ.AheadCopy(Long / 2 + 6, 0, player.Yaw).AsBlockPos;
+                int ground = (int)player.Y - 1;
+                var middle = player.XYZ.AheadCopy(Long / 2 + 6 + Rise(ground), 0, player.Yaw).AsBlockPos;
                 return Build(api, middle, api.World.Rand.Next(1, 4), api.World.Rand.Next(4))
                     ? TextCommandResult.Success(Lang.Get("retrotale:ancientforge-built")) : TextCommandResult.Error(Lang.Get("retrotale:ancientforge-failed"));
             });
 
-    /// <summary>Puts a ruin around a spot, with its floor level with the ground that a player at this height stands on.</summary>
+    /// <summary>Puts a ruin around a spot, with its floor level with the ground that a player at this height stands on.
+    /// A superflat world has too little ground for the cellars, so there the ruin stands on a hill.</summary>
     internal static bool Build(ICoreServerAPI api, BlockPos middle, int which, int turns)
     {
         string? error = null;
@@ -58,10 +62,40 @@ public sealed class AncientForgeSite : ModSystem
         if (turns > 0) ruin.TransformWhilePacked(api.World, EnumOrigin.BottomCenter, turns * 90);
         var blocks = api.World.GetBlockAccessorBulkUpdate(true, true);
         ruin.Init(blocks);
-        // A superflat world has too little ground for the pit, so there the ruin stands a little higher.
-        ruin.Place(blocks, api.World, new BlockPos(middle.X - ruin.SizeX / 2, Math.Max(1, middle.Y - 1 - Floor), middle.Z - ruin.SizeZ / 2, 0));
+        int ground = middle.Y - 1;
+        var start = new BlockPos(middle.X - ruin.SizeX / 2, Math.Max(1, ground - Ground), middle.Z - ruin.SizeZ / 2, 0);
+        if (Rise(ground) > 0) Raise(api, blocks, new Cuboidi(start, start.AddCopy(ruin.SizeX, 0, ruin.SizeZ)));
+        ruin.Place(blocks, api.World, start);
         blocks.Commit();
+        ruin.PlaceEntitiesAndBlockEntities(api.World.BlockAccessor, api.World, start, ruin.BlockCodes, ruin.ItemCodes, replaceBlockEntities: true);
+        var area = new Cuboidi(start, start.AddCopy(ruin.SizeX, Ground, ruin.SizeZ));
+        var at = new BlockPos(0);
+        for (int x = area.X1; x < area.X2; x++)
+        for (int z = area.Z1; z < area.Z2; z++)
+        for (int y = area.Y1; y < area.Y2; y++)
+            if (api.World.BlockAccessor.GetBlock(at.Set(x, y, z)) is AncientStrongbox box) box.BecomeRelicChest(api.World, api.World.BlockAccessor, at);
+        // The doors worked out their boxes when they were placed, before they were told which way they open.
+        foreach (uint index in ruin.BlockEntities.Keys)
+            api.World.BlockAccessor.GetBlockEntity(at.Set(start.X + (int)(index & 0x3FF), start.Y + (int)((index >> 20) & 0x3FF), start.Z + (int)((index >> 10) & 0x3FF)))?
+                .GetBehavior<BEBehaviorTrapDoor>()?.Initialize(api, null);
         return true;
+    }
+
+    private static int Rise(int ground) => Math.Max(0, 1 + Ground - ground);
+
+    /// <summary>Heaps up soil around the cellars, in steps of one block so that it can be climbed from every side.</summary>
+    private static void Raise(ICoreServerAPI api, IBulkBlockAccessor blocks, Cuboidi area)
+    {
+        int soil = api.World.GetBlock(new AssetLocation("game:soil-medium-none"))!.Id, grass = api.World.GetBlock(new AssetLocation("game:soil-medium-normal"))!.Id;
+        int top = area.Y1 + Ground;
+        var at = new BlockPos(0);
+        for (int x = area.X1 - top; x < area.X2 + top; x++)
+        for (int z = area.Z1 - top; z < area.Z2 + top; z++)
+        {
+            int away = Math.Max(Math.Max(area.X1 - x, x - area.X2 + 1), Math.Max(area.Z1 - z, z - area.Z2 + 1));
+            int height = top - Math.Max(0, away);
+            for (int y = api.World.BlockAccessor.GetTerrainMapheightAt(at.Set(x, 0, z)) + 1; y <= height; y++) blocks.SetBlock(y == height ? grass : soil, at.Set(x, y, z));
+        }
     }
 
     private void Clear(IChunkColumnGenerateRequest request)
@@ -82,7 +116,7 @@ public sealed class AncientForgeSite : ModSystem
             var at = new BlockPos(0);
             for (int x = x1; x < x2; x++)
             for (int z = z1; z < z2; z++)
-            for (int y = area.Y1; y <= area.Y1 + Floor + LavaReach; y++)
+            for (int y = area.Y1; y <= area.Y1 + Ground + Leaves; y++)
             {
                 var block = blocks.GetBlock(at.Set(x, y, z));
                 // A spring can start in the blocks that stand in for the air.
@@ -93,6 +127,7 @@ public sealed class AncientForgeSite : ModSystem
                     blocks.SetBlock(0, at);
                     blocks.SetBlock(lava, at, BlockLayersAccess.Fluid);
                 }
+                else if (block is AncientStrongbox box) box.BecomeRelicChest(world, blocks, at);
                 else if (block.Id == laterAir || block.CombustibleProps != null) blocks.SetBlock(0, at);
             }
         }
@@ -104,7 +139,7 @@ public sealed class AncientForgeSite : ModSystem
 
     private static bool Suits(IBlockAccessor blocks, Cuboidi area)
     {
-        int floor = area.Y1 + Floor;
+        int floor = area.Y1 + Ground;
         var at = new BlockPos(0);
         for (int x = area.X1; x < area.X2; x++)
         for (int z = area.Z1; z < area.Z2; z++)
@@ -119,11 +154,22 @@ public sealed class AncientForgeSite : ModSystem
 }
 
 /// <summary>
-/// The crushed chest in The Ancient Forge. What it holds is in its block file, under attributes.loot.
+/// The crushed chests in The Ancient Forge, for worlds without Lost Relics. What they hold is in its block file, under attributes.loot.
 /// Items of mods that aren't installed are left out.
 /// </summary>
 public sealed class AncientStrongbox : Block
 {
+    /// <summary>Puts an Ancient Chest from Lost Relics in this box's place, if that mod is there. The chest picks its own relic.</summary>
+    internal void BecomeRelicChest(IWorldAccessor world, IBlockAccessor blocks, BlockPos at)
+    {
+        if (world.GetBlock(new AssetLocation("lostrelics", "ancientchest-" + Variant["side"])) is not { EntityClass: { } entity } chest) return;
+        blocks.SetBlock(chest.Id, at);
+        if (blocks.GetBlockEntity(at) == null) blocks.SpawnBlockEntity(entity, at);
+        // Its lid opens away from the wall behind it.
+        if (blocks.GetBlockEntity(at) is BlockEntityGenericTypedContainer container)
+            container.MeshAngle = (Variant["side"] switch { "east" => 90, "north" => 180, "west" => 270, _ => 0 }) * GameMath.DEG2RAD;
+    }
+
     public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, float dropQuantityMultiplier = 1)
     {
         var loot = Attributes["loot"];

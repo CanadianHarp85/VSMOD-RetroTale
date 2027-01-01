@@ -1,0 +1,44 @@
+{
+ "code": "ancientanvilstand",
+ "class": "RetroTaleAncientAnvilStand",
+ "entityclass": "RetroTaleAncientAnvilStand",
+ "blockmaterial": "Stone",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "almostmods": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "game:block/basic/cube"
+ },
+ "textures": {
+  "all": {
+   "base": "retrotale:block/ancientforge/anvilstand"
+  }
+ },
+ "replaceable": 50,
+ "resistance": 9999999,
+ "lightAbsorption": 99,
+ "lightHsv": [
+  4,
+  5,
+  6
+ ],
+ "sounds": {
+  "walk": "game:walk/stone",
+  "place": "game:block/ceramicplace",
+  "byTool": {
+   "Pickaxe": {
+    "hit": "game:block/rock-hit-pickaxe",
+    "break": "game:block/rock-break-pickaxe"
+   }
+  }
+ },
+ "drops": [],
+ "attributes": {
+  "mapColorCode": "settlement"
+ }
+}

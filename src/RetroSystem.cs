@@ -95,6 +95,7 @@ public sealed partial class RetroSystem : ModSystem
         core.RegisterBlockClass("RetroTaleQuinceLeaves", typeof(QuinceLeaves));
         core.RegisterBlockClass("RetroTaleQuinceSeed", typeof(QuinceSeed));
         core.RegisterBlockClass("RetroTaleDevronsWeed", typeof(DevronsWeed));
+        core.RegisterBlockEntityClass("RetroTaleAncientAnvilStand", typeof(AncientAnvilStandEntity));
         core.RegisterBlockEntityClass("RetroTaleBlackPine", typeof(BlackPine));
         core.RegisterBlockEntityClass("RetroTaleQuinceSapling", typeof(QuinceSapling));
         core.RegisterBlockClass("RetroTaleDynamicPlatform", typeof(DynamicPlatform));
@@ -133,6 +134,7 @@ public sealed partial class RetroSystem : ModSystem
         core.RegisterBlockClass("RetroTaleMoltenFurnace", typeof(BlockMoltenFurnace));
         core.RegisterBlockEntityClass("RetroTaleMoltenFurnace", typeof(MoltenFurnace));
         core.RegisterBlockClass("RetroTaleAncientStrongbox", typeof(AncientStrongbox));
+        core.RegisterBlockClass("RetroTaleAncientAnvilStand", typeof(AncientAnvilStand));
         core.RegisterItemClass("RetroTaleMoltenTempest", typeof(MoltenTempest));
         core.RegisterItemClass("RetroTaleSilverTitanium", typeof(SilverTitanium));
         core.RegisterItemClass("RetroTaleMirrorShield", typeof(MirrorShield));
@@ -161,7 +163,8 @@ public sealed partial class RetroSystem : ModSystem
         violetSky = new VioletSkyRenderer(capi, Mod.Logger);
         clocheLights = new ClocheLights(capi);
         var channel = capi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>()
-            .RegisterMessageType<ClocheLightPacket>();
+            .RegisterMessageType<ClocheLightPacket>().RegisterMessageType<AnvilStrikePacket>();
+        AncientAnvil.StartClient(capi, channel);
         channel.SetMessageHandler<ClocheLightPacket>(clocheLights.Refresh);
         channel.SetMessageHandler<CountdownPacket>(packet =>
         {
@@ -207,7 +210,7 @@ public sealed partial class RetroSystem : ModSystem
         });
         avaloyReturn = new AvaloyReturn(sapi);
         clockChannel = sapi.Network.RegisterChannel(Channel).RegisterMessageType<CountdownPacket>()
-            .RegisterMessageType<ClocheLightPacket>();
+            .RegisterMessageType<ClocheLightPacket>().RegisterMessageType<AnvilStrikePacket>();
         manifold = sapi.GetManifoldServer(this) ?? throw new InvalidOperationException("RetroTale requires Manifold 0.6.1.");
         sapi.Event.DidPlaceBlock += OnInstabilityPlaced;
         var sanzuRifts = new SanzuRifts(sapi, this);
@@ -217,6 +220,7 @@ public sealed partial class RetroSystem : ModSystem
         voidEncounters = encounters;
         instanceRegistry = new DestinationInstances(sapi, manifold, Destinations, encounters);
         Vulcan = new VulcanForge(sapi, manifold, IsDestination);
+        AncientAnvil.StartServer(sapi, clockChannel, Vulcan, IsDestination);
         var worldgen = new Township();
         var discLight = new DiscLight(api);
         api.Event.RegisterGameTickListener(_ => discLight.Resend(), 400);
