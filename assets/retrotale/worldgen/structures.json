@@ -16,7 +16,7 @@
    "postPass": true,
    "maxYDiff": 2,
    "maxBelowSealevel": 0,
-   "offsetY": -5,
+   "offsetY": -13,
    "suppressTrees": true,
    "suppressWaterfalls": true,
    "maxForest": 0.3

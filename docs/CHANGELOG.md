@@ -1,5 +1,12 @@
 # RetroTale changelog
 
+## 0.24.0
+
+- The Ancient Forge is now a ruined house on the surface. Two rusted metal doors in its floor lead down iron ladders to the forge in the basement, and the magma lies in a pit below that.
+- Pour water on the magma and all of it turns to stone. Then put any whole anvil on the stand in place of the broken one and strike it with any hammer: that brings you to the Vulcan Forge. It works every time, but only there. The Tongs of Lemnos and the Dynamic Transplanar work as before.
+- With Lost Relics installed the basement holds two Ancient Chests. Without it there are two crushed strongboxes instead.
+- Only ruins in land generated after the update have the new form.
+
 ## 0.23.0
 
 - The Ancient Forge: a rare ruin on the surface of the normal world. It is the smithing house of the Vulcan Forge, half collapsed, with broken red bloomeries, forges, anvil and Molten Furnace, and a lava pit where the middle of the floor was. A crushed strongbox holds some metal and sometimes a smithing manual. `/ancientforge` builds one in front of you.
