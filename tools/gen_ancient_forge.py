@@ -146,6 +146,10 @@ for code, parts, textures, height in (
         ("brokenanvil", "retrotale:block/ancientforge/anvil", own(iron="game:block/metal/tarnished/iron"), .75)):
     block(code, {"shapeByType": {f"*-{s}": {"base": parts, "rotateY": TURN[s]} for s in SIDES}}, textures, height, .06, "Stone" if code != "brokenanvil" else "Metal",
           creativeinventory={"general": ["*-north"], "almostmods": ["*-north"]}, variantgroups=[facing], **turned)
+dump("blocktypes/ancientforgefill.json", {"code": "ancientforgefill", "blockmaterial": "Ceramic", "variantgroups": [{"code": "type", "states": ["lava", "air"]}],
+     "attributes": {"handbook": {"exclude": True}}, "textures": {"all": {"base": "retrotale:block/ancientforge/slag"}},
+     # Lava's own light, since block light is worked out before the swap.
+     "lightHsvByType": {"*-lava": [2, 5, 8]}, "replaceable": 100, "resistance": 1, "lightAbsorption": 0, "rainPermeable": True, "sounds": sounds, "drops": []})
 CHEST = "game:block/wood/chest/aged/"
 block("ancientstrongbox", {"shapeByType": {f"*-{s}": {"base": "game:block/wood/chest/collapsed1", "rotateY": TURN[s]} for s in SIDES}},
       own(corners=CHEST + "corners", floor=CHEST + "floor", lid=CHEST + "lid", sides=CHEST + "sides"), .6, .06, "Metal", **{"class": "RetroTaleAncientStrongbox"},
@@ -161,6 +165,8 @@ block("ancientstrongbox", {"shapeByType": {f"*-{s}": {"base": "game:block/wood/c
 BRICK, CRACK, AGED, CLINK, COBBLE = "stonebricks-basalt", "crackedstonebricks-basalt", "agedstonebricks-basalt", "claybricks-clinkerrough", "cobblestone-basalt"
 SLAB, STONES, GRAVEL, GRATE, IRON = "cobblestoneslab-basalt-down-free", "loosestones-basalt-free", "gravel-basalt", "refractorybrickgrating-good-tier1", "metalblock-new-riveted-iron"
 ROCK, OBSIDIAN, MAGMA, LAVA, FILLER = "rock-basalt", "rock-obsidian", "retrotale:magma", "lava-still-7", "meta-filler"
+# These two hold the place of the lava and of the air in the house until ponds and trees are done. src/AncientForge.cs then swaps them.
+LATER_LAVA, LATER_AIR = "retrotale:ancientforgefill-lava", "retrotale:ancientforgefill-air"
 # Nothing here may be partly open, or lava runs out through it.
 SOLID = {BRICK, CRACK, AGED, CLINK, COBBLE, ROCK, OBSIDIAN, MAGMA}
 
@@ -265,7 +271,8 @@ def ruin(seed, flip):
 
     check(cells, seed)
     for at in free:
-        cells.setdefault(at, FILLER)
+        cells.setdefault(at, LATER_AIR if at[1] < FLOOR + 4 else FILLER)
+    cells = {at: LATER_LAVA if code == LAVA else code for at, code in cells.items()}
     # The game measures a turned ruin by its outermost blocks, so the corners of the empty ground need one each. They end up as air, high above it.
     for u in (-WIDE - 1 - MARGIN, WIDE + 1 + MARGIN):
         for v in (-1 - MARGIN, DEEP + 1 + MARGIN):

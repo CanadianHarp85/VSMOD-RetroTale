@@ -10,16 +10,17 @@ namespace RetroTale;
 /// <summary>
 /// Keeps The Ancient Forge on dry, level ground. The ruin itself is a schematic that the game places from worldgen/structures.json,
 /// and the game only looks at a few points of the ground under it. Water in the pit would turn the lava to stone.
-/// Once the trees have grown, it also clears whatever reaches into the ruin and could catch fire from the lava, and lets out water that ran in.
+/// Once the trees have grown, it clears whatever reaches into the ruin and could catch fire from the lava,
+/// and only then lets in the lava and the air. Until that moment solid blocks stand in for them, so that no pond can settle in the pit.
 /// </summary>
 public sealed class AncientForgeSite : ModSystem
 {
-    private const string Group = "retrotale-ancientforge";
+    private const string Group = "retrotale-ancientforge", Fill = "retrotale:ancientforgefill-";
     private IWorldGenBlockAccessor blocks = null!;
     private IWorldAccessor world = null!;
 
     // The measures of the schematics from tools/gen_ancient_forge.py. The game doesn't say which structure it asks about.
-    private const int Long = 25, High = 18, Short = 21, Floor = 4, Margin = 3, LavaTop = 2, LavaReach = 6;
+    private const int Long = 25, High = 18, Short = 21, Floor = 4, Margin = 3, LavaReach = 6;
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
@@ -53,7 +54,7 @@ public sealed class AncientForgeSite : ModSystem
     {
         string? error = null;
         if (api.Assets.TryGet(new AssetLocation("retrotale", $"worldgen/schematics/surface/ancientforge/ancientforge{which}.json"))?.ToText() is not { } text ||
-            BlockSchematic.LoadFromString(text, ref error) is not { } ruin) return false;
+            BlockSchematic.LoadFromString(text.Replace(Fill + "lava", "game:lava-still-7").Replace(Fill + "air", "game:meta-filler"), ref error) is not { } ruin) return false;
         if (turns > 0) ruin.TransformWhilePacked(api.World, EnumOrigin.BottomCenter, turns * 90);
         var blocks = api.World.GetBlockAccessorBulkUpdate(true, true);
         ruin.Init(blocks);
@@ -77,23 +78,26 @@ public sealed class AncientForgeSite : ModSystem
             int z1 = Math.Max(front, area.Z1 + Margin), z2 = Math.Min(front + 32, area.Z2 - Margin);
             if (x1 >= x2 || z1 >= z2) continue;
             blocks.BeginColumn();
-            int lava = world.GetBlock(new AssetLocation("game:lava-still-7"))!.Id, magma = world.GetBlock(new AssetLocation("retrotale:magma"))!.Id;
+            int lava = Id("game:lava-still-7"), laterLava = Id(Fill + "lava"), laterAir = Id(Fill + "air");
             var at = new BlockPos(0);
             for (int x = x1; x < x2; x++)
             for (int z = z1; z < z2; z++)
             for (int y = area.Y1; y <= area.Y1 + Floor + LavaReach; y++)
             {
-                if (blocks.GetBlock(at.Set(x, y, z)).CombustibleProps != null) blocks.SetBlock(0, at);
-                // Ponds of the chunks next door can still find their way into the house. Water this deep stands where lava was.
+                var block = blocks.GetBlock(at.Set(x, y, z));
+                // A spring can start in the blocks that stand in for the air.
                 bool inside = x > area.X1 + Margin && x < area.X2 - Margin - 1 && z > area.Z1 + Margin && z < area.Z2 - Margin - 1;
-                if (inside && blocks.GetBlock(at, BlockLayersAccess.Fluid) is { Id: not 0, LiquidCode: not "lava" })
+                if (inside && blocks.GetBlock(at, BlockLayersAccess.Fluid).Id != 0) blocks.SetBlock(0, at, BlockLayersAccess.Fluid);
+                if (block.Id == laterLava)
                 {
-                    bool open = blocks.GetBlock(at, BlockLayersAccess.Solid).Id == 0;
-                    blocks.SetBlock(open && y > area.Y1 && y <= area.Y1 + LavaTop ? lava : 0, at, BlockLayersAccess.Fluid);
-                    if (open && y == area.Y1) blocks.SetBlock(magma, at);
+                    blocks.SetBlock(0, at);
+                    blocks.SetBlock(lava, at, BlockLayersAccess.Fluid);
                 }
+                else if (block.Id == laterAir || block.CombustibleProps != null) blocks.SetBlock(0, at);
             }
         }
+
+        int Id(string code) => world.GetBlock(new AssetLocation(code))!.Id;
     }
 
     private static bool IsRuin(Cuboidi area) => area.SizeY == High && (area.SizeX, area.SizeZ) is (Long, Short) or (Short, Long);
